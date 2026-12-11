@@ -49,6 +49,17 @@ The [low-degree Jacobian theorem](LowGenericDegreeJacobian.lean) combines this
 exclusion with the degree-one birational Keller endpoint: every planar Keller
 map of generic degree at most two is a polynomial automorphism.
 
+The [finite-cancellation wiring](FiniteCancellation.lean) now transfers the
+proved finite normalization to the planar source when the actual
+normalization-to-source ring map is surjective. Source finiteness excludes
+the polar coordinate in the strict boundary-cancellation state and reaches
+the existing vanishing endpoint with purity and finite-etale rigidity
+explicit. The universal surjectivity premise remains an input; neither the
+generic-source tensor surjectivity nor the action-graph surjectivity supplies
+it. The shared finite-source API also proves the converse, so source
+finiteness is equivalent to this exact surjectivity for a finite separable
+generic extension.
+
 The [direct residual comparison](PROOF-SPINE.md#direct-residual-comparison)
 identifies the target-generic fiber of the actual planar first-colon
 quotient with the marked-root residual algebra. The affine residual

@@ -1,4 +1,5 @@
 import CollisionIdeals.General.Normalization.Polynomial
+import CollisionIdeals.General.Normalization.Finiteness
 import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
 
 /-!
@@ -91,6 +92,49 @@ theorem polynomialIntermediateNormalizationBoundary_eq_empty_of_finite :
     Set.compl_univ]
 
 end Polynomial
+
+section FiniteGenericSource
+
+variable {k : Type u} [Field k] {n : ℕ}
+  (F : PolynomialSelfMap k n)
+  [FiniteDimensional (PolynomialMapBaseFunctionField F)
+    (PolynomialMapSourceFunctionField F)]
+  [Algebra.IsSeparable (PolynomialMapBaseFunctionField F)
+    (PolynomialMapSourceFunctionField F)]
+
+/-- Surjectivity of the actual normalization-to-source ring map transfers
+the proved finite normalization to the source. -/
+theorem polynomialSource_finite_of_normalizationToIntermediate_surjective
+    (hSurjective : Function.Surjective
+      (normalizationToIntermediate
+        (B := PolynomialImageAlgebra F) (A := PolynomialSourceCoordinateRing k n)
+        (E := PolynomialMapSourceFunctionField F))) :
+    Module.Finite (PolynomialImageAlgebra F) (PolynomialSourceCoordinateRing k n) := by
+  letI : Module.Finite (PolynomialImageAlgebra F)
+      (PolynomialIntermediateNormalizationRing F) :=
+    polynomialIntermediateNormalization_finite F
+  exact Module.Finite.of_surjective
+    (normalizationToIntermediate
+      (B := PolynomialImageAlgebra F) (A := PolynomialSourceCoordinateRing k n)
+      (E := PolynomialMapSourceFunctionField F)).toLinearMap hSurjective
+
+/-- For a finite separable generic extension, source finiteness is exactly
+surjectivity of the canonical normalization-to-source ring map. -/
+theorem polynomialSource_finite_iff_normalizationToIntermediate_surjective :
+    Module.Finite (PolynomialImageAlgebra F) (PolynomialSourceCoordinateRing k n) ↔
+      Function.Surjective
+        (normalizationToIntermediate
+          (B := PolynomialImageAlgebra F) (A := PolynomialSourceCoordinateRing k n)
+          (E := PolynomialMapSourceFunctionField F)) := by
+  constructor
+  · intro hFinite
+    letI := hFinite
+    exact normalizationToIntermediate_surjective_of_finite
+      (PolynomialImageAlgebra F) (PolynomialSourceCoordinateRing k n)
+      (PolynomialMapSourceFunctionField F)
+  · exact polynomialSource_finite_of_normalizationToIntermediate_surjective F
+
+end FiniteGenericSource
 
 end
 

@@ -53,6 +53,7 @@ import CollisionIdeals.Planar.Research.Vanishing.GaloisDescent
 import CollisionIdeals.Planar.Research.Vanishing.Ramification
 import CollisionIdeals.Planar.Research.Vanishing.GaloisRigidity
 import CollisionIdeals.Planar.Research.Vanishing.FiniteBoundary
+import CollisionIdeals.Planar.Research.Vanishing.FiniteCancellation
 import CollisionIdeals.Planar.Research.Vanishing.BoundaryCriterion
 import CollisionIdeals.Planar.Research.Vanishing.InvariantBaseJacobianConjecture
 import CollisionIdeals.Planar.Research.PrincipalPartsStrategy
