@@ -60,7 +60,7 @@ theorem coordinateRelationFrame_inverse_jacobian
   simp only [planarJacobianDet, jacobianDet_fin_two] at hdet
   fin_cases i <;> fin_cases l <;>
     simp [planarKellerFirstFrame, planarKellerSecondFrame]
-  all_goals first | ring | linear_combination hdet
+  all_goals first | (solve | ring) | (convert hdet using 1; ring)
 
 /-- Entrywise form of `N * J_F = -diag(j_0,j_1)`, in the original source ring. -/
 theorem coordinateRelationCoefficientTerm_mul_jacobian
@@ -96,9 +96,15 @@ theorem coordinateRelation_derivative_ne_zero_of_generic_scale
   have hm : Polynomial.aeval (algebraMap PlanePolynomial L (X i))
       (minpoly K (algebraMap PlanePolynomial L (X i))).derivative ≠ 0 :=
     (Algebra.IsSeparable.isSeparable K _).aeval_derivative_ne_zero (minpoly.aeval K _)
+  change algebraMap PlanePolynomial L
+      (Polynomial.aeval (X i : PlanePolynomial) H.derivative) =
+    algebraMap K L u * Polynomial.aeval (algebraMap PlanePolynomial L (X i))
+      (minpoly K (algebraMap PlanePolynomial L (X i))).derivative at hscale
   intro hj
   rw [hj, map_zero] at hscale
-  exact (mul_ne_zero ((algebraMap K L).injective.ne hu) hm) hscale.symm
+  have huL : algebraMap K L u ≠ 0 := by
+    simpa only [map_zero] using (algebraMap K L).injective.ne hu
+  exact (mul_ne_zero huL hm) hscale.symm
 
 section Conjugates
 
@@ -180,6 +186,7 @@ theorem coordinateRelation_conjugate_coefficientTerm
   rw [Polynomial.aeval_algHom_apply (polynomialConjugateSourceMapOverImage D g)] at hν
   rw [hν, coordinateRelationCoefficientTerm_eq F c H i k hH, map_mul, map_neg]
   rw [neg_mul]
+  rfl
 
 /-- The actual conjugate relation tests an arbitrary additive lattice,
 including a valuation ring. Nonzero generic derivative alone does not
@@ -215,10 +222,17 @@ theorem coordinateRelation_conjugate_derivation_mem_iff
     change g (D.embedding (algebraMap PlanePolynomial
       (PolynomialMapSourceFunctionField F) (Polynomial.aeval (X i : PlanePolynomial)
         H.derivative))) ≠ 0
-    exact g.injective.ne (D.embedding.injective.ne
+    simpa only [map_zero] using g.injective.ne (D.embedding.injective.ne
       ((IsFractionRing.injective PlanePolynomial _).ne hj))
-  simpa only [smul_eq_mul,
-    Polynomial.aeval_algHom_apply (polynomialConjugateSourceMapOverImage D g),
+  have hDerivative :
+      Polynomial.aeval (polynomialConjugateSourceMap D g (X i)) H.derivative =
+        polynomialConjugateSourceMap D g
+          (Polynomial.aeval (X i : PlanePolynomial) H.derivative) := by
+    change Polynomial.aeval ((polynomialConjugateSourceMapOverImage D g) (X i))
+      H.derivative = (polynomialConjugateSourceMapOverImage D g)
+        (Polynomial.aeval (X i : PlanePolynomial) H.derivative)
+    exact Polynomial.aeval_algHom_apply (polynomialConjugateSourceMapOverImage D g) _ _
+  simpa only [smul_eq_mul, hDerivative,
     coordinateRelation_conjugate_coefficientTerm D c hc hJ H i k hH g] using
     derivation_mem_iff_relationCoefficientTerm_divisible
       (coordinateRelationNormalFrame D c k)
