@@ -97,6 +97,54 @@ off that boundary, then study its localized class. The generic
 zero-dimensional Chern character records ranks and does not supply
 that boundary comparison.
 
+## Testing the intersection on the affine collision ring
+
+Write $A=\mathbb C[x_0,x_1]$, $B=\mathbb C[F_0,F_1]$, $K=\operatorname{Frac}(B)$,
+and $C_F=A\otimes_B A$. For each $a\in A$, equality of $a\otimes1$ and
+$1\otimes a$ in $C_F$ is equivalent to $a\in B$. Evaluating the equality
+on the marked sheet and each conjugate sheet shows that $a$ belongs to
+$K$. The source-intersection theorem then applies. The starting element
+in this argument is a polynomial on the marked source.
+[CollisionEqualizer.lean](CollisionEqualizer.lean)
+
+For the all-conjugate algebra $E$, one can test the intersection inside
+$K$ using just the two right coordinates. For every planar Keller map,
+
+```math
+E\cap K=B
+\quad\Longleftrightarrow\quad
+1\otimes x_0,\;1\otimes x_1\text{ are integral over }A\otimes1\text{ in }C_F
+\quad\Longleftrightarrow\quad
+C_F^\circ\text{ is module-finite over the left }A.
+```
+
+Indeed, evaluate monic relations at each pair of sheets $(1,g)$. All
+conjugate coordinates are then integral over the marked $A$, so every
+element of $E\cap K$ is integral over $A$ in its fraction field. Normality
+puts it in $A$, and $A\cap K=B$ gives descent. Conversely, $E\cap K=B$
+makes $A$ finite over $B$, so $C_F$ is finite over the left $A$ by base
+change. The explicit secant projector splits $C_F$ into $A\times C_F^\circ$
+as an algebra over that same left source. These equivalences use no
+geometric rigidity hypothesis.
+[CollisionIntegrality.lean](CollisionIntegrality.lean) and
+[FiniteCollisionProjection.lean](FiniteCollisionProjection.lean)
+
+In the presentation $C_F=A[y_0,y_1]/(F_0(y)-F_0(x),F_1(y)-F_1(x))$,
+the monic test asks for $M_i(T)\in A[T]$ monic with $M_i(y_i)$ in that
+displayed ideal for each $i$. The two right coordinates generate $C_F$
+over the left $A$, so monic relations bound the powers of both generators
+needed to span the module. [Stacks Project, Lemma 10.36.5](https://stacks.math.columbia.edu/tag/02JJ)
+
+The generic characteristic polynomial of each right coordinate is the
+base change of its multiplication characteristic polynomial over $K$.
+It suffices to show that the nonleading coefficients in these two finite
+lists are regular on the marked source. Each such coefficient then
+belongs to $A\cap K=B$, and the resulting monic lifts give source
+finiteness by Cayley–Hamilton. Generic finiteness alone permits target
+denominators. Establishing affine monic relations for all planar Keller
+maps remains open in this development.
+[CollisionCoordinateCharpoly.lean](CollisionCoordinateCharpoly.lean)
+
 ## Degree-one tests from the sources
 
 The [degree-one source audit](../SOURCE-LEDGER.md#degree-one-arguments-source-audit-2026-11-25)

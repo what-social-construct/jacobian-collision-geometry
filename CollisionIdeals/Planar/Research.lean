@@ -47,6 +47,9 @@ import CollisionIdeals.Planar.Research.Vanishing.OppositeDegreeExclusion
 import CollisionIdeals.Planar.OffDiagonalComponents
 import CollisionIdeals.Planar.OffDiagonalGenericSecantRank
 import CollisionIdeals.Planar.Research.Vanishing.FiniteSeparableComparison
+import CollisionIdeals.Planar.Research.Vanishing.CollisionEqualizer
+import CollisionIdeals.Planar.Research.Vanishing.CollisionCoordinateCharpoly
+import CollisionIdeals.Planar.Research.Vanishing.CollisionIntegrality
 import CollisionIdeals.Planar.Research.Vanishing.CoordinateRelations
 import CollisionIdeals.Planar.Research.Vanishing.CoordinateRelationDifferential
 import CollisionIdeals.Planar.Research.Vanishing.GaloisDescent

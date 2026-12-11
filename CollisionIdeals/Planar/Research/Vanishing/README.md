@@ -89,6 +89,12 @@ also equivalent to polynomial automorphy without geometric inputs.
 The degree-one comparison and the source-intersection theorem prove the
 implication from vanishing. [FiniteSeparableComparison.lean](FiniteSeparableComparison.lean)
 
+The affine collision ring gives an exact test for $E\cap K=B$. Over the
+left copy of the source, both right coordinates must satisfy monic
+polynomial relations. The explicit secant splitting puts the entire
+finiteness test on the off-diagonal factor.
+[Proof and scope](PROOF-SPINE.md#testing-the-intersection-on-the-affine-collision-ring)
+
 The [direct residual comparison](PROOF-SPINE.md#direct-residual-comparison)
 identifies the target-generic fiber of the actual planar first-colon
 quotient with the marked-root residual algebra. The affine residual
