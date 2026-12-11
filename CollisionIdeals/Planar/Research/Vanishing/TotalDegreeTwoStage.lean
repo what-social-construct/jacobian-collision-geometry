@@ -158,16 +158,14 @@ theorem planarKellerInvariantBase_surjective_of_totalDegree_le_two
     (planarKellerInvariantQuotient_eq_zero_of_totalDegree_le_two
       D c hc hJ hDegree (Submodule.Quotient.mk z))
 
-/-- The finite stable stages in total degree at most two fill the invariant
-target open, so the original polynomial source is finite over the image. -/
+/-- The stable stages give surjectivity onto the fixed algebra. The marked
+source embeds in the all-conjugate algebra, which is finite over that base. -/
 theorem planarKellerSource_finite_of_totalDegree_le_two
     (F : PlanarPolynomialMap) (hKeller : IsPlanarKeller F)
     (hDegree : ∀ j : Fin 2, (F j).totalDegree ≤ 2) :
     Module.Finite (PolynomialImageAlgebra F) PlanePolynomial := by
-  letI := polynomialCanonicalNormalClosure_isSeparable F hKeller
   let D := polynomialCanonicalNormalClosureData F hKeller
-  apply polynomialSource_finite_of_conjugateInvariantBoundary_eq_top D hKeller
-  exact (polynomialConjugateInvariantAlgebra_surjective_iff_boundary_eq_top D hKeller).mp
+  exact polynomialSource_finite_of_invariantBase_surjective D
     (planarKellerInvariantBase_surjective_of_totalDegree_le_two D hKeller hDegree)
 
 end

@@ -63,9 +63,20 @@ T_L\to A\text{ is surjective}
 For the forward implication from source finiteness, each conjugate
 coordinate is integral over $B$. Every fixed element therefore lies in
 $\operatorname{Frac}(B)$ and is integral over the normal ring $B$.
-In the other direction, surjectivity onto $E^G$ fills the invariant
-target open and gives source finiteness. A finite source excludes the
-polar coordinate in the strict cancellation state.
+In the other direction, surjectivity of $B\to E^G$ makes $E$ finite
+over $B$, since $E$ is finite over $E^G$. The marked source embeds into
+$E$ and $B$ is Noetherian, so $A$ is finite over $B$. The boundary
+argument uses this finiteness to exclude a polar source coordinate.
+[Algebraic transfer](../../../General/Galois/ConjugateInvariantFiniteType.lean)
+
+The generic collision comparison uses a different map.
+For $K=\operatorname{Frac}(B)$ and $L=\operatorname{Frac}(A)$, generic
+finiteness gives an isomorphism $K\otimes_B A\to L$. The proof in the
+August Paper II precedes its planar boundary section. Passing to $K$
+inverts the nonzero elements of $B$, whereas the source-finiteness
+criterion above concerns the original rings.
+[Archived Paper II](../../../../manuscript-archive/secant-projectors-and-boundary-inertia-for-planar-keller-maps.tex)
+and [generic-source theorem](../../../General/GenericFiber/FunctionField.lean)
 
 When $B\to E^G$ is surjective, the normalization pullback identifies the
 full normalization cover with the finite étale conjugate cover. The

@@ -168,8 +168,7 @@ theorem normalizationToIntermediate_surjective_iff_invariantBase_surjective
     letI := planarSource_finite_of_normalizationToIntermediate_surjective F hKeller h
     exact invariantBase_surjective_of_source_finite D
   · intro h
-    letI := polynomialSource_finite_of_conjugateInvariantBoundary_eq_top D hKeller
-      ((polynomialConjugateInvariantAlgebra_surjective_iff_boundary_eq_top D hKeller).mp h)
+    letI := polynomialSource_finite_of_invariantBase_surjective D h
     exact normalizationToIntermediate_surjective_of_finite
       (PolynomialImageAlgebra F) PlanePolynomial (PolynomialMapSourceFunctionField F)
 
@@ -188,8 +187,8 @@ theorem planarObstructionIdeal_eq_bot_iff_normalizationToIntermediate_surjective
   rw [normalizationToIntermediate_surjective_iff_invariantBase_surjective D hKeller]
   constructor
   · intro h
-    exact (polynomialConjugateInvariantAlgebra_surjective_iff_boundary_eq_top D hKeller).mpr
-      (polynomialConjugateInvariantBoundaryIdeal_eq_top_of_obstructionIdeal_eq_bot D hKeller h)
+    exact (polynomialConjugateInvariantAlgebra_source_regular_iff_surjective D hKeller).mp
+      (polynomialConjugateInvariantAlgebra_source_regular_of_obstructionIdeal_eq_bot D h)
   · exact Research.planarVanishing_of_invariantBase_surjective hRigidity D hKeller
 
 /-- Surjectivity of the actual normalization-to-source map excludes the
