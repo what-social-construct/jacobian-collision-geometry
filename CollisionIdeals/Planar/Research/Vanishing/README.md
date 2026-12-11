@@ -49,16 +49,34 @@ The [low-degree Jacobian theorem](LowGenericDegreeJacobian.lean) combines this
 exclusion with the degree-one birational Keller endpoint: every planar Keller
 map of generic degree at most two is a polynomial automorphism.
 
-The [finite-cancellation wiring](FiniteCancellation.lean) now transfers the
-proved finite normalization to the planar source when the actual
-normalization-to-source ring map is surjective. Source finiteness excludes
-the polar coordinate in the strict boundary-cancellation state and reaches
-the existing vanishing endpoint with purity and finite-etale rigidity
-explicit. The universal surjectivity premise remains an input; neither the
-generic-source tensor surjectivity nor the action-graph surjectivity supplies
-it. The shared finite-source API also proves the converse, so source
-finiteness is equivalent to this exact surjectivity for a finite separable
-generic extension.
+For a planar Keller map let $T_L$ be the integral closure of the target
+ring $B$ in the source field and let $A$ be the polynomial source ring.
+The following equivalences hold without a degree bound or geometric
+rigidity premise. [FiniteCancellation.lean](FiniteCancellation.lean)
+
+```math
+T_L\to A\text{ is surjective}
+\quad\Longleftrightarrow\quad A\text{ is finite over }B
+\quad\Longleftrightarrow\quad B\to E^G\text{ is surjective}.
+```
+
+For the forward implication from source finiteness, each conjugate
+coordinate is integral over $B$. Every fixed element therefore lies in
+$\operatorname{Frac}(B)$ and is integral over the normal ring $B$.
+In the other direction, surjectivity onto $E^G$ fills the invariant
+target open and gives source finiteness. A finite source excludes the
+polar coordinate in the strict cancellation state.
+
+When $B\to E^G$ is surjective, the normalization pullback identifies the
+full normalization cover with the finite étale conjugate cover. The
+planar vanishing implication then uses just `AffinePlaneFiniteEtaleRigidity`.
+Whether the inclusion is surjective for every planar Keller map remains
+open in this development. [InvariantCoverVanishing.lean](InvariantCoverVanishing.lean)
+
+For every planar Keller map, vanishing of the collision obstruction is
+also equivalent to polynomial automorphy without geometric inputs.
+The degree-one comparison and the source-intersection theorem prove the
+implication from vanishing. [FiniteSeparableComparison.lean](FiniteSeparableComparison.lean)
 
 The [direct residual comparison](PROOF-SPINE.md#direct-residual-comparison)
 identifies the target-generic fiber of the actual planar first-colon
@@ -183,9 +201,12 @@ There is now a [constructed finite-stage benchmark](PROOF-SPINE.md#constructed-f
 if both coordinate polynomials have total degree at most two, the actual
 Keller frames preserve finite ground-polynomial stages of the original
 all-conjugate algebra. Invariant pullback and the quotient projection
-give finite preserved $B$-stages, proving $E^G/B=0$. This is total
-polynomial degree, not generic degree. The higher-degree stage problem
-remains open.
+give finite preserved $B$-stages, proving $E^G/B=0$. This proves
+surjectivity onto $E^G$ and finiteness of the polynomial source.
+This excludes strict boundary cancellation. Finite-étale rigidity then
+gives $\mathrm{Obs}(F)=0$ in this degree range. Stage preservation in
+higher total degree remains open. [TotalDegreeTwoStage.lean](TotalDegreeTwoStage.lean)
+and [TotalDegreeTwoVanishing.lean](TotalDegreeTwoVanishing.lean)
 
 The [fractional-normalization test](PROOF-SPINE.md#fractional-normalization-and-local-pole-growth)
 constructs finite candidates $s^{-m}T$ from the original normalization

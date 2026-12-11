@@ -1,6 +1,9 @@
+import CollisionIdeals.General.Automorphism.GenericDegreeOneConverse
 import CollisionIdeals.Planar.OffDiagonalGeneric
 import CollisionIdeals.Planar.GenericCollisionFinite
 import CollisionIdeals.Planar.ExplicitSecant
+import CollisionIdeals.Planar.Research.Vanishing.BirationalAutomorphism
+import CollisionIdeals.Planar.Statements.JacobianConjecture
 import CollisionIdeals.Planar.Statements.Vanishing
 
 /-!
@@ -11,7 +14,9 @@ to `(0, 1)`. Thus the comparison intertwines multiplication by the affine
 projector and projection onto the generic residual factor. This proves
 compatibility of the two decompositions, rather than vanishing of either
 residual. For a planar Keller map, vanishing is equivalent to generic
-degree one.
+degree one. In that degree the source-intersection theorem recovers a
+polynomial inverse, giving the equivalence of planar vanishing and the
+planar Jacobian conjecture.
 
 The comparison follows the distinction in the descendant
 `galois-obstruction-theory`: extending a projector and making its image
@@ -228,6 +233,27 @@ theorem planarVanishing_iff_forall_genericDegree_eq_one :
     exact (planarObstructionIdeal_eq_bot_iff_genericDegree_eq_one F hKeller).mp (h F hKeller)
   · intro h F hKeller
     exact (planarObstructionIdeal_eq_bot_iff_genericDegree_eq_one F hKeller).mpr (h F hKeller)
+
+/-- For a planar Keller map, vanishing forces generic degree one. Birationality
+then gives a polynomial inverse through the source-intersection theorem. -/
+theorem planarPolynomialAutomorphism_iff_obstructionIdeal_eq_bot_of_isKeller
+    (F : PlanarPolynomialMap) (hKeller : IsPlanarKeller F) :
+    IsPolynomialAutomorphism F ↔ obstructionIdeal F = ⊥ := by
+  refine ⟨obstructionIdeal_eq_bot_of_isPolynomialAutomorphism, fun hVanishing => ?_⟩
+  have hDegree := (planarObstructionIdeal_eq_bot_iff_genericDegree_eq_one F hKeller).mp hVanishing
+  exact isPolynomialAutomorphism_of_isKeller_of_functionFieldExtensionTrivial F hKeller
+    (polynomialFunctionFieldExtensionTrivial_of_finrank_eq_one F hDegree)
+
+/-- Universal collision vanishing is equivalent to the planar Jacobian
+conjecture by the mapwise Keller criterion. -/
+theorem planarVanishing_iff_planarJacobianConjecture :
+    PlanarVanishing ↔ PlanarJacobianConjecture := by
+  constructor
+  · intro h F hKeller
+    exact (planarPolynomialAutomorphism_iff_obstructionIdeal_eq_bot_of_isKeller F hKeller).mpr
+      (h F hKeller)
+  · intro h F hKeller
+    exact obstructionIdeal_eq_bot_of_isPolynomialAutomorphism (h F hKeller)
 
 end
 

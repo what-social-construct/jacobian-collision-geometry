@@ -16,6 +16,8 @@ module, so the torsion annihilator theorem forces its classes to vanish.
 
 The total-degree bound is essential to this construction. It is not a
 generic-degree-two hypothesis or a theorem for arbitrary planar maps.
+In this degree range quotient vanishing makes the base map to the fixed
+algebra surjective and gives module-finiteness of the polynomial source.
 -/
 
 set_option autoImplicit false
@@ -142,6 +144,31 @@ theorem planarKellerInvariantQuotient_eq_zero_of_totalDegree_le_two
     hLift hProjection (evaluationDegreeStage ℂ x p.totalDegree)
     (fun i n hn => derivation_mem_evaluationDegreeStage
       x (delta i) (v i) (hv i) (hGenerator' i) p.totalDegree hn) z hz
+
+/-- The fixed algebra of the marked normal closure consists of base elements
+when both planar Keller coordinates have total degree at most two. -/
+theorem planarKellerInvariantBase_surjective_of_totalDegree_le_two
+    (D : PolynomialNormalClosureData F N) (hKeller : IsPlanarKeller F)
+    (hDegree : ∀ j : Fin 2, (F j).totalDegree ≤ 2) :
+    Function.Surjective
+      (algebraMap (PolynomialImageAlgebra F) (polynomialConjugateInvariantAlgebra D)) := by
+  obtain ⟨c, hc, hJ⟩ := hKeller
+  intro z
+  exact (Submodule.Quotient.mk_eq_zero _).mp
+    (planarKellerInvariantQuotient_eq_zero_of_totalDegree_le_two
+      D c hc hJ hDegree (Submodule.Quotient.mk z))
+
+/-- The finite stable stages in total degree at most two fill the invariant
+target open, so the original polynomial source is finite over the image. -/
+theorem planarKellerSource_finite_of_totalDegree_le_two
+    (F : PlanarPolynomialMap) (hKeller : IsPlanarKeller F)
+    (hDegree : ∀ j : Fin 2, (F j).totalDegree ≤ 2) :
+    Module.Finite (PolynomialImageAlgebra F) PlanePolynomial := by
+  letI := polynomialCanonicalNormalClosure_isSeparable F hKeller
+  let D := polynomialCanonicalNormalClosureData F hKeller
+  apply polynomialSource_finite_of_conjugateInvariantBoundary_eq_top D hKeller
+  exact (polynomialConjugateInvariantAlgebra_surjective_iff_boundary_eq_top D hKeller).mp
+    (planarKellerInvariantBase_surjective_of_totalDegree_le_two D hKeller hDegree)
 
 end
 

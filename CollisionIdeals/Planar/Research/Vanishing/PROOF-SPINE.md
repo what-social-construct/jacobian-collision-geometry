@@ -11,8 +11,11 @@ Use the existing declarations:
   [Equivalences/Vanishing.lean](../../Equivalences/Vanishing.lean): the same goal
   is $I_R(F)=I_\Delta$.
 - `planarJacobianConjecture_iff_planarVanishing` in
-  [Equivalences/JacobianConjecture.lean](../../Equivalences/JacobianConjecture.lean):
-  the equivalence with polynomial invertibility takes Ax--Grothendieck explicitly.
+  [Equivalences/JacobianConjecture.lean](../../Equivalences/JacobianConjecture.lean)
+  uses Ax--Grothendieck. The finite separable comparison gives the same
+  equivalence through generic degree one and source intersection, with no
+  geometric hypothesis. See `planarVanishing_iff_planarJacobianConjecture` in
+  [FiniteSeparableComparison.lean](FiniteSeparableComparison.lean).
 
 Write $A=\mathbb C[x,y]$, $B=\mathbb C[P,Q]$,
 $K=\mathrm{Frac}(B)$, $L=\mathrm{Frac}(A)$,
@@ -367,12 +370,14 @@ gives a conditional equivalence between the target and the active
 `PlanarJacobianConjecture`, with no Ax--Grothendieck hypothesis. It is
 not a proof of the universal target.
 
-The cover $E/E^G$ is already finite étale; if $E^G=B$ were proved, a
-direct finite-étale-rigidity endpoint should avoid purity. That shorter
-formal bridge is not claimed here. The substantive open implication
-remains universal boundary emptiness, or equivalently the exclusion
-of a nonzero class in $E^G/B$; the constructed visible source pole is
-a witness to the difficulty, not a contradiction.
+The pullback description of the finite normalization now gives a second
+proof of the reverse implication. If $B\to E^G$ is surjective, the
+invariant open immersion is an isomorphism. The finite étale conjugate
+cover over this open identifies with the entire normal cover. Finite-étale
+rigidity yields vanishing, and the degree-one source-intersection theorem
+gives automorphy. The open question is whether every planar Keller map
+satisfies $E^G=B$. [InvariantCoverVanishing.lean](InvariantCoverVanishing.lean)
+and [FiniteSeparableComparison.lean](FiniteSeparableComparison.lean)
 
 ## Coherent derivation exclusion
 
@@ -686,7 +691,10 @@ This is a bound on **total coordinate-polynomial degree**, not generic
 degree. The construction takes marked normal-closure data and derives
 finite-stage preservation internally. It uses no purity, finite-étale
 rigidity, supplied uniform denominator, or local-cohomology comparison.
-The already available boundary and vanishing endpoints remain separate.
+The zero quotient makes $B\to E^G$ surjective. This gives finiteness of
+the actual polynomial source, and finite-étale rigidity gives vanishing
+of the collision obstruction. [TotalDegreeTwoStage.lean](TotalDegreeTwoStage.lean)
+and [TotalDegreeTwoVanishing.lean](TotalDegreeTwoVanishing.lean)
 
 On the Noetherian affine base, the finite $B$-stage has the usual
 coherent-sheaf interpretation ([Stacks, Tag 01XZ](https://stacks.math.columbia.edu/tag/01XZ)).

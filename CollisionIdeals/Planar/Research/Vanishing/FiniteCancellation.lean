@@ -1,5 +1,7 @@
 import CollisionIdeals.Planar.Research.Vanishing.StrictCancellationTarget
 import CollisionIdeals.Planar.Research.Vanishing.FiniteBoundary
+import CollisionIdeals.Planar.Research.Vanishing.InvariantCoverVanishing
+import CollisionIdeals.General.Keller.ConjugateInvariantObstruction
 import Mathlib.RingTheory.Valuation.LocalSubring
 
 /-!
@@ -115,6 +117,80 @@ theorem planarSource_finite_of_normalizationToIntermediate_surjective
   letI := polynomialSourceFunctionField_finiteDimensional_of_isKeller F hKeller
   letI := polynomialSourceFunctionField_isSeparable_of_isKeller F hKeller
   exact polynomialSource_finite_of_normalizationToIntermediate_surjective F hSurjective
+
+/-- Finiteness of the source makes every conjugate coordinate integral over the
+target. A fixed element is then integral in the target fraction field and
+belongs to the normal target ring. -/
+theorem invariantBase_surjective_of_source_finite
+    {F : PlanarPolynomialMap} {N : Type} [Field N]
+    [Algebra (PolynomialMapBaseFunctionField F) N]
+    [Algebra.IsSeparable (PolynomialMapBaseFunctionField F) N]
+    [Module.Finite (PolynomialImageAlgebra F) PlanePolynomial]
+    (D : PolynomialNormalClosureData F N) :
+    Function.Surjective (algebraMap (PolynomialImageAlgebra F)
+      (polynomialConjugateInvariantAlgebra D)) := by
+  let B := PolynomialImageAlgebra F
+  let K := PolynomialMapBaseFunctionField F
+  letI : Algebra B K := OreLocalization.instAlgebra
+  letI : SMul B K := Algebra.toSMul
+  letI : Algebra B N := polynomialNormalExtensionBaseAlgebra (F := F) (N := N)
+  letI : SMul B N := Algebra.toSMul
+  letI : IsScalarTower B K N := IsScalarTower.of_algebraMap_eq fun _ => rfl
+  letI := D.finiteIntermediate
+  letI := polynomialImageAlgebra_isIntegrallyClosed_of_finiteDimensional F
+  have hIntegral : polynomialConjugateAlgebra D ≤ integralClosure B N := by
+    apply Algebra.adjoin_le
+    rintro _ ⟨⟨g, i⟩, rfl⟩
+    exact (IsIntegral.of_finite B (X i : PlanePolynomial)).map
+      (polynomialConjugateSourceMapOverImage D g)
+  intro z
+  obtain ⟨t, ht⟩ :=
+    (polynomialConjugateInvariantAlgebra_mem_iff_baseField D z.val).mp z.property
+  have htIntegral : IsIntegral B (algebraMap K N t) := ht ▸ hIntegral z.val.property
+  obtain ⟨b, hb⟩ := IsIntegrallyClosed.algebraMap_eq_of_integral
+    ((isIntegral_algebraMap_iff (algebraMap K N).injective).mp htIntegral)
+  exact ⟨b, Subtype.ext (Subtype.ext ((congrArg (algebraMap K N) hb).trans ht))⟩
+
+/-- The normalization-to-source and target-to-invariant inclusions are
+surjective under exactly the same conditions for a planar Keller map. -/
+theorem normalizationToIntermediate_surjective_iff_invariantBase_surjective
+    {F : PlanarPolynomialMap} {N : Type} [Field N]
+    [Algebra (PolynomialMapBaseFunctionField F) N]
+    [Algebra.IsSeparable (PolynomialMapBaseFunctionField F) N]
+    (D : PolynomialNormalClosureData F N) (hKeller : IsPlanarKeller F) :
+    Function.Surjective (normalizationToIntermediate
+      (B := PolynomialImageAlgebra F) (A := PlanePolynomial)
+      (E := PolynomialMapSourceFunctionField F)) ↔
+    Function.Surjective (algebraMap (PolynomialImageAlgebra F)
+      (polynomialConjugateInvariantAlgebra D)) := by
+  constructor
+  · intro h
+    letI := planarSource_finite_of_normalizationToIntermediate_surjective F hKeller h
+    exact invariantBase_surjective_of_source_finite D
+  · intro h
+    letI := polynomialSource_finite_of_conjugateInvariantBoundary_eq_top D hKeller
+      ((polynomialConjugateInvariantAlgebra_surjective_iff_boundary_eq_top D hKeller).mp h)
+    exact normalizationToIntermediate_surjective_of_finite
+      (PolynomialImageAlgebra F) PlanePolynomial (PolynomialMapSourceFunctionField F)
+
+/-- For a planar Keller map, the normalization covers the full source ring
+exactly when its collision obstruction vanishes. Finite-étale rigidity is
+used only to deduce vanishing. -/
+theorem planarObstructionIdeal_eq_bot_iff_normalizationToIntermediate_surjective
+    (hRigidity : AffinePlaneFiniteEtaleRigidity)
+    (F : PlanarPolynomialMap) (hKeller : IsPlanarKeller F) :
+    obstructionIdeal F = ⊥ ↔
+    Function.Surjective (normalizationToIntermediate
+      (B := PolynomialImageAlgebra F) (A := PlanePolynomial)
+      (E := PolynomialMapSourceFunctionField F)) := by
+  let D := polynomialCanonicalNormalClosureData F hKeller
+  letI := polynomialCanonicalNormalClosure_isSeparable F hKeller
+  rw [normalizationToIntermediate_surjective_iff_invariantBase_surjective D hKeller]
+  constructor
+  · intro h
+    exact (polynomialConjugateInvariantAlgebra_surjective_iff_boundary_eq_top D hKeller).mpr
+      (polynomialConjugateInvariantBoundaryIdeal_eq_top_of_obstructionIdeal_eq_bot D hKeller h)
+  · exact Research.planarVanishing_of_invariantBase_surjective hRigidity D hKeller
 
 /-- Surjectivity of the actual normalization-to-source map excludes the
 strict boundary state, through the proved finite-normalization transfer. -/
