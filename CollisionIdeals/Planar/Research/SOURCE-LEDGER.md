@@ -816,6 +816,30 @@ The source build and importing-client checks pass on Lean 4.28.0;
 the [proof spine](Vanishing/PROOF-SPINE.md#constructed-coordinate-relations-and-the-affine-secant)
 records their scope and the seven standard-axiom dependency audits.
 
+### Differentiated actual relations
+
+[RelationDifferential.lean](../../General/Normalization/RelationDifferential.lean)
+applies Mathlib's `Derivation.apply_aeval_eq` to an arbitrary vanishing
+relation, retaining the base-coefficient derivative term. It gives an
+exact cancellation test in an additive lattice without a monicity or
+base-integrality premise. This is an independent algebraic extension
+of the earlier monogenic-generator test.
+
+[CoordinateRelationDifferential.lean](Vanishing/CoordinateRelationDifferential.lean)
+specializes it to the constructed $H_i$, derives the inverse-Jacobian
+coefficient matrix identity, and transports it using the already proved
+normal Keller frame. Separability proves the actual evaluated derivatives
+nonzero. The conjugate numerator and denominator both change with the
+sheet, so these identities provide equivariance, not their global
+fixedness. The original local inertia theorem still has its exact
+regular-sheet hypothesis and subgroup conclusion.
+
+The object bench computes the divisibility failure for the earlier
+open-source control: $\nu=-1$ is regular at $(t)$ but is not a multiple
+of $j=2t$ in that DVR. Its two-term complex has boundary support. These
+are direct computations in the control, not formalized geometric
+comparison theorems for an arbitrary planar Keller map.
+
 ## Ledger maintenance
 
 For a new source, record its version or stable tag, exact passage and

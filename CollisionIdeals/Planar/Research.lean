@@ -37,18 +37,24 @@ import CollisionIdeals.Planar.Research.Vanishing.LocalCollision
 import CollisionIdeals.Planar.Research.Vanishing.InertiaCoordinates
 import CollisionIdeals.Planar.Research.Vanishing.PolarCancellation
 import CollisionIdeals.Planar.Research.Vanishing.BoundaryInitialResidue
+import CollisionIdeals.Planar.Research.Vanishing.StrictCancellationTarget
 import CollisionIdeals.Planar.Research.Vanishing.WeightedJacobian
 import CollisionIdeals.Planar.Research.Vanishing.LeadingFaceDiagnostic
 import CollisionIdeals.Planar.Research.Vanishing.CancellationBudget
 import CollisionIdeals.Planar.Research.Vanishing.TwoSidedCancellation
+import CollisionIdeals.Planar.Research.Vanishing.TargetFrameNormalization
 import CollisionIdeals.Planar.Research.Vanishing.OppositeDegreeExclusion
+import CollisionIdeals.Planar.OffDiagonalComponents
+import CollisionIdeals.Planar.OffDiagonalGenericSecantRank
 import CollisionIdeals.Planar.Research.Vanishing.FiniteSeparableComparison
 import CollisionIdeals.Planar.Research.Vanishing.CoordinateRelations
+import CollisionIdeals.Planar.Research.Vanishing.CoordinateRelationDifferential
 import CollisionIdeals.Planar.Research.Vanishing.GaloisDescent
 import CollisionIdeals.Planar.Research.Vanishing.Ramification
 import CollisionIdeals.Planar.Research.Vanishing.GaloisRigidity
 import CollisionIdeals.Planar.Research.Vanishing.FiniteBoundary
 import CollisionIdeals.Planar.Research.Vanishing.BoundaryCriterion
+import CollisionIdeals.Planar.Research.Vanishing.InvariantBaseJacobianConjecture
 import CollisionIdeals.Planar.Research.PrincipalPartsStrategy
 import CollisionIdeals.Planar.Research.TraceStageAudit
 import CollisionIdeals.Planar.Research.FixedMovingBoundaryPrincipalParts
@@ -161,6 +167,13 @@ This umbrella keeps the experimental modules separate from the public
   the two geometric inputs above. No Ax--Grothendieck or Keller--Galois
   rigidity input is needed for that boundary characterization.
   Actual Keller-specific conormal vanishing remains open;
+* the canonical universal target that the actual invariant base equals
+  the polynomial target base is now named PlanarInvariantBase. It is
+  conditionally equivalent to the active PlanarJacobianConjecture using
+  explicit branch-purity and affine-plane finite-etale inputs. The
+  conjecture-to-invariant-base direction needs neither input, and no
+  Ax--Grothendieck or independent Keller--Galois rigidity premise is
+  used. The universal invariant-base target is not proved;
 * a regular pair in the actual target-boundary ideal excludes the
   height-one prime extracted from a nonzero invariant quotient class.
   The resulting quotient-vanishing implication is conditional on the

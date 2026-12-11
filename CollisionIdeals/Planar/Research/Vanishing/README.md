@@ -15,9 +15,11 @@ F\text{ planar Keller}\quad\Longrightarrow\quad
 The existing Lean name is `CollisionIdeals.PlanarVanishing`, in
 [Statements/Vanishing.lean](../../Statements/Vanishing.lean). It is a theorem
 target, not an axiom or a proved theorem. There is no generic-degree restriction
-in this target. Generic degree two is a settled special case conditional on
-the stated Keller--Galois rigidity input, not the scope of the full program.
-
+in this target. Generic degree two is now excluded directly by
+[quadratic parity](QuadraticParity.lean), a planar specialization of the
+[dimension-independent visible-divisor theorem](../../../General/Keller/GenericDegreeTwoParity.lean).
+The older rigidity-based API remains in place; neither result proves the
+unrestricted planar vanishing target.
 The [finite separable comparison square](PROOF-SPINE.md#finite-separable-comparison-square)
 now identifies the actual secant projector with the generic residual
 unit $(0,1)$ and proves $\mathrm{Obs}(F)=0\iff d_F=1$ for every planar
@@ -38,6 +40,35 @@ projector times the product of their evaluated derivatives. Descent of
 both derivatives suffices for vanishing, without a primitive-coordinate
 premise. Cancelling the diagonal projector already requires vanishing;
 the comparison does not establish that descent.
+The [differentiated-relation calculation](PROOF-SPINE.md#differentiated-relations-and-conjugate-sheets)
+gives the coefficient matrix identity and its transport to each conjugate
+sheet. At a valuation ring, it isolates the exact derivative-multiple
+condition for a coordinate derivative to be regular. Galois equivariance
+and local inertia fixedness still leave global derivative descent open.
+The [low-degree Jacobian theorem](LowGenericDegreeJacobian.lean) combines this
+exclusion with the degree-one birational Keller endpoint: every planar Keller
+map of generic degree at most two is a polynomial automorphism.
+
+The [direct residual comparison](PROOF-SPINE.md#direct-residual-comparison)
+identifies the target-generic fiber of the actual planar first-colon
+quotient with the marked-root residual algebra. The affine residual
+injects into that fiber, so vanishing can be tested there without a
+divisor argument. For $d=[L:K]$ the generic residual has dimension
+$d(d-1)$ over $K$; its affine ideal is radical. The same comparison now
+labels every affine irreducible component by a monic irreducible factor
+of the marked residual polynomial: no component is lost over the generic
+point. This still does not prove universal vanishing.
+
+The [affine secant calculation](PROOF-SPINE.md#the-secant-matrix-on-an-affine-component)
+factors the ordered secant matrix on every residual component without
+localizing. Its rank drops to zero at a field-valued point exactly when
+the mixed corner is a third point in the same fiber, with both coordinate
+differences nonzero. This describes the rank-zero locus; it does not
+show that the locus is empty. With the explicit premise that the first
+source coordinate generates the function-field extension,
+[OffDiagonalGenericSecantRank.lean](../../OffDiagonalGenericSecantRank.lean)
+puts the rank-zero locus over the zero set of one nonzero element of $B$.
+Hence the secant has rank one at the generic point of each component.
 
 The current findings are exact characterizations. Identifying the shared
 rings with their images in the marked normal closure gives
@@ -59,6 +90,11 @@ for every Keller map.
 
 The complementary normal-closure condition is also packaged map by map:
 $\mathrm{Obs}(F)=0\iff L/K\text{ normal}\iff N=\iota(L)\iff H=1$.
+The [higher-degree collision checkpoint](PROOF-SPINE.md)
+records what $H\ne1$ now supplies: a selected generic field quotient of
+$L\otimes_K L$ of left-$L$ degree greater than one, plus a concrete
+polynomial collision-ring image. It does not yet construct that image's
+normalization boundary or prove $H=1$.
 The planar obstruction equivalence takes only Keller--Galois rigidity,
 in the normality-to-vanishing direction. The other direction follows
 directly from collision-coordinate equality, without Ax--Grothendieck;
@@ -72,6 +108,20 @@ so the implication to source regularity and empty boundary needs neither
 Ax--Grothendieck nor Galois rigidity. The converse retains exactly
 `BranchPurityA2` and `AffinePlaneFiniteEtaleRigidity` from the existing
 finite-boundary endpoint. No universal vanishing assertion is added.
+
+The [invariant-base reduction](InvariantBaseJacobianConjecture.lean)
+names the canonical universal target `PlanarInvariantBase`: for every
+planar Keller map, the actual inclusion $B\to E^G$ is surjective, hence
+$E^G=B$. It proves, map by map for any supplied separable marked normal
+closure, automorphy $\Rightarrow E^G=B$ without geometric inputs and the
+reverse implication with `BranchPurityA2` and
+`AffinePlaneFiniteEtaleRigidity` explicit. Thus the canonical universal
+target is conditionally equivalent to the active
+[`PlanarJacobianConjecture`](../../Statements/JacobianConjecture.lean),
+without Ax--Grothendieck or a separate Keller--Galois rigidity premise.
+This is a reduction of the open target, not its proof. The recent
+visible-source-pole and finite-stage-escape certificates do not supply
+universal surjectivity.
 
 Maintain three working documents:
 
@@ -218,6 +268,18 @@ common leading zeros with nonzero weighted radial vector in the balanced
 case. An actual polynomial automorphism shows that the strict case admits
 such zeros: lower polar terms survive. Successive cancellation, rather
 than a contradiction from the leading face alone, remains the target.
+[StrictCancellationTarget.lean](StrictCancellationTarget.lean) records the
+strict positive-positive actual-divisor case. A proved bridge places an
+already selected moved sheet there when both sharp target degrees are
+positive. Combined with the boundary certificate, it splits any
+ramified divisor into that strict case or a selected sheet with one
+nonpositive target degree. [TargetFrameNormalization.lean](TargetFrameNormalization.lean)
+uses an invertible linear target shear in the latter case. It proves
+that every actual ramified divisor has a same-D target frame with both
+sharp degrees positive and strict defect, while Keller, the image algebra,
+and regularity in the original boundary DVR are preserved. The shear
+may manufacture coincident leading forms, so this is a normalization of
+cases, not an exclusion of poles or a proof of `PlanarVanishing`.
 
 The [one-step cancellation budget](PROOF-SPINE.md#weighted-cancellation-budget-and-target-shears)
 reuses the existing frame identity to bound a genuine degree drop:

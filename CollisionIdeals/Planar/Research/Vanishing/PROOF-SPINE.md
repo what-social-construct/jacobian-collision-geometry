@@ -202,6 +202,178 @@ test with the finite separable degree-one criterion. The seven audited
 construction, secant, cancellation, square, and endpoint declarations use
 only `propext`, `Classical.choice`, and `Quot.sound`.
 
+## Differentiated relations and conjugate sheets
+
+[CoordinateRelationDifferential.lean](CoordinateRelationDifferential.lean)
+uses the actual relations constructed above. Put $j_i=H_i'(x_i)$ and
+let $\delta_0,\delta_1$ be the existing Keller derivations dual to $P,Q$.
+For $H_i=\sum_n a_{i,n}T^n$, retain the coefficient term
+$\nu_{i,k}=\sum_n\delta_k(a_{i,n})x_i^n$. The target-polynomial frame
+identities identify this with the evaluated target partial of $H_i$.
+Differentiating $H_i(x_i)=0$ gives
+
+```math
+\nu_{i,k}+j_i\delta_k(x_i)=0,\qquad
+(\nu_{i,k})_{i,k}\,J_F=-\operatorname{diag}(j_0,j_1).
+```
+
+The matrix identity holds in the original polynomial source. It is not
+an invariance statement. On a conjugate sheet $\varphi_g$, the normal
+frame gives $\delta_k\varphi_g(x_i)=\varphi_g(\delta_kx_i)$ and the
+coefficient term is $\varphi_g(\nu_{i,k})$. The derivative is likewise
+$\varphi_g(j_i)$. Both factors transport; comparing the differentiated
+identities does not identify the derivative values on distinct sheets.
+
+Separability and the constructed nonzero scale prove $j_i\ne0$.
+[RelationDifferential.lean](../../../General/Normalization/RelationDifferential.lean)
+therefore supplies an exact test at any valuation ring $V\subset N$:
+
+```math
+\delta_k\varphi_g(x_i)\in V
+\quad\Longleftrightarrow\quad
+\varphi_g(\nu_{i,k})\in\varphi_g(j_i)V.
+```
+
+Here the right side means an actual multiple of an element of $V$;
+it remains meaningful when $\varphi_g(j_i)$ is not in $V$.
+Nonzero derivative permits cancellation in $N$, not division within
+the valuation lattice. The relation need not be monic, and no integrality
+of $x_i$ over $B$ is assumed. This connects the constructed coordinate
+relation to the earlier adapted-generator cancellation test without
+assuming an adapted integral order exists for that coordinate.
+
+The existing local collision theorem fixes a regular source sheet under
+inertia at its center. This is a statement about that local subgroup;
+it does not assert fixedness under all of $\operatorname{Gal}(N/K)$.
+The remaining work is to obtain new divisibility or boundary control
+from the polynomial-plane hypotheses. Regularity of a few coordinate
+derivatives alone does not prove preservation of the whole normalization
+local ring. The open-source control in the object bench fails the
+displayed divisibility exactly at its omitted ramification divisor.
+
+## Direct residual comparison
+
+Write $S$ for the polynomial pair ring and $C_F^\circ=S/(I_R(F):I_\Delta)$
+for the actual affine off-diagonal quotient; $C_F$ remains the full collision algebra. The
+planar secant projector splits $C_F$ as $A\times C_F^\circ$.
+[GenericComparison.lean](../../../General/ResidualCollision/GenericComparison.lean)
+identifies the base change of the **affine quotient map** with projection
+onto the second factor of a compatible generic decomposition. The proof
+uses complementary idempotents and base change of the two projection
+kernels. It does not require a divisor calculation or a general
+localization theorem for first-colon ideals; compare the finite-type,
+flat-base-change formulation in [Stacks, Tag 0BVM](https://stacks.math.columbia.edu/tag/0BVM).
+
+For a planar Keller map, [OffDiagonalGeneric.lean](../../OffDiagonalGeneric.lean)
+therefore identifies $K\otimes_B C_F^\circ$ with
+$L[T]/(m_\alpha(T)/(T-\alpha))$ over $K$, where $m_\alpha$ is the
+minimal polynomial of a marked primitive element and is viewed in $L[T]$.
+This has dimension $d(d-1)$ over $K$ for $d=[L:K]$.
+[OffDiagonalDetection.lean](../../OffDiagonalDetection.lean) shows that
+the affine residual injects into that generic fiber by flatness, and that
+the generic fiber is zero if and only if $\mathrm{Obs}(F)=0$. Separability
+makes the affine first-colon ideal radical. These are statements about
+the actual residual quotient, not just a factor of $L\otimes_K L$.
+
+[OffDiagonalComponents.lean](../../OffDiagonalComponents.lean) now
+identifies the irreducible components of the actual affine residual with
+the monic irreducible factors over $L$ of $m_\alpha(T)/(T-\alpha)$.
+Flatness over $B$ and going down put every minimal prime over $(0)$;
+see [Stacks, Tag 00HS](https://stacks.math.columbia.edu/tag/00HS).
+Thus extension and contraction along the target-generic localization
+keep every component. In the marked-root quotient each surviving prime
+pulls back to the principal ideal of its monic factor. The affine
+first-colon ideal is the intersection of the corresponding component
+primes in $S$. If the marked residual polynomial is $1$, the index set
+is empty and the intersection is the unit ideal.
+
+This labels the components without asserting that the residual projection
+is finite or that a nonzero residual exists.
+
+## The secant matrix on an affine component
+
+Write $\Delta_i=x_i-y_i$ in $C_F^\circ$. The diagonal and first-colon
+ideals are comaximal, so the two differences generate the unit ideal
+in $C_F^\circ$. The affine secant equations annihilate the column
+$(\Delta_0,\Delta_1)^t$. [OffDiagonalSecant.lean](../../OffDiagonalSecant.lean)
+uses a Bézout relation to factor the matrix on the full affine quotient
+as a column times $(-\Delta_1,\Delta_0)$. This also holds modulo each
+of the component primes, without inverting any denominator.
+
+At a field-valued point on a component, the matrix has rank at most one.
+For the ordered secant the intervening corner is $z=(y_0,x_1)$.
+[OffDiagonalSecantRank.lean](../../OffDiagonalSecantRank.lean) shows
+that all four entries vanish precisely when both differences are nonzero
+and $F(z)=F(x)=F(y)$. The point $z$ is then distinct from both endpoints.
+If a coordinate difference is zero, the corresponding column is a
+Jacobian column at one endpoint and cannot vanish by Keller. In fact,
+on any quotient imposing rank zero, both differences are units: a
+maximal ideal containing either difference would contradict the
+field-valued criterion in its residue field.
+
+[OffDiagonalGenericSecantRank.lean](../../OffDiagonalGenericSecantRank.lean)
+gives a target denominator for this entire locus under the explicit premise
+$x_1\in K[x_0]$. Clearing the coefficients of that expression gives
+$b\in B\setminus\{0\}$ and $p\in B[T]$ with $bx_1=p(x_0)$ in $A$.
+On the quotient imposing rank zero, the right endpoint and mixed corner
+share $x_0$ and the same $B$-values. Subtraction gives $b\Delta_1=0$,
+and $\Delta_1$ is a unit there. Thus $b$ vanishes on the whole rank-zero
+quotient, not just on field-valued points. Since each affine component
+dominates $B$, this excludes rank zero at every component's generic point.
+
+For a finite extension, $K(x_0)=L$ supplies the algebra-generation premise.
+[Formanek, Theorem 2](https://citeseerx.ist.psu.edu/document?doi=6c89bf55dbbbde7702b0d0ad6b5ada4078040576&repid=rep1&type=pdf)
+proves that field equality for complex planar Keller maps. It is a literature
+reference, not a Lean import or axiom; the formal theorem takes the equality
+explicitly. Neither generic rank one nor the denominator bound excludes a
+rank-zero point over $V(b)$ or proves residual vanishing. The ramification
+and target-frame arguments below remain a separate possible route.
+
+## Direct generic-degree-two exclusion
+
+The [quadratic-parity theorem](../../../General/Keller/GenericDegreeTwoParity.lean)
+proves, in every complex ambient dimension, that a Keller map cannot have
+$[L:K]=2$. A nonsquare quadratic squareclass has an odd irreducible factor in
+$B$; Keller divisor visibility supplies a source divisor above that factor,
+and unramifiedness makes it a uniformizer of the source local DVR. Its odd
+order contradicts being a square in $L$. The
+[planar specialization](QuadraticParity.lean) needs no packaged
+Keller--Galois rigidity input. This settles only the generic-degree-two
+case, not the unrestricted vanishing endpoint.
+The [low-degree Jacobian theorem](LowGenericDegreeJacobian.lean) then uses
+generic degree one $Rightarrow L=K$ and the birational Keller source
+intersection to prove automorphy for every planar Keller map with
+$[L:K]\le 2$. The degree-two branch is impossible; the automorphy assertion
+comes from degree one. Higher generic degrees remain outside this result.
+
+## Conditional invariant-base reduction to JC(2)
+
+[InvariantBaseJacobianConjecture.lean](InvariantBaseJacobianConjecture.lean)
+names the canonical universal target that $B\to E^G$ is surjective,
+equivalently $E^G=B$ under the original inclusions. The mapwise
+equivalence is proved for any supplied separable marked normal closure:
+
+```math
+F\text{ automorphism}\ \Longrightarrow\ E^G=B,\qquad
+E^G=B\ \Longrightarrow\ F\text{ automorphism}
+```
+
+The first implication needs no geometric input. The second takes
+`BranchPurityA2` and `AffinePlaneFiniteEtaleRigidity` explicitly. It
+passes through the already proved boundary-emptiness criterion,
+collision-obstruction vanishing, normality of $L/K$, and the derived
+geometric Keller--Galois rigidity theorem. At the universal level this
+gives a conditional equivalence between the target and the active
+`PlanarJacobianConjecture`, with no Ax--Grothendieck hypothesis. It is
+not a proof of the universal target.
+
+The cover $E/E^G$ is already finite étale; if $E^G=B$ were proved, a
+direct finite-étale-rigidity endpoint should avoid purity. That shorter
+formal bridge is not claimed here. The substantive open implication
+remains universal boundary emptiness, or equivalently the exclusion
+of a nonzero class in $E^G/B$; the constructed visible source pole is
+a witness to the difficulty, not a contradiction.
+
 ## Coherent derivation exclusion
 
 [DerivationAnnihilator.lean](../../../General/Normalization/DerivationAnnihilator.lean)
@@ -1076,6 +1248,28 @@ This is a conditional distinction between the two ideals, not an
 assertion of strict containment for every map, nor an exclusion of all
 finite derivative reductions using same-image relations.
 
+Differentiating an inverse relation does not by itself sharpen this
+distinction. For a nontrivial normal-closure group, the
+[evaluated-projector certificate](../ConjugateFixedLocus.lean) already
+gives a polynomial $e$ in the many-sheet presentation with
+$\Phi_D(e)=1$ and diagonal value $\psi(e)=0$. Thus
+$k=1-e\in\mathfrak k_D$ has $\psi(k)=1$, so
+$\psi(\mathfrak k_D)=A$. Let $s\in B$ be a nonconstant
+boundary equation, and suppose $W$ represents $s^{-1}\in E$.
+Subtracting from $W$ the product of $k$ with a marked-sheet lift of
+$\psi(W)$ gives another representative $W_0$ with $\psi(W_0)=0$.
+Writing $\widehat s$ for the marked-sheet polynomial lift of $s$,
+the inverse relation
+$h=\widehat sW_0-1\in\mathfrak k_D$ has $\psi(h)=-1$; every
+positive-order word in the lifted Keller frames has diagonal value
+zero, since diagonal evaluation intertwines those frames with source
+derivations. In $E$ the first derivative says only
+$\delta_i(s^{-1})=-(\partial_i s)s^{-2}$, and iteration is the
+existing target pole tower. Hence diagonal values of the relation
+and its frame derivatives cannot rule out the inverse. A further
+argument must control mixed-sheet representatives at a visible source
+divisor or supply an independent upper bound on their pole growth.
+
 Verification (2026-11-10, Lean 4.28.0): the regular-pair and
 diagonal-evaluation leaves pass focused builds (3004 and 2631 jobs)
 without new warnings. Independent importing clients pass six
@@ -1431,6 +1625,47 @@ $\deg_w H=2$, and neither degree is an integer multiple of the other.
 It is a control for the leading-form inference, not a Keller
 counterexample or a ramified-divisor example.
 
+[StrictCancellationTarget.lean](StrictCancellationTarget.lean) now names the
+open strict positive-positive case at the **same actual ramified DVR**:
+an inertia-moved sheet has a polar source coordinate, both target values
+are regular, and its sharp degrees satisfy
+$m,n>0$ and $m+n>w_x+w_y$. The public support bound in
+[WeightedJacobian.lean](WeightedJacobian.lean) proves
+$m+n\ge w_x+w_y$ from the nonzero constant Jacobian for *signed* support
+bounds. Combining this with the actual-divisor balanced exclusion proves
+that an already selected moved polar sheet with both sharp degrees
+positive satisfies the strict-state predicate. This is the proved
+`strictPositiveBoundaryCancellationAt_of_positive_degrees` bridge.
+The same file now combines it with the existing ramified-divisor
+certificate: a selected inertia-moved polar sheet has regular target
+values and sharp degrees with at least one positive, and satisfies
+either $m\le0$, $n\le0$, or the strict positive-positive predicate.
+This is an exhaustive **necessary-condition split**, not an exclusion
+of either branch.
+
+The target is to **exclude** that state using the higher-order
+cancellation constraints of the full polynomial Keller map;
+`StrictHigherOrderCancellationExclusion` remains a `Prop`, not an axiom
+or a proved theorem. In the original target frame, the nonpositive-degree
+branch remains as well; the frame change below merges its degree profile
+with the strict case but does not exclude it. No
+exponent-one leading relation is included as a premise.
+
+[TargetFrameNormalization.lean](TargetFrameNormalization.lean) gives a
+useful change-of-frame reduction. If $m>0\ge n$, the invertible target
+shear $(P,Q)\mapsto(P,Q+P)$ has sharp degrees $(m,m)$; the other
+orientation is symmetric. It preserves the constant Jacobian, the
+coordinate-image algebra, and regularity in the **same** boundary DVR.
+Since $m+n\ge w_x+w_y$, the new defect is strict. The actual-divisor
+wrapper proves that every putative ramified divisor admits either the
+original positive-positive frame or one of these sheared frames, with
+both degrees positive and strict defect. The normalization diagram
+remains typed by the original $F$; no transport of $D$ to the sheared
+map is claimed. This merges the degree cases for a *frame-invariant*
+future exclusion, but it is not itself an exclusion: the shear creates
+coincident leading forms, and reversing it returns to the nonpositive
+profile. Any higher-order argument must survive this change of frame.
+
 [OppositeDegreeExclusion.lean](OppositeDegreeExclusion.lean) narrows one
 branch independently. Nonzero weighted-homogeneous polynomials of
 strictly opposite signed degrees cannot have zero Jacobian: Euler's
@@ -1615,6 +1850,43 @@ closure and its fixing subgroup (the subgroup theorem uses a perfect base).
 The reverse planar characterization does not add an input to the focused
 degree-two exclusion. It does not assert that the marked field fills its
 normal closure for every Keller map.
+
+### A higher-degree generic collision witness when $H\ne1$
+
+[CoreFreeHigherOrbit.lean](../../../General/Galois/CoreFreeHigherOrbit.lean)
+specializes the proved core-free sheet action: $H\ne1$ selects $g$ with
+$[H:H\cap gHg^{-1}]>1$. Independently,
+[CollisionFactorWitness.lean](../../../General/Galois/CollisionFactorWitness.lean)
+constructs the marked evaluation
+$\phi_g:L\otimes_K L\to N$, and
+[CollisionFactorDegree.lean](../../../General/Galois/CollisionFactorDegree.lean)
+selects a $g$ for which its image is a field of degree greater than one
+over the left $L$. The same file proves $\ker\phi_g$ maximal, so this is a
+specific generic field quotient, not merely the diagonal/off-diagonal split.
+
+[PolynomialCollisionFactorWitness.lean](../../../General/Galois/PolynomialCollisionFactorWitness.lean)
+also gives an actual map $C_F\to N$ whose right-source coordinate lies
+outside the marked left field. Identifying its kernel with a particular
+irreducible component of the polynomial collision scheme, and comparing
+that component's generic field with the selected tensor quotient, remain
+separate bridges. No boundary assertion follows from the group witness.
+
+The proposed planar test is componentwise: construct the integral
+collision component $S_g$, its finite normalization $T_g$ over the left
+source ring $A$, and its [open immersion](https://stacks.math.columbia.edu/tag/02LQ)
+into $\operatorname{Spec}T_g$. Keller makes an actual component etale over
+$A$, hence normal. If a degree-greater-than-one component were finite etale
+over $A$, the usual affine-plane finite-etale rigidity would contradict its
+degree. For affine $S_g=A[y_1,y_2]$, regularity of both right coordinates at
+every height-one prime of normal $T_g$ would give $S_g=T_g$ by the
+[height-one intersection theorem](https://stacks.math.columbia.edu/tag/031T),
+and hence finiteness.
+Thus, conditional on an arbitrary-cover rigidity interface, a higher-degree
+component must omit a height-one boundary prime where some right coordinate
+has a pole. Neither that component model nor the arbitrary-cover rigidity
+interface is currently packaged in Lean; the existing interface concerns
+the normal-closure cover over the target. In particular, this checkpoint
+does not exclude the pole or prove $H=1$.
 
 Let $\iota:L\hookrightarrow N$ be the existing marked embedding. The
 coordinate-descent condition is

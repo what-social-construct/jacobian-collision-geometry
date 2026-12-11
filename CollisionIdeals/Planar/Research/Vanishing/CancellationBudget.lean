@@ -1,5 +1,6 @@
 import CollisionIdeals.General.Normalization.WeightedDegreeBounds
 import CollisionIdeals.Planar.Research.Vanishing.PolynomialSubtraction
+import CollisionIdeals.Planar.Research.Vanishing.WeightedJacobian
 
 /-!
 # The weighted budget for a single polynomial cancellation
@@ -24,32 +25,6 @@ namespace CollisionIdeals.Planar
 noncomputable section
 
 open MvPolynomial
-
-private theorem weight_le_of_mem_support_pair_jacobian
-    (w : Fin 2 → ℤ) (P Q : PlanePolynomial) (m n : ℤ)
-    (hP : ∀ a ∈ P.support, Finsupp.weight w a ≤ m)
-    (hQ : ∀ a ∈ Q.support, Finsupp.weight w a ≤ n)
-    {a : Fin 2 →₀ ℕ}
-    (ha : a ∈ (jacobianDet (![P, Q] : PlanarPolynomialMap)).support) :
-    Finsupp.weight w a ≤ m + n - w 0 - w 1 := by
-  classical
-  rw [jacobianDet_fin_two] at ha
-  simp only [Matrix.cons_val_zero, Matrix.cons_val_one] at ha
-  apply weight_le_of_mem_support_sub_int w
-    (pderiv 0 P * pderiv 1 Q) (pderiv 1 P * pderiv 0 Q)
-    (m + n - w 0 - w 1) ?_ ?_ ha
-  · intro b hb
-    have h := weight_le_of_mem_support_mul_int w
-      (pderiv 0 P) (pderiv 1 Q) (m - w 0) (n - w 1)
-      (fun a ha => weight_le_of_mem_support_pderiv_int w P 0 hP ha)
-      (fun a ha => weight_le_of_mem_support_pderiv_int w Q 1 hQ ha) hb
-    omega
-  · intro b hb
-    have h := weight_le_of_mem_support_mul_int w
-      (pderiv 1 P) (pderiv 0 Q) (m - w 1) (n - w 0)
-      (fun a ha => weight_le_of_mem_support_pderiv_int w P 1 hP ha)
-      (fun a ha => weight_le_of_mem_support_pderiv_int w Q 0 hQ ha) hb
-    omega
 
 /-- An actual leading-polynomial relation yields a nonzero residual and
 a finite sharp residual degree. Its drop from the virtual degree is

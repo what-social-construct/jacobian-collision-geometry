@@ -133,6 +133,22 @@ theorem weight_le_of_mem_support_sub_int
     exact hQ a (MvPolynomial.mem_support_iff.mpr hq)
   · exact hP a (MvPolynomial.mem_support_iff.mpr hp)
 
+/-- Addition preserves a common signed support weight bound. -/
+theorem weight_le_of_mem_support_add_int
+    (w : σ → ℤ) (P Q : MvPolynomial σ R) (m : ℤ)
+    (hP : ∀ a ∈ P.support, Finsupp.weight w a ≤ m)
+    (hQ : ∀ a ∈ Q.support, Finsupp.weight w a ≤ m)
+    {a : σ →₀ ℕ} (ha : a ∈ (P + Q).support) :
+    Finsupp.weight w a ≤ m := by
+  classical
+  have hcoeff := MvPolynomial.mem_support_iff.mp ha
+  by_cases hp : coeff a P = 0
+  · have hq : coeff a Q ≠ 0 := by
+      intro hzero
+      simp only [coeff_add, hp, hzero, add_zero, ne_eq, not_true_eq_false] at hcoeff
+    exact hQ a (MvPolynomial.mem_support_iff.mpr hq)
+  · exact hP a (MvPolynomial.mem_support_iff.mpr hp)
+
 /-- A constant scalar cannot raise a support weight bound. -/
 theorem weight_le_of_mem_support_C_mul_int
     (w : σ → ℤ) (c : R) (P : MvPolynomial σ R) (m : ℤ)
@@ -187,6 +203,38 @@ theorem weightedTotalDegree'_C_int
     (MvPolynomial.mem_support_iff.mp ha)).le, ?_⟩
   rw [(isWeightedHomogeneous_C w c).weightedHomogeneousComponent_same]
   exact C_ne_zero.mpr hc
+
+/-- Adding a polynomial of strictly lower signed weighted degree leaves
+the sharp degree unchanged. -/
+theorem weightedTotalDegree'_add_eq_right_of_lt_int
+    (w : σ → ℤ) (P Q : MvPolynomial σ R) (m n : ℤ)
+    (hP : weightedTotalDegree' w P = (m : WithBot ℤ))
+    (hQ : weightedTotalDegree' w Q = (n : WithBot ℤ))
+    (hmn : m < n) :
+    weightedTotalDegree' w (P + Q) = (n : WithBot ℤ) := by
+  have hPb : ∀ a ∈ P.support, Finsupp.weight w a ≤ n := by
+    intro a ha
+    exact (weight_le_of_weightedTotalDegree'_eq_int w P hP ha).trans (le_of_lt hmn)
+  have hQb : ∀ a ∈ Q.support, Finsupp.weight w a ≤ n :=
+    fun a ha => weight_le_of_weightedTotalDegree'_eq_int w Q hQ ha
+  apply (weightedTotalDegree'_eq_coe_int_iff w (P + Q) n).mpr
+  refine ⟨fun a ha => weight_le_of_mem_support_add_int w P Q n hPb hQb ha, ?_⟩
+  have hPtop : weightedHomogeneousComponent w n P = 0 := by
+    apply weightedHomogeneousComponent_eq_zero' n P
+    intro a ha
+    exact ne_of_lt ((weight_le_of_weightedTotalDegree'_eq_int w P hP ha).trans_lt hmn)
+  rw [map_add, hPtop, zero_add]
+  exact weightedHomogeneousComponent_ne_zero_of_degree'_eq_int w Q hQ
+
+/-- Symmetric form of the strict-degree addition rule. -/
+theorem weightedTotalDegree'_add_eq_left_of_gt_int
+    (w : σ → ℤ) (P Q : MvPolynomial σ R) (m n : ℤ)
+    (hP : weightedTotalDegree' w P = (m : WithBot ℤ))
+    (hQ : weightedTotalDegree' w Q = (n : WithBot ℤ))
+    (hnm : n < m) :
+    weightedTotalDegree' w (P + Q) = (m : WithBot ℤ) := by
+  rw [add_comm]
+  exact weightedTotalDegree'_add_eq_right_of_lt_int w Q P n m hQ hP hnm
 
 section Domain
 

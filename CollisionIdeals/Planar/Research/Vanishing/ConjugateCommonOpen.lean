@@ -1,6 +1,5 @@
 import CollisionIdeals.Planar.Research.Vanishing.ConjugateNormalizationOpen
-import Mathlib.RingTheory.Localization.AtPrime.Basic
-import Mathlib.RingTheory.Localization.AsSubring
+import CollisionIdeals.General.Normalization.AffineOpenLocalRing
 
 /-!
 # Local regularity of all conjugate sheets
@@ -22,77 +21,6 @@ namespace CollisionIdeals.Planar.Research
 open AlgebraicGeometry CategoryTheory
 
 noncomputable section
-
-universe u
-
-private theorem mem_range_specMap_iff_exists_algHom_localization
-    (R A : Type u) [CommRing R] [CommRing A] [Algebra R A]
-    (hOpen : IsOpenImmersion
-      (Spec.map (CommRingCat.ofHom (algebraMap R A))))
-    (q : PrimeSpectrum R) :
-    q ∈ Set.range (Spec.map (CommRingCat.ofHom (algebraMap R A))).base ↔
-      Nonempty (A →ₐ[R] Localization.AtPrime q.asIdeal) := by
-  let f := Spec.map (CommRingCat.ofHom (algebraMap R A))
-  letI : IsOpenImmersion f := hOpen
-  constructor
-  · rintro ⟨p, rfl⟩
-    let q : PrimeSpectrum R := f.base p
-    let l := Localization.localRingHom q.asIdeal p.asIdeal (algebraMap R A) rfl
-    let e : CommRingCat.of (Localization.AtPrime q.asIdeal) ≅
-        CommRingCat.of (Localization.AtPrime p.asIdeal) :=
-      (Spec.stalkIso (.of R) q).symm ≪≫ asIso (f.stalkMap p) ≪≫
-        Spec.stalkIso (.of A) p
-    have he : e.hom = CommRingCat.ofHom l := by
-      dsimp [e]
-      rw [← Scheme.localRingHom_comp_stalkIso]
-      simp only [Category.assoc, Iso.inv_hom_id, Category.comp_id]
-      change (Spec.stalkIso (.of R) (PrimeSpectrum.comap (algebraMap R A) p)).inv ≫
-        (Spec.stalkIso (.of R) (PrimeSpectrum.comap (algebraMap R A) p)).hom ≫
-          CommRingCat.ofHom l = CommRingCat.ofHom l
-      simp
-    let h : A →+* Localization.AtPrime q.asIdeal :=
-      e.commRingCatIsoToRingEquiv.symm.toRingHom.comp
-        (algebraMap A (Localization.AtPrime p.asIdeal))
-    refine ⟨{ h with commutes' := ?_ }⟩
-    intro r
-    apply e.commRingCatIsoToRingEquiv.injective
-    change e.commRingCatIsoToRingEquiv
-        (e.commRingCatIsoToRingEquiv.symm
-          (algebraMap A (Localization.AtPrime p.asIdeal) (algebraMap R A r))) = _
-    rw [RingEquiv.apply_symm_apply]
-    change algebraMap A (Localization.AtPrime p.asIdeal) (algebraMap R A r) =
-      e.hom.hom (algebraMap R (Localization.AtPrime q.asIdeal) r)
-    rw [he]
-    exact (Localization.localRingHom_to_map q.asIdeal p.asIdeal
-      (algebraMap R A) rfl r).symm
-  · rintro ⟨h⟩
-    let p : PrimeSpectrum A :=
-      PrimeSpectrum.comap h.toRingHom
-        ⟨IsLocalRing.maximalIdeal (Localization.AtPrime q.asIdeal), inferInstance⟩
-    refine ⟨p, PrimeSpectrum.ext ?_⟩
-    ext r
-    change h (algebraMap R A r) ∈
-      IsLocalRing.maximalIdeal (Localization.AtPrime q.asIdeal) ↔ r ∈ q.asIdeal
-    rw [h.commutes]
-    exact IsLocalization.AtPrime.to_map_mem_maximal_iff _ _ r
-
-private theorem algHom_eq_of_fractionRing_base
-    {R A K : Type u} [CommRing R] [IsDomain R] [CommRing A]
-    [Field K] [Algebra R A] [Algebra R K] [IsFractionRing R K]
-    (e f : A →ₐ[R] K) (he : Function.Injective e) : f = e := by
-  ext a
-  obtain ⟨r, s, hs, hfrac⟩ := IsFractionRing.div_surjective (A := R) (e a)
-  have hsK : algebraMap R K s ≠ 0 :=
-    IsFractionRing.to_map_ne_zero_of_mem_nonZeroDivisors hs
-  have hCrossK : algebraMap R K s * e a = algebraMap R K r := by
-    rw [mul_comm]
-    exact ((div_eq_iff hsK).mp hfrac).symm
-  have hCrossA : algebraMap R A s * a = algebraMap R A r := by
-    apply he
-    simpa only [map_mul, e.commutes] using hCrossK
-  have hCrossF : algebraMap R K s * f a = algebraMap R K r := by
-    simpa only [map_mul, f.commutes] using congrArg f hCrossA
-  exact mul_left_cancel₀ hsK (hCrossF.trans hCrossK.symm)
 
 variable {F : PlanarPolynomialMap} {N : Type} [Field N]
 variable [Algebra (PolynomialMapBaseFunctionField F) N]

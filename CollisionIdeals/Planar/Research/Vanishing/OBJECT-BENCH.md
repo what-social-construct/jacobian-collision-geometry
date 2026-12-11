@@ -15,6 +15,23 @@ their hypotheses and review status, and research analogies. It also records
 the proposed coherent derivation argument separately from its source of
 inspiration and from the missing Keller-specific application.
 
+## Candidate proof of the first-coordinate premise
+
+The [rank-zero denominator result](PROOF-SPINE.md#the-secant-matrix-on-an-affine-component)
+uses $L=K(x_0)$ as an explicit field-theoretic input. One possible
+direct proof uses only the one-variable divided differences over
+$k=\mathbb C(x_0)$. For nonconstant $R\in k[T]$, the divided difference
+$D_R(T,U)=(R(T)-R(U))/(T-U)$ has total degree $\deg R-1$, and its
+diagonal restriction $R'$ has that same degree in characteristic zero.
+As restriction to the diagonal cannot raise degree, multiplicativity
+of degree forces the same degree equality for every factor of $D_R$.
+A common factor of $D_P,D_Q$ therefore cannot be nonconstant: its
+diagonal restriction divides $P',Q'$, which have a Bézout relation
+from the Keller determinant. Gauss's lemma then gives coprimality over
+$k(T)[U]$, excluding a second conjugate fixing $k(P,Q)$ and proving the
+coordinate premise by separability. This is a proof route to formalize,
+not an input wired into the current Lean result.
+
 ## Fixed fractional normalization test
 
 The [source and normalization comparison](PROOF-SPINE.md#source-restriction-and-normalization-comparison)
@@ -207,10 +224,12 @@ vanishing. This comparison is research motivation, not an added Lean premise.
 | Visible conjugate center in [General/Normalization/VisibleConjugateCenter.lean](../../../General/Normalization/VisibleConjugateCenter.lean) | Proves center realization by lying-over and Galois transitivity; transports the source divisor into the actual conjugate-center family. With the supplied local-index realization, inertia fixes some sheet. All four declarations passed the targeted build. | Control the other sheets. No center-surjectivity or visibility premise is assumed; the existing diagram/index realization remains explicit in the fixed-sheet corollary. |
 | Direct local collision exclusion in [LocalCollision.lean](LocalCollision.lean) and [InertiaCoordinates.lean](InertiaCoordinates.lean) | Residue agreement forces equality of local Keller collision maps. Actual valuation inertia moving a sheet forces some source coordinate outside the valuation ring, without an index realization. | Prove regularity on a moved sheet at each nontrivial-inertia divisor. Neither closure nor regularity of the residual projector supplies this. |
 | Finite polynomial cancellation in [ValuationCancellation.lean](../../../General/Keller/ValuationCancellation.lean), specialized in [PolarCancellation.lean](PolarCancellation.lean) | A coordinate pole with regular target forces two distinct equally dominant polar terms in one actual component support. At a supplied ramified divisor, the center map derives target regularity and trivial coefficient values; core-freeness selects a moved sheet and the existing local theorem forces its pole. | Exclude the possible support resonances using the full constant-Jacobian identity. The generic polynomial step uses only its nonsingular linear part; equal dominant values certify collective cancellation, not cancellation of the chosen pair alone. |
-| Full leading-Jacobian test in [WeightedJacobian.lean](WeightedJacobian.lean), using the generic signed component and Euler lemmas | For support bounds $m,n$, the component pair has Jacobian $c$ at $m+n=w_x+w_y$, and zero otherwise. In the balanced case a common zero must have zero weighted radial vector, over any coefficient-field extension. | Excludes the balanced common-torus-zero configuration, not all ramified valuations. The actual tuple below supplies zeros for positive-degree target components; positivity of both degrees and exclusion of successive cancellation are not assumed. |
+| Full leading-Jacobian test in [WeightedJacobian.lean](WeightedJacobian.lean), using the generic signed component and Euler lemmas | A public Jacobian support bound proves $m+n\ge w_x+w_y$ for a nonzero constant Jacobian and signed support bounds. The leading component pair has Jacobian $c$ at equality and zero otherwise. At equality a common zero must have zero weighted radial vector, over any coefficient-field extension. | Excludes the balanced common-torus-zero configuration, not all ramified valuations. The actual tuple below supplies zeros for positive-degree target components; positivity of both degrees and exclusion of successive cancellation are not assumed. |
 | Global polynomial negative control in [LeadingFaceDiagnostic.lean](LeadingFaceDiagnostic.lean) | The actual polynomial automorphism $(x+y^2,y+(x+y^2)^2)$ has Jacobian one and common leading zeros at weights $(2,1)$. The displayed substitution cancels both leading forms but leaves a lower polar term. | The strict case genuinely survives the full Keller identity at leading order. Do not identify this with a pole above the affine target or a nontrivial-inertia example. |
 | Weighted cancellation budget in [CancellationBudget.lean](CancellationBudget.lean), using [WeightedDegreeBounds.lean](../../../General/Normalization/WeightedDegreeBounds.lean) and [PolynomialSubtraction.lean](PolynomialSubtraction.lean) | Given sharp degrees and the actual leading relation $Q_n^r=\lambda P_m^s$, derives a nonzero residual $R$, its degree $k$, and $0<rn-k\le D$. The exponent-one target shear preserves Keller and the same original image algebra, and gives $0\le D'<D$. | Derive the polynomial leading relation in a legal orientation, rather than only its evaluated residue. Do not assume positive residual degree, a next exponent-one step, or Keller preservation for $r>1$. The exact Jacobian formula is reused frame calculus, not new infrastructure. |
 | Actual weighted initial residues in [BoundaryInitialResidue.lean](BoundaryInitialResidue.lean), using [DivisorialWeights.lean](../../../General/Normalization/DivisorialWeights.lean), [ValuationInitialResidue.lean](../../../General/Normalization/ValuationInitialResidue.lean), and [WeightedInitialEvaluation.lean](../../../General/Normalization/WeightedInitialEvaluation.lean) | Normalizes the value group without changing the boundary DVR. The actual moved sheet supplies a positive coordinate weight, finite sharp target degrees with at least one positive, and a nonzero residue-coordinate tuple. Every positive-degree target initial form vanishes at that tuple. | This is an evaluated residue equation, not a polynomial leading-power identity. The valuation of an output sum is not identified with its maximal monomial value, and neither degree is silently required positive. |
+| Strict higher-order target in [StrictCancellationTarget.lean](StrictCancellationTarget.lean) | Names the positive-positive strict state at one actual ramified DVR: an inertia-moved sheet has a polar source coordinate; both target outputs are regular there; and $m,n>0$, $m+n>w_x+w_y$. The proved wrapper derives this state once both sharp target degrees are positive. The certificate then gives an exhaustive necessary-condition split: one degree nonpositive or the strict state, always with at least one degree positive. | `StrictHigherOrderCancellationExclusion` is still an open `Prop`, with no axiom or proof. In the original target frame both the strict and nonpositive profiles remain to be excluded before the [planar vanishing target](../../Statements/Vanishing.lean) can follow. The next row merges them only after changing the target frame. The Keller automorphism in `LeadingFaceDiagnostic` rules out a leading-zero-only argument. |
+| Same-divisor target-frame normalization in [TargetFrameNormalization.lean](TargetFrameNormalization.lean) | A linear target shear changes a positive/nonpositive sharp-degree pair to two equal positive degrees, retaining Keller, the coordinate-image algebra, and regularity at the original divisor. Combined with the actual-divisor certificate, every ramified divisor admits an original or sheared frame with positive-positive strict defect. | This is a necessary-condition reduction, not pole exclusion. The normalization diagram is still typed by the original map; the shear manufactures coincident leading forms, so a future strict-case argument must be invariant under target-frame changes rather than merely reverse the shear. |
 | Either target-shear orientation in [TwoSidedCancellation.lean](TwoSidedCancellation.lean) | Adds $(P-\lambda Q^s,Q)$ with inverse, original Jacobian constant, same image algebra, and weighted defect descent. Both orientations keep regular target values in the same supplied valuation ring and leave the source map and weights unchanged. | Prove that at least one orientation is available for the actual boundary state, or exclude that state by the full Keller identity. The swapped diagnostic already rules out using only the second-coordinate orientation. |
 | Opposite signed leading degrees in [OppositeDegreeExclusion.lean](OppositeDegreeExclusion.lean) | Euler contraction shows that nonzero opposite-degree homogeneous forms cannot have zero Jacobian. For constant Jacobian, opposite signs therefore force the balanced degree. | Does not exclude opposite signs in the balanced case: the identity at weights $(1,-1)$ is a control. Does not give an exponent-one power relation. |
 | Monomial support weights in [General/Keller/MonomialWeights.lean](../../../General/Keller/MonomialWeights.lean) | Each source variable occurs linearly in a Keller component; nonnegative integer weights on all supported monomials imply nonnegative coordinate weights, in every dimension over any field. | The mathematical monomial-valuation application uses the no-cancellation rule. General boundary valuations need not satisfy it; their cancellation is not excluded. |
@@ -1153,6 +1172,71 @@ This is **not** a full-plane polynomial Keller map and does not challenge
 Keller--Galois rigidity. Any proposed comparison must use the full source
 $A=\mathbb C[x_1,x_2]$ at an identifiable step.
 
+A sharper proper-open control retains a **visible** source divisor. Put
+
+```math
+A^\circ=\mathbb C[t,t^{-1},(2-t)^{-1},z],\qquad
+P=\frac{t-1}{t^2},\quad Q=\frac{zt^3}{2-t}.
+```
+
+The Jacobian in $(t,z)$ is $1$ everywhere on this source:
+$\partial_tP=(2-t)/t^3$ and $\partial_zQ=t^3/(2-t)$.
+Over $K=\mathbb C(P,Q)$, the marked coordinate satisfies
+$PT^2-T+1=0$. Its conjugate is $t'=t/(t-1)$, with
+$z'=-(t-1)^2z$, and hence the all-conjugate algebra is
+$E=A^\circ[(t-1)^{-1}]$; in particular $tt'=P^{-1}\in E$.
+Even the first coordinate trace has a pole:
+$\operatorname{Tr}_{L/K}(t)=t+t'=P^{-1}$.
+The height-one divisor $(t-1)$ is present in $A^\circ$ and maps
+unramifiedly to $(P)$, with $Q|_{t=1}=z$, yet $t'$ has a pole there.
+The involution moves this valuation, so its inertia is trivial.
+Thus local Keller identities, a visible source divisor, and trivial
+inertia on that branch do not control the foreign sheet. This remains
+a proper-open source, not a counterexample on the full polynomial plane.
+
+The first coordinate trace is therefore a useful *fixed-map diagnostic*,
+but its universal regularity is not a smaller planar theorem. Suppose
+one proved, for every full-plane Keller map and every height-one target
+prime $\mathfrak p$, that the traces of the source coordinates belong to
+$B_{\mathfrak p}$. Applying the claim to triangular source-coordinate
+changes and subtracting the original traces would give
+$\operatorname{Tr}_{L/K}(x^m),\operatorname{Tr}_{L/K}(y^m)
+\in B_{\mathfrak p}$ for every $m\ge1$. Newton identities then put
+the characteristic-polynomial coefficients of $x$ and $y$ in
+$B_{\mathfrak p}$. Since the normal polynomial ring $B$ is the
+[intersection of its height-one localizations](https://stacks.math.columbia.edu/tag/031T),
+both coordinates are
+integral over $B$. Hence $A$ is finite over $B$, and the program's
+explicit affine-plane finite-étale rigidity input gives invertibility.
+Thus installing a universal
+first-trace regularity hypothesis would hide essentially the full
+$JC(2)$ endpoint. For a fixed $F$ and a fixed divisor it remains a
+strictly weaker test: the three roots of $PT^3-T+1=0$ have first
+power sum $0$ but second power sum $2/P$. Thus one regular trace alone
+cannot remove foreign poles.
+
+There is nevertheless a finite **pole certificate**. Fix a height-one
+target prime $\mathfrak p$ and put $d=[L:K]$. If some conjugate of a
+source coordinate $a\in\{x,y\}$ has a pole at a full-normalization
+valuation above $\mathfrak p$, then
+
+```math
+\operatorname{Tr}_{L/K}(a^m)\notin B_{\mathfrak p}
+\quad\text{for some }1\le m\le d.
+```
+
+Indeed, if all $d$ power traces were regular, Newton identities in
+characteristic zero would put every coefficient of the degree-$d$
+characteristic polynomial of $a$ in $B_{\mathfrak p}$, even when $a$
+does not generate $L/K$. Then $a$ and all its conjugates would be
+integral over $B_{\mathfrak p}$ and hence regular in the
+[normal valuation ring](https://stacks.math.columbia.edu/tag/00IC), a contradiction.
+This reduces a foreign-sheet pole to
+a bounded list of target-field witnesses; it does **not** show that any
+listed trace is regular. Requiring all these traces for **both** source
+coordinates to be regular is itself a local boundary-emptiness
+criterion, not a permissible new hypothesis.
+
 The finite secant test is sharper than merely checking that denominators
 can be cleared. For the rational secant entry $m=-1/(2t)$,
 ```math
@@ -1252,6 +1336,98 @@ returns to the regularity gap. No extra Lean object or hypothesis has
 been added for this proposal; the current finding is the exact
 source-regularity/boundary equivalence, independently of this attempt.
 
+## Primitive residual eliminants and a selected boundary valuation (2026-11-15)
+
+For a planar Keller map, use the **left-source** ring
+$A=\mathbb C[x_1,x_2]$, the pair ring $S=A[y_1,y_2]$, and the
+planar residual ideal
+$J_{\mathrm{off}}=I_R:I_\Delta=I_R+(\delta_F)$. Put
+$R_{\mathrm{off}}=S/J_{\mathrm{off}}$ and let $z_i$ be the class of $y_i$.
+Keep the shared notation $B=\mathbb C[F_1,F_2]\subset A$,
+$K=\operatorname{Frac}(B)$, and $L=\operatorname{Frac}(A)$.
+The secant projector makes $R_{\mathrm{off}}$ an $A$-algebra retract of
+the collision ring. For Keller $F$, its $A$-flatness is now checked in
+[OffDiagonalFlat.lean](../../OffDiagonalFlat.lean); this is not a
+finiteness assertion. Its left-generic fibre
+$L\otimes_A R_{\mathrm{off}}$ is finite-dimensional over $L$.
+The target-generic collision algebra $K\otimes_B C_F$ is checked
+finite-dimensional under finite positive generic degree in
+[GenericCollisionFinite.lean](../../GenericCollisionFinite.lean);
+the target-generic comparison with the actual affine residual is now
+proved in [OffDiagonalGeneric.lean](../../OffDiagonalGeneric.lean).
+The scalar comparison with $L\otimes_A R_{\mathrm{off}}$ as an
+$L$-algebra is not yet packaged in this file's eliminant route. That
+comparison is **not needed merely to obtain a
+nonzero eliminant**: algebraicity of each original source coordinate
+over $K$ gives a cleared relation in $B[Z]$, and the left and right
+$B$-actions agree in $C_F=A\otimes_B A$ and its residual quotient.
+
+For each $i$, the elimination kernel
+$I_i=\ker(A[Z]\longrightarrow R_{\mathrm{off}},\ Z\mapsto z_i)$
+has a primitive generator $G_i=\sum_{j=0}^{d_i}a_{ij}Z^j$, unique up to
+$\mathbb C^\times$. Mathematically, use the nonzero $B$-relation above,
+then take the monic generator of $I_i\otimes_A L\subset L[Z]$,
+clear denominators, and take its primitive part. Flatness injects
+$R_{\mathrm{off}}$ into its left-generic fibre, so the primitive
+polynomial is an actual relation modulo $J_{\mathrm{off}}$; Gauss
+divisibility gives
+$I_i=(G_i)$. The abstract Gauss-descent step is checked in
+[PrimitiveEliminant.lean](../../../General/Normalization/PrimitiveEliminant.lean),
+but constructing this $G_i$ from the actual evaluation kernel and
+descending its vanishing are not yet packaged as a Lean theorem.
+The minimal polynomial on one selected field factor divides
+$G_i$ in $L[Z]$, but generally is **not** itself a relation in the whole
+$J_{\mathrm{off}}$.
+
+Write $\ell_i=\operatorname{lc}(G_i)$. The exact algebraic finite-locus
+criterion is
+
+```math
+(R_{\mathrm{off}})_{\mathfrak p}\text{ is finite over }A_{\mathfrak p}
+\quad\Longleftrightarrow\quad
+\ell_1\ell_2\notin\mathfrak p.
+```
+
+When the leading coefficients are units, each $z_i$ is integral and
+the two generators make the localized algebra finite. Conversely,
+finiteness gives a monic relation for each $z_i$; principality of the
+localized kernel makes it a multiple of $G_i$, forcing $\ell_i$ to be
+a unit. The abstract two-generator implication is checked in
+[PrincipalEliminantFinite.lean](../../../General/Normalization/PrincipalEliminantFinite.lean);
+the actual primitive-generator and localized-kernel instances remain
+to be connected. This is not a proof
+that the Keller condition makes $\ell_1\ell_2$ a unit. In particular,
+$V(\ell_1\ell_2)$ is the nonfinite locus of this residual projection,
+not automatically an actual ramification locus.
+
+Now select a generic field factor, a height-one prime $\mathfrak q$
+of its finite normalization over $A$, and
+$\mathfrak p=\mathfrak q\cap A=(\pi)$. Normalize $v_{\mathfrak q}$
+and put $e=v_{\mathfrak q}(\pi)$. If $z_i$ has pole order
+$m=-v_{\mathfrak q}(z_i)>0$, the $j$th term of $G_i(z_i)=0$ has value
+$e\,v_{\mathfrak p}(a_{ij})-jm$. Its minimum is attained at least twice;
+an active pair $j<k$ satisfies
+
+```math
+\frac{m}{e}=
+\frac{v_{\mathfrak p}(a_{ik})-v_{\mathfrak p}(a_{ij})}{k-j}.
+```
+
+Comparing the leading term with the lower terms also gives the simpler
+bound $m\le e\,v_{\mathfrak p}(\ell_i)$, hence
+$\ell_i\in\mathfrak p$. The leading term need not be on the active
+Newton face; a vanishing $\ell_i$ detects a possible pole over
+$\mathfrak p$, not a pole on every selected branch. For example,
+$xZ^2+Z+1$ has one regular and one polar branch over $(x)$.
+The checked generic
+[polynomial pole criterion](../../../General/Normalization/PolynomialPoleCriterion.lean)
+formalizes the bound $v^\times(\ell_i z_i)\le1$ in Mathlib's
+multiplicative valuation convention. The precise additive Newton slope
+and the primitive-generator construction remain mathematical
+calculations. The next Keller-specific task is to exclude
+$V(\ell_1\ell_2)$ or show that the selected polar branch cannot occur,
+using more than flatness and the secant identity alone.
+
 ## Alternative routes and presentations
 
 The descendant
@@ -1282,6 +1458,25 @@ is $\operatorname{Spec}\mathbb C[t,Q]\to\operatorname{Spec}\mathbb C[P,Q]$;
 its ramification divisor $t=0$ has been omitted from the original source.
 This is a direct algebraic control, not a Lean theorem or a polynomial-plane
 Keller counterexample: its source has the nonconstant unit $t$.
+
+At its omitted normalization center, take
+$V=\mathbb C(Q)[t]_{(t)}$ and $H_0=T^2-P$. For the target derivative
+$\delta_P$, the coefficient term is $\nu=-1$, while $j=2t$ and
+$\delta_Pt=1/(2t)$. Thus $\nu\in V$ but $\nu\notin jV$.
+The exact test in [CoordinateRelationDifferential.lean](CoordinateRelationDifferential.lean)
+detects this failure. On the visible open, both conjugate presentations
+are regular and the differentiated identities hold, while their
+derivative values remain $2t$ and $-2t$.
+
+In this control the two-term perfect complex
+$[V\xrightarrow{2t}V]$ is exact off the omitted divisor and has cokernel
+$V/(t)$. It gives a concrete boundary-supported class to examine.
+The same control has the other coordinate relation
+$H_1=U^2-4PQ^2$, with derivative $2u$, which vanishes at $u=0$ inside
+the visible unramified open. Such apparent collisions mean that
+identifying a coordinate-derivative class with the intrinsic different
+needs the appropriate order and conductor comparison. No
+characteristic-class vanishing is asserted.
 
 | Object / source | Role | Promotion criterion |
 | --- | --- | --- |
