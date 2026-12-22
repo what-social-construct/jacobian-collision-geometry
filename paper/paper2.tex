@@ -1034,9 +1034,13 @@ rigidity. In generic degree two this recovers the exclusion in Paper~I.
 \label{sec:lean-status}
 
 \begin{leanfiles}
-The main development uses Lean~4.28.0 and Mathlib~v4.28.0
-\cite{Lean4,Mathlib}. The revised Paper~II comparison targets two
-declarations in the namespace \leanpath{CollisionIdeals.Palomar.PaperTwo}.
+The research library uses Lean~4.28.0 \cite{Lean4,Mathlib}.
+The selected Lean~4.35 comparison is
+\leanpath{CollisionIdeals.Palomar.PaperTwo.planarAffineResidualDecomposition}
+for Theorem~\ref{thm:affine-residual}. It starts with a planar Keller
+map and a marked power basis. Its conclusion identifies the generic
+residual, labels the affine minimal primes by factor contraction, and
+recovers both the first-colon ideal and the full collision ideal.
 
 \leanpath{evaluatedPlanarSecantCertificate} corresponds to
 Proposition~\ref{prop:evaluated-projector}. It evaluates the ordered
@@ -1070,9 +1074,7 @@ for the boundary. The open immersion used in it is checked in
 For the vanishing corollary, \leanpath{AffineCollisionCriterion.lean}
 uses the explicit premise \leanpath{AffinePlaneFiniteEtaleRigidity} on
 the normalization, identified with the conjugate cover over the invariant
-open. These declarations belong to the main research library. The
-two selected comparison targets concern the evaluated projector and
-fixed loci.
+open. These declarations belong to the main research library.
 
 The proof of the quadratic vanishing step in
 \leanpath{CollisionIdeals/Planar/GenericDegreeTwo/Vanishing.lean}

@@ -36,8 +36,7 @@ The longer target-boundary and conormal development is retained in the
 [planar research folder](../CollisionIdeals/Planar/Research/Vanishing/README.md),
 including its [preserved manuscript excerpt](../CollisionIdeals/Planar/Research/Vanishing/BOUNDARY-CRITERIA.tex).
 The revised [Comparator selection](../CollisionIdeals/Palomar/PaperTwo/comparator.json)
-covers Proposition 4.1 (the evaluated secant certificate) and Theorem 4.2
-(the fixed-locus certificate).
+covers Theorem 4.4 (the affine residual decomposition).
 
 Build both papers from this directory:
 
