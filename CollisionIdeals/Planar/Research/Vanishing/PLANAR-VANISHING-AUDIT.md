@@ -8,6 +8,29 @@ E=B[\sigma(x_i):\sigma\in G,\ i=0,1],\quad I=E^G,\quad C=A\otimes_B A,\quad J=\k
 $$
 The explicit planar secant projector $p_F$ gives $J=Cp_F$ and $C\simeq A\times O$ as **left** $A$-algebras. Here $O=C/\operatorname{Ann}_C J\simeq Cp_F$ has identity $p_F$. It is the affine first-colon algebra, called $Q$ in Galois §5.3. Write $\chi_i$ for the characteristic polynomial over the left field $L$ of multiplication by $1\otimes x_i$ in $L\otimes_K L$.
 
+## Pole exclusion by restriction to a coordinate axis
+
+Let a sheet evaluation send the two outputs and the complex constants into a discrete valuation ring. Write $w_i=-\operatorname{ord}(x_i)$ for the signed pole weight of its $i$-th source coordinate and $m,n$ for the maximal weights of monomials in $F_0,F_1$. If $W=\max(w_0,w_1)>0$, then
+
+$$
+m\ge 2W,\qquad n\ge 2W,\qquad \max(m,n)\ge 3W.
+$$
+
+To see this, restrict to the coordinate axis with weight $W$. A surviving pure power of degree $k$ has weight $kW$. If an output has weight less than $2W$, its restriction has degree at most one. A nonconstant linear restriction makes the map injective on the axis. For a constant restriction, the Jacobian identity on the axis makes the derivative of the other restriction a unit in $\mathbb C[t]$, so that restriction is nonconstant linear. The same argument works after an invertible linear change of target. If both weights are less than $3W$, both restrictions have degree at most two, and a nonzero linear combination eliminates the quadratic coefficient. In each case Gwoździewicz’s theorem gives a polynomial inverse. Evaluating it at the two regular outputs puts both source coordinates in the valuation ring, contradicting $W>0$. This applies to valuations over an arbitrary height-one source prime as well as to ramified divisors of the normal closure. [Gwoździewicz, Theorem 1.1](https://arxiv.org/pdf/alg-geom/9305008#page=1) · [Lean bounds](AxisPoleExclusion.lean)
+
+For the ramification argument, both original output degrees are therefore positive and $m+n\ge 5W>w_0+w_1$. Every ramified divisor supplies a moved sheet satisfying `StrictPositiveBoundaryCancellationAt` in the original coordinates. The remaining input on this route is to exclude that strict state. Its exclusion implies JC(2) using the coordinate-axis case of Gwoździewicz’s theorem, branch purity and finite étale rigidity. Conversely JC(2) excludes the state by affine source finiteness. Lean takes the three literature results as explicit hypotheses in the forward direction. The separate characteristic-polynomial criterion below uses finite étale rigidity for passage to vanishing and has no branch-purity premise. [Strict state](StrictCancellationTarget.lean) · [Implications](AxisPoleExclusion.lean)
+
+```mermaid
+flowchart TD
+  S["No strict state on any ramified sheet of any planar Keller map (open)"]
+  S -->|"Coordinate-axis injectivity theorem"| R["Canonical covers unramified in codimension one"]
+  R -->|"BranchPurityA2"| T["Canonical covers are finite étale"]
+  T -->|"AffinePlaneFiniteEtaleRigidity"| J["Planar vanishing and JC(2)"]
+  J -->|"Automorphisms have finite source"| S
+```
+
+The bounds still allow both leading forms to vanish on a polynomial automorphism. Set $H=x+y^2$, $J=y+H^2$, and $F=(H+J^2,J)$, a composition of three shears. At weights $(2,1)$ its output degrees are $(8,4)$ and its leading forms are $H^4,H^2$. They vanish at $(-1,1)$. Taking $y=t^{-1}$ and $x=u-t^{-2}$ gives $H=u$ and $J=t^{-1}+u^2$, so the second output still has a pole in the $t$-adic valuation on $\mathbb C(u,t)$. The strict problem also requires both **full outputs** to be regular at the same valuation. [First two shears and the substitution in Lean](LeadingFaceDiagnostic.lean)
+
 ## Dependencies
 
 | No. | Pointwise condition for $F$ |
@@ -86,7 +109,7 @@ During this audit the companion advanced to `70f1621df8f5f4e40dd891aaa5901a232b5
 
 ## Lean declarations and hypotheses
 
-The [audit entry point](DependencyAudit.lean) prints fully qualified names, declaration types and the transitive axiom closure. The [saved Lean output](DEPENDENCY-AUDIT.txt) contains all 49 Collision Ideals signatures followed by the six companion signatures. The names below are relative to `CollisionIdeals`. Here $D$ denotes `PolynomialNormalClosureData F N`, which supplies a marked embedding, a normal closure and finite-dimensionality of $L/K$ and $N/K$. The intersection comparisons carry `[Algebra.IsSeparable K N]`. This instance is available for the canonical closure of a complex Keller map. A displayed monic lift, polynomial integrality, source finiteness, rigidity or degree bound is an input only in the rows that specify it.
+The [audit entry point](DependencyAudit.lean) prints fully qualified names, declaration types and the transitive axiom closure. The [saved Lean output](DEPENDENCY-AUDIT.txt) contains the 49 original Collision Ideals signatures, six companion signatures and seven coordinate-axis and ramification signatures. The names below are relative to `CollisionIdeals`. Here $D$ denotes `PolynomialNormalClosureData F N`, which supplies a marked embedding, a normal closure and finite-dimensionality of $L/K$ and $N/K$. The intersection comparisons carry `[Algebra.IsSeparable K N]`. This instance is available for the canonical closure of a complex Keller map. A displayed monic lift, polynomial integrality, source finiteness, rigidity or degree bound is an input only in the rows that specify it.
 
 | Claim | Lean declaration | Hypotheses beyond the indicated field and polynomial types |
 |---|---|---|
@@ -106,6 +129,9 @@ The [audit entry point](DependencyAudit.lean) prints fully qualified names, decl
 | Label affine irreducible components by monic irreducible residual factors | `planarOffDiagonalComponentsEquivMonicFactors` | Planar Keller, marked power basis for $L/K$. The dominance and reducedness declarations in the audit do not need a supplied power basis. |
 | Bounded degree gives 2, then 6 | `planarKellerInvariantBase_surjective_of_totalDegree_le_two`, `Planar.planarVanishing_of_totalDegree_le_two` | Both coordinate polynomials have total degree at most two. The first takes $D$ with its $K$-algebra structure. The second constructs the closure and takes finite étale rigidity. |
 | Boundary cancellation excluded | `Planar.not_strictPositiveBoundaryCancellationAt_of_source_finite` | Module-finite source, actual normalization diagram, ramified codimension-one point and a Galois element. |
+| Weighted degrees at a coordinate pole | `Planar.weightedDegrees_of_coordinate_pole`, `Planar.weightedDegrees_of_conjugate_coordinate_pole_at_source` | Planar Keller, coordinate-axis rigidity, a discrete valuation and a polar coordinate. The first takes an injective evaluation with regular constants and outputs. The second takes a conjugate sheet and a valuation ring containing the marked source local ring. |
+| Actual ramification forces the strict state | `Planar.exists_strictPositiveBoundaryCancellationAt_of_ramified` | Planar Keller, coordinate-axis rigidity, a normalization diagram and a ramified height-one point. |
+| Universal exclusion of the strict state ↔ JC(2) | `Planar.strictHigherOrderCancellationExclusion_iff_planarJacobianConjecture` | From exclusion to vanishing, `Planar.planarVanishing_of_strictHigherOrderCancellationExclusion` takes coordinate-axis rigidity, branch purity and finite étale rigidity. The reverse implication, `Planar.strictHigherOrderCancellationExclusion_of_planarJacobianConjecture`, takes only JC(2). |
 | Cubic control | `CubicKellerTrace.normalizedTrace_x_sq_eq_boundaryAverage`, `CubicKellerTrace.no_averaging_projector_extension_split` | Split generic line over the stated field extension with $m^2=-s$. The second takes an arbitrary operator on the source germ. Full characteristic and field instances are printed by the audit. |
 
 ## Revisions and verification
@@ -142,3 +168,5 @@ lake env lean CollisionIdeals/Planar/Research/Vanishing/DependencyAudit.lean
 The historical characteristic-polynomial source is Git blob `8c41ac79f325ba487fdeff15efc7eb2e59674e8e` in both `f2636ad` and `283b8ea`. The audit checkout used the `f2636ad` research tree plus the new modules and research imports shown here. The Palomar package and both manuscripts were outside the write set.
 
 **Verification result.** The characteristic-polynomial leaf, the combined coefficient and height-one criterion, the affine and universal equivalences, the visible-pole and component theorems, the bounded-degree endpoint and the cubic trace module all passed their targeted Lake builds. The audit source ran with exit status 0. The full `CollisionIdeals.Planar.Research` import also passed (3,929 Lake jobs including cached dependencies). Each of its 49 declarations and each of the six companion declarations printed exactly `[propext, Classical.choice, Quot.sound]`. No declaration used a placeholder or custom axiom. The finite étale rigidity interface occurs as an explicit premise in the relevant signatures. The [complete transcript](DEPENDENCY-AUDIT.txt) preserves both toolchains’ outputs.
+
+**Coordinate-axis verification.** Starting from `555167fe0a8c17d13ce2bef8931866ca44ac7bd0`, the expanded `CollisionIdeals.Planar.Research` target passed on the same Lean 4.28.0 and Mathlib pins (3,934 Lake jobs including cached dependencies). The updated audit above printed all 56 Collision Ideals signatures. Each reported exactly `propext`, `Classical.choice` and `Quot.sound`. The final seven entries in the [transcript](DEPENDENCY-AUDIT.txt) display the hypotheses for the pole bounds and both directions of the strict cancellation criterion.

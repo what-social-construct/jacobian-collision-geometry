@@ -1,4 +1,5 @@
 import CollisionIdeals.Planar.Research.Vanishing.AffineCollisionCriterion
+import CollisionIdeals.Planar.Research.Vanishing.AxisPoleExclusion
 import CollisionIdeals.Planar.Research.Vanishing.CollisionCoefficientCriterion
 import CollisionIdeals.Planar.Research.Vanishing.VisibleSourcePole
 import CollisionIdeals.Planar.Research.Vanishing.TotalDegreeTwoVanishing
@@ -156,6 +157,27 @@ set_option pp.fullNames true
 #print axioms CollisionIdeals.Planar.planarInvariantBase_iff_jacobianConjecture_of_geometry
 
 /- Scope controls -/
+
+#check @CollisionIdeals.Planar.weightedDegrees_of_not_isPolynomialAutomorphism
+#print axioms CollisionIdeals.Planar.weightedDegrees_of_not_isPolynomialAutomorphism
+
+#check @CollisionIdeals.Planar.weightedDegrees_of_coordinate_pole
+#print axioms CollisionIdeals.Planar.weightedDegrees_of_coordinate_pole
+
+#check @CollisionIdeals.Planar.weightedDegrees_of_conjugate_coordinate_pole_at_source
+#print axioms CollisionIdeals.Planar.weightedDegrees_of_conjugate_coordinate_pole_at_source
+
+#check @CollisionIdeals.Planar.exists_strictPositiveBoundaryCancellationAt_of_ramified
+#print axioms CollisionIdeals.Planar.exists_strictPositiveBoundaryCancellationAt_of_ramified
+
+#check @CollisionIdeals.Planar.planarVanishing_of_strictHigherOrderCancellationExclusion
+#print axioms CollisionIdeals.Planar.planarVanishing_of_strictHigherOrderCancellationExclusion
+
+#check @CollisionIdeals.Planar.strictHigherOrderCancellationExclusion_of_planarJacobianConjecture
+#print axioms CollisionIdeals.Planar.strictHigherOrderCancellationExclusion_of_planarJacobianConjecture
+
+#check @CollisionIdeals.Planar.strictHigherOrderCancellationExclusion_iff_planarJacobianConjecture
+#print axioms CollisionIdeals.Planar.strictHigherOrderCancellationExclusion_iff_planarJacobianConjecture
 
 #check @CollisionIdeals.Planar.not_strictPositiveBoundaryCancellationAt_of_source_finite
 #print axioms CollisionIdeals.Planar.not_strictPositiveBoundaryCancellationAt_of_source_finite

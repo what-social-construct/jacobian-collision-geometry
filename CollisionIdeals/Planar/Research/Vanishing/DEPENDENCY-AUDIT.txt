@@ -571,3 +571,86 @@ Lean sources identical at 8a2dae41257795199a646e720c461fdcb3113807 and 70f1621df
 'GaloisObstructionTheory.CaseStudies.CubicTrace.projector_idempotent' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+
+Coordinate-axis pole bounds | Lean 4.28.0 | Mathlib 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+Parent revision 555167fe0a8c17d13ce2bef8931866ca44ac7bd0 plus this research change
+
+CollisionIdeals.Planar.weightedDegrees_of_not_isPolynomialAutomorphism : CollisionIdeals.Planar.CoordinateAxisInjectivityRigidity →
+  ∀ (F : CollisionIdeals.PlanarPolynomialMap),
+    CollisionIdeals.IsPlanarKeller F →
+      ¬CollisionIdeals.IsPolynomialAutomorphism F →
+        ∀ (w : Fin 2 → ℤ) (i : Fin 2),
+          0 < w i →
+            ∀ (m n : ℤ),
+              MvPolynomial.weightedTotalDegree' w (F 0) = ↑m →
+                MvPolynomial.weightedTotalDegree' w (F 1) = ↑n → 2 * w i ≤ m ∧ 2 * w i ≤ n ∧ 3 * w i ≤ Max.max m n
+'CollisionIdeals.Planar.weightedDegrees_of_not_isPolynomialAutomorphism' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollisionIdeals.Planar.weightedDegrees_of_coordinate_pole : CollisionIdeals.Planar.CoordinateAxisInjectivityRigidity →
+  ∀ (F : CollisionIdeals.PlanarPolynomialMap),
+    CollisionIdeals.IsPlanarKeller F →
+      ∀ {N : Type u_1} [inst : Field N] [inst_1 : Algebra ℂ N] (φ : CollisionIdeals.PlanePolynomial →ₐ[ℂ] N),
+        Function.Injective ⇑φ →
+          ∀ (V : ValuationSubring N) [inst_2 : IsDiscreteValuationRing ↥V],
+            (∀ (c : ℂ), (algebraMap ℂ N) c ∈ V) →
+              (∀ (j : Fin 2), φ (F j) ∈ V) →
+                ∀ (i : Fin 2),
+                  φ (MvPolynomial.X i) ∉ V →
+                    have w :=
+                      CollisionIdeals.valuationCoordinateWeights (CollisionIdeals.discreteValuationOfSubring V) φ;
+                    ∀ (m n : ℤ),
+                      MvPolynomial.weightedTotalDegree' w (F 0) = ↑m →
+                        MvPolynomial.weightedTotalDegree' w (F 1) = ↑n →
+                          2 * w i ≤ m ∧ 2 * w i ≤ n ∧ 3 * w i ≤ Max.max m n
+'CollisionIdeals.Planar.weightedDegrees_of_coordinate_pole' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollisionIdeals.Planar.weightedDegrees_of_conjugate_coordinate_pole_at_source : CollisionIdeals.Planar.CoordinateAxisInjectivityRigidity →
+  ∀ {F : CollisionIdeals.PlanarPolynomialMap},
+    CollisionIdeals.IsPlanarKeller F →
+      ∀ {N : Type} [inst : Field N] [inst_1 : Algebra (CollisionIdeals.PolynomialMapBaseFunctionField F) N]
+        (D : CollisionIdeals.PolynomialNormalClosureData F N) (Q : PrimeSpectrum CollisionIdeals.PlanePolynomial)
+        (V : ValuationSubring N) [inst_2 : IsDiscreteValuationRing ↥V],
+        (∀
+            z ∈
+              Localization.subalgebra.ofField (CollisionIdeals.PolynomialMapSourceFunctionField F) Q.asIdeal.primeCompl
+                ⋯,
+            D.embedding z ∈ V) →
+          ∀ (g : CollisionIdeals.NormalClosureData.galoisGroup D) (i : Fin 2),
+            have φ := CollisionIdeals.polynomialConjugateSourceMap D g;
+            have w := CollisionIdeals.valuationCoordinateWeights (CollisionIdeals.discreteValuationOfSubring V) φ;
+            φ (MvPolynomial.X i) ∉ V →
+              ∀ (m n : ℤ),
+                MvPolynomial.weightedTotalDegree' w (F 0) = ↑m →
+                  MvPolynomial.weightedTotalDegree' w (F 1) = ↑n → 2 * w i ≤ m ∧ 2 * w i ≤ n ∧ 3 * w i ≤ Max.max m n
+'CollisionIdeals.Planar.weightedDegrees_of_conjugate_coordinate_pole_at_source' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollisionIdeals.Planar.exists_strictPositiveBoundaryCancellationAt_of_ramified : CollisionIdeals.Planar.CoordinateAxisInjectivityRigidity →
+  ∀ {F : CollisionIdeals.PlanarPolynomialMap} {N : Type} [inst : Field N]
+    [inst_1 : Algebra (CollisionIdeals.PolynomialMapBaseFunctionField F) N]
+    (D : CollisionIdeals.PolynomialNormalizationDiagram),
+    CollisionIdeals.IsPlanarKeller F →
+      ∀ (E : CollisionIdeals.PolynomialRamifiedCodimensionOnePoint),
+        ∃ g, CollisionIdeals.Planar.StrictPositiveBoundaryCancellationAt D E g
+'CollisionIdeals.Planar.exists_strictPositiveBoundaryCancellationAt_of_ramified' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollisionIdeals.Planar.planarVanishing_of_strictHigherOrderCancellationExclusion : CollisionIdeals.Planar.CoordinateAxisInjectivityRigidity →
+  CollisionIdeals.Planar.BranchPurityA2 →
+    CollisionIdeals.Planar.AffinePlaneFiniteEtaleRigidity →
+      CollisionIdeals.Planar.StrictHigherOrderCancellationExclusion → CollisionIdeals.PlanarVanishing
+'CollisionIdeals.Planar.planarVanishing_of_strictHigherOrderCancellationExclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollisionIdeals.Planar.strictHigherOrderCancellationExclusion_of_planarJacobianConjecture : CollisionIdeals.PlanarJacobianConjecture →
+  CollisionIdeals.Planar.StrictHigherOrderCancellationExclusion
+'CollisionIdeals.Planar.strictHigherOrderCancellationExclusion_of_planarJacobianConjecture' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollisionIdeals.Planar.strictHigherOrderCancellationExclusion_iff_planarJacobianConjecture : CollisionIdeals.Planar.CoordinateAxisInjectivityRigidity →
+  CollisionIdeals.Planar.BranchPurityA2 →
+    CollisionIdeals.Planar.AffinePlaneFiniteEtaleRigidity →
+      (CollisionIdeals.Planar.StrictHigherOrderCancellationExclusion ↔ CollisionIdeals.PlanarJacobianConjecture)
+'CollisionIdeals.Planar.strictHigherOrderCancellationExclusion_iff_planarJacobianConjecture' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

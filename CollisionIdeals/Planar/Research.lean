@@ -43,6 +43,7 @@ import CollisionIdeals.Planar.Research.Vanishing.LeadingFaceDiagnostic
 import CollisionIdeals.Planar.Research.Vanishing.CancellationBudget
 import CollisionIdeals.Planar.Research.Vanishing.TwoSidedCancellation
 import CollisionIdeals.Planar.Research.Vanishing.TargetFrameNormalization
+import CollisionIdeals.Planar.Research.Vanishing.AxisPoleExclusion
 import CollisionIdeals.Planar.Research.Vanishing.OppositeDegreeExclusion
 import CollisionIdeals.Planar.AffineResidualDecomposition
 import CollisionIdeals.Planar.OffDiagonalGenericSecantRank
@@ -340,6 +341,11 @@ This umbrella keeps the experimental modules separate from the public
   radial vector, also over coefficient-field extensions. An actual
   polynomial automorphism supplies a strict-degree negative control:
   both leading forms cancel, while a lower polar output remains.
+  With Gwoździewicz's coordinate-axis injectivity theorem as a premise,
+  a pole of weight W > 0 forces both original output degrees to be at
+  least 2W and one to be at least 3W. Thus every ramified divisor gives
+  the original strict positive cancellation state. Excluding that state
+  still requires a higher-order argument.
   Reusing the earlier frame calculus now bounds a supplied leading-power
   cancellation by the weighted Jacobian defect. The actual residual is
   proved nonzero and its sharp degree is derived, including negative

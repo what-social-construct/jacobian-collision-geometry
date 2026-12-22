@@ -338,6 +338,13 @@ and regularity in the original boundary DVR are preserved. The shear
 may manufacture coincident leading forms, so this is a normalization of
 cases, not an exclusion of poles or a proof of `PlanarVanishing`.
 
+The [coordinate-axis argument](AxisPoleExclusion.lean) uses Gwoździewicz’s
+one-line theorem to exclude the nonpositive branch in the original frame.
+At a pole of weight $W>0$ both output degrees are at least $2W$ and one
+is at least $3W$. The [proof audit](PLANAR-VANISHING-AUDIT.md#pole-exclusion-by-restriction-to-a-coordinate-axis)
+records the bounds for source divisors and the geometric inputs for
+passing from the strict ramification case to JC(2).
+
 The [one-step cancellation budget](PROOF-SPINE.md#weighted-cancellation-budget-and-target-shears)
 reuses the existing frame identity to bound a genuine degree drop:
 $0<rn-k\le D$. The leading-polynomial relation is an input, while
