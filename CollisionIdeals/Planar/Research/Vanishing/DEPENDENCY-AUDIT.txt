@@ -1,0 +1,573 @@
+Collision Ideals | Lean 4.28.0 | Mathlib 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+Historical research tree f2636adf7a9758a5aa7bafa10ffc14e3f0238dcd plus this commit's two criterion modules
+
+@CollisionIdeals.polynomialSourceFunctionField_finiteDimensional_of_isKeller : ∀ {k : Type u_1} [inst : Field k] {n : ℕ}
+  (F : CollisionIdeals.PolynomialSelfMap k n),
+  CollisionIdeals.IsKeller F →
+    FiniteDimensional (CollisionIdeals.PolynomialMapBaseFunctionField F)
+      (CollisionIdeals.PolynomialMapSourceFunctionField F)
+'CollisionIdeals.polynomialSourceFunctionField_finiteDimensional_of_isKeller' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CollisionIdeals.polynomialSourceFunctionField_isSeparable_of_isKeller : ∀ {k : Type u_1} [inst : Field k] {n : ℕ}
+  (F : CollisionIdeals.PolynomialSelfMap k n),
+  CollisionIdeals.IsKeller F →
+    Algebra.IsSeparable (CollisionIdeals.PolynomialMapBaseFunctionField F)
+      (CollisionIdeals.PolynomialMapSourceFunctionField F)
+'CollisionIdeals.polynomialSourceFunctionField_isSeparable_of_isKeller' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CollisionIdeals.polynomialGenericSourceTensorMap_injective : ∀ {R : Type u_1} [inst : CommRing R] [inst_1 : IsDomain R]
+  {ι κ : Type u_2} (F : κ → CollisionIdeals.SourceRing R ι),
+  Function.Injective ⇑(CollisionIdeals.polynomialGenericSourceTensorMap F)
+'CollisionIdeals.polynomialGenericSourceTensorMap_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CollisionIdeals.polynomialGenericSourceTensorMap_surjective_of_finrank_pos : ∀ {R : Type u_1} [inst : CommRing R]
+  [inst_1 : IsDomain R] {ι κ : Type u_2} (F : κ → CollisionIdeals.SourceRing R ι),
+  0 < Module.finrank (CollisionIdeals.PolynomialBaseFunctionField F) CollisionIdeals.PolynomialSourceFunctionField →
+    Function.Surjective ⇑(CollisionIdeals.polynomialGenericSourceTensorMap F)
+'CollisionIdeals.polynomialGenericSourceTensorMap_surjective_of_finrank_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CollisionIdeals.polynomialConjugateInvariantBaseAlgebra_mem_iff : ∀ {k : Type u_1} [inst : Field k] {n : ℕ}
+  {F : CollisionIdeals.PolynomialSelfMap k n} {N : Type u_1} [inst_1 : Field N]
+  [inst_2 : Algebra (CollisionIdeals.PolynomialMapBaseFunctionField F) N]
+  (D : CollisionIdeals.PolynomialNormalClosureData F N) (x : CollisionIdeals.PolynomialMapBaseFunctionField F),
+  x ∈ CollisionIdeals.polynomialConjugateInvariantBaseAlgebra D ↔
+    (algebraMap (CollisionIdeals.PolynomialMapBaseFunctionField F) N) x ∈ CollisionIdeals.polynomialConjugateAlgebra D
+'CollisionIdeals.polynomialConjugateInvariantBaseAlgebra_mem_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CollisionIdeals.polynomialConjugateInvariantBaseEquiv : {k : Type u_1} →
+  [inst : Field k] →
+    {n : ℕ} →
+      {F : CollisionIdeals.PolynomialSelfMap k n} →
+        {N : Type u_1} →
+          [inst_1 : Field N] →
+            [inst_2 : Algebra (CollisionIdeals.PolynomialMapBaseFunctionField F) N] →
+              [Algebra.IsSeparable (CollisionIdeals.PolynomialMapBaseFunctionField F) N] →
+                (D : CollisionIdeals.PolynomialNormalClosureData F N) →
+                  ↥(CollisionIdeals.polynomialConjugateInvariantBaseAlgebra
+                        D) ≃ₐ[↥(CollisionIdeals.PolynomialImageAlgebra F)]
+                    ↥(CollisionIdeals.polynomialConjugateInvariantAlgebra D)
+'CollisionIdeals.polynomialConjugateInvariantBaseEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CollisionIdeals.polynomialSource_mem_range_baseField_iff_of_isKeller : ∀ {k : Type u_1} [inst : Field k] {n : ℕ}
+  (F : CollisionIdeals.PolynomialSelfMap k n),
+  CollisionIdeals.IsKeller F →
+    ∀ (a : CollisionIdeals.SourceRing k (Fin n)),
+      (algebraMap (CollisionIdeals.SourceRing k (Fin n)) (CollisionIdeals.PolynomialMapSourceFunctionField F)) a ∈
+          Set.range
+            ⇑(algebraMap (CollisionIdeals.PolynomialMapBaseFunctionField F)
+                (CollisionIdeals.PolynomialMapSourceFunctionField F)) ↔
+        a ∈ CollisionIdeals.PolynomialImageAlgebra F
+'CollisionIdeals.polynomialSource_mem_range_baseField_iff_of_isKeller' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CollisionIdeals.polynomialSource_finite_of_invariantBase_surjective : ∀ {k : Type u_1} [inst : Field k] {n : ℕ}
+  {F : CollisionIdeals.PolynomialSelfMap k n} {N : Type u_1} [inst_1 : Field N]
+  [inst_2 : Algebra (CollisionIdeals.PolynomialMapBaseFunctionField F) N]
+  (D : CollisionIdeals.PolynomialNormalClosureData F N),
+  Function.Surjective
+      ⇑(algebraMap ↥(CollisionIdeals.PolynomialImageAlgebra F)
+          ↥(CollisionIdeals.polynomialConjugateInvariantAlgebra D)) →
+    Module.Finite (↥(CollisionIdeals.PolynomialImageAlgebra F)) (CollisionIdeals.PolynomialSourceCoordinateRing k n)
+'CollisionIdeals.polynomialSource_finite_of_invariantBase_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CollisionIdeals.Planar.invariantBase_surjective_of_source_finite : ∀ {F : CollisionIdeals.PlanarPolynomialMap}
+  {N : Type} [inst : Field N] [inst_1 : Algebra (CollisionIdeals.PolynomialMapBaseFunctionField F) N]
+  [Algebra.IsSeparable (CollisionIdeals.PolynomialMapBaseFunctionField F) N]
+  [Module.Finite (↥(CollisionIdeals.PolynomialImageAlgebra F)) CollisionIdeals.PlanePolynomial]
+  (D : CollisionIdeals.PolynomialNormalClosureData F N),
+  Function.Surjective
+    ⇑(algebraMap ↥(CollisionIdeals.PolynomialImageAlgebra F) ↥(CollisionIdeals.polynomialConjugateInvariantAlgebra D))
+'CollisionIdeals.Planar.invariantBase_surjective_of_source_finite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CollisionIdeals.Planar.conjugateIntersection_eq_bot_iff_invariantBase_surjective : ∀
+  {F : CollisionIdeals.PlanarPolynomialMap} {N : Type} [inst : Field N]
+  [inst_1 : Algebra (CollisionIdeals.PolynomialMapBaseFunctionField F) N]
+  [Algebra.IsSeparable (CollisionIdeals.PolynomialMapBaseFunctionField F) N]
+  (D : CollisionIdeals.PolynomialNormalClosureData F N),
+  CollisionIdeals.polynomialConjugateInvariantBaseAlgebra D = ⊥ ↔
+    Function.Surjective
+      ⇑(algebraMap ↥(CollisionIdeals.PolynomialImageAlgebra F) ↥(CollisionIdeals.polynomialConjugateInvariantAlgebra D))
+'CollisionIdeals.Planar.conjugateIntersection_eq_bot_iff_invariantBase_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CollisionIdeals.Planar.conjugateIntersection_eq_bot_iff_collisionRight_isIntegral : ∀
+  {F : CollisionIdeals.PlanarPolynomialMap} {N : Type} [inst : Field N]
+  [inst_1 : Algebra (CollisionIdeals.PolynomialMapBaseFunctionField F) N]
+  [Algebra.IsSeparable (CollisionIdeals.PolynomialMapBaseFunctionField F) N]
+  (D : CollisionIdeals.PolynomialNormalClosureData F N),
+  CollisionIdeals.IsPlanarKeller F →
+    (CollisionIdeals.polynomialConjugateInvariantBaseAlgebra D = ⊥ ↔
+      ∀ (i : Fin 2), IsIntegral CollisionIdeals.PlanePolynomial ((CollisionIdeals.collisionRight F) (MvPolynomial.X i)))
+'CollisionIdeals.Planar.conjugateIntersection_eq_bot_iff_collisionRight_isIntegral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CollisionIdeals.Planar.conjugateIntersection_eq_bot_iff_offDiagonal_finite_left : ∀
+  {F : CollisionIdeals.PlanarPolynomialMap} {N : Type} [inst : Field N]
+  [inst_1 : Algebra (CollisionIdeals.PolynomialMapBaseFunctionField F) N]
+  [Algebra.IsSeparable (CollisionIdeals.PolynomialMapBaseFunctionField F) N]
+  (D : CollisionIdeals.PolynomialNormalClosureData F N),
+  CollisionIdeals.IsPlanarKeller F →
+    (CollisionIdeals.polynomialConjugateInvariantBaseAlgebra D = ⊥ ↔
+      Module.Finite CollisionIdeals.PlanePolynomial (CollisionIdeals.OffDiagonalRing F))
+'CollisionIdeals.Planar.conjugateIntersection_eq_bot_iff_offDiagonal_finite_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollisionIdeals.planarCollisionRing_finite_left_of_source_finite : ∀ (F : CollisionIdeals.PlanarPolynomialMap)
+  [Module.Finite (↥(CollisionIdeals.polynomialMapImageAlgebra F)) CollisionIdeals.PlanePolynomial],
+  Module.Finite CollisionIdeals.PlanePolynomial (CollisionIdeals.CollisionRing F)
+'CollisionIdeals.planarCollisionRing_finite_left_of_source_finite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollisionIdeals.planarCollisionRing_finite_left_iff_offDiagonalRing_finite_left : ∀
+  (F : CollisionIdeals.PlanarPolynomialMap),
+  CollisionIdeals.IsPlanarKeller F →
+    (Module.Finite CollisionIdeals.PlanePolynomial (CollisionIdeals.CollisionRing F) ↔
+      Module.Finite CollisionIdeals.PlanePolynomial (CollisionIdeals.OffDiagonalRing F))
+'CollisionIdeals.planarCollisionRing_finite_left_iff_offDiagonalRing_finite_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CollisionIdeals.Planar.conjugateIntersection_eq_bot_iff_source_finite : ∀ {F : CollisionIdeals.PlanarPolynomialMap}
+  {N : Type} [inst : Field N] [inst_1 : Algebra (CollisionIdeals.PolynomialMapBaseFunctionField F) N]
+  [Algebra.IsSeparable (CollisionIdeals.PolynomialMapBaseFunctionField F) N]
+  (D : CollisionIdeals.PolynomialNormalClosureData F N),
+  CollisionIdeals.polynomialConjugateInvariantBaseAlgebra D = ⊥ ↔
+    Module.Finite (↥(CollisionIdeals.PolynomialImageAlgebra F)) CollisionIdeals.PlanePolynomial
+'CollisionIdeals.Planar.conjugateIntersection_eq_bot_iff_source_finite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollisionIdeals.planarGenericRightCollisionCharpoly_eq_map : ∀ (F : CollisionIdeals.PlanarPolynomialMap)
+  (hKeller : CollisionIdeals.IsPlanarKeller F) (p : CollisionIdeals.PlanePolynomial),
+  let K := CollisionIdeals.PolynomialMapBaseFunctionField F;
+  let L := CollisionIdeals.PolynomialMapSourceFunctionField F;
+  CollisionIdeals.planarGenericRightCollisionCharpoly F hKeller p =
+    Polynomial.map (algebraMap K L)
+      (LinearMap.charpoly ((Algebra.lmul K L) ((algebraMap CollisionIdeals.PlanePolynomial L) p)))
+'CollisionIdeals.planarGenericRightCollisionCharpoly_eq_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollisionIdeals.isIntegral_of_planarGenericRightCollisionCharpoly_lift : ∀ (F : CollisionIdeals.PlanarPolynomialMap)
+  (hKeller : CollisionIdeals.IsPlanarKeller F) (p : CollisionIdeals.PlanePolynomial)
+  (q : Polynomial ↥(CollisionIdeals.PolynomialImageAlgebra F)),
+  q.Monic →
+    Polynomial.map
+          (algebraMap (↥(CollisionIdeals.PolynomialImageAlgebra F))
+            (CollisionIdeals.PolynomialMapSourceFunctionField F))
+          q =
+        CollisionIdeals.planarGenericRightCollisionCharpoly F hKeller p →
+      IsIntegral (↥(CollisionIdeals.PolynomialImageAlgebra F)) p
+'CollisionIdeals.isIntegral_of_planarGenericRightCollisionCharpoly_lift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollisionIdeals.planarSource_finite_of_genericRightCollisionCharpoly_lifts : ∀ (F : CollisionIdeals.PlanarPolynomialMap)
+  (hKeller : CollisionIdeals.IsPlanarKeller F),
+  (∀ (i : Fin 2),
+      ∃ q,
+        q.Monic ∧
+          Polynomial.map
+              (algebraMap (↥(CollisionIdeals.PolynomialImageAlgebra F))
+                (CollisionIdeals.PolynomialMapSourceFunctionField F))
+              q =
+            CollisionIdeals.planarGenericRightCollisionCharpoly F hKeller (MvPolynomial.X i)) →
+    Module.Finite (↥(CollisionIdeals.PolynomialImageAlgebra F)) CollisionIdeals.PlanePolynomial
+'CollisionIdeals.planarSource_finite_of_genericRightCollisionCharpoly_lifts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollisionIdeals.planarSource_finite_of_genericRightCollisionCharpoly_coeff_source_regular : ∀
+  (F : CollisionIdeals.PlanarPolynomialMap) (hKeller : CollisionIdeals.IsPlanarKeller F),
+  (∀ (i : Fin 2),
+      have P := CollisionIdeals.planarGenericRightCollisionCharpoly F hKeller (MvPolynomial.X i);
+      ∀ j < P.natDegree,
+        P.coeff j ∈
+          Set.range
+            ⇑(algebraMap CollisionIdeals.PlanePolynomial (CollisionIdeals.PolynomialMapSourceFunctionField F))) →
+    Module.Finite (↥(CollisionIdeals.PolynomialImageAlgebra F)) CollisionIdeals.PlanePolynomial
+'CollisionIdeals.planarSource_finite_of_genericRightCollisionCharpoly_coeff_source_regular' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollisionIdeals.planarGenericRightCollisionCharpoly_coeff_mem_target_of_isIntegral : ∀
+  (F : CollisionIdeals.PlanarPolynomialMap) (hKeller : CollisionIdeals.IsPlanarKeller F)
+  (p : CollisionIdeals.PlanePolynomial),
+  IsIntegral (↥(CollisionIdeals.PolynomialImageAlgebra F)) p →
+    ∀ (j : ℕ),
+      (CollisionIdeals.planarGenericRightCollisionCharpoly F hKeller p).coeff j ∈
+        Set.range
+          ⇑(algebraMap (↥(CollisionIdeals.PolynomialImageAlgebra F))
+              (CollisionIdeals.PolynomialMapSourceFunctionField F))
+'CollisionIdeals.planarGenericRightCollisionCharpoly_coeff_mem_target_of_isIntegral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollisionIdeals.planarSource_finite_iff_genericRightCollisionCharpoly_coeff_source_regular : ∀
+  (F : CollisionIdeals.PlanarPolynomialMap) (hKeller : CollisionIdeals.IsPlanarKeller F),
+  Module.Finite (↥(CollisionIdeals.PolynomialImageAlgebra F)) CollisionIdeals.PlanePolynomial ↔
+    ∀ (i : Fin 2),
+      have P := CollisionIdeals.planarGenericRightCollisionCharpoly F hKeller (MvPolynomial.X i);
+      ∀ j < P.natDegree,
+        P.coeff j ∈
+          Set.range ⇑(algebraMap CollisionIdeals.PlanePolynomial (CollisionIdeals.PolynomialMapSourceFunctionField F))
+'CollisionIdeals.planarSource_finite_iff_genericRightCollisionCharpoly_coeff_source_regular' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollisionIdeals.planarGenericRightCollisionCharpoly_coeff_source_regular_iff_heightOne : ∀
+  (F : CollisionIdeals.PlanarPolynomialMap) (hKeller : CollisionIdeals.IsPlanarKeller F),
+  (∀ (i : Fin 2),
+      have P := CollisionIdeals.planarGenericRightCollisionCharpoly F hKeller (MvPolynomial.X i);
+      ∀ j < P.natDegree,
+        P.coeff j ∈
+          Set.range
+            ⇑(algebraMap CollisionIdeals.PlanePolynomial (CollisionIdeals.PolynomialMapSourceFunctionField F))) ↔
+    ∀ (i : Fin 2),
+      have P := CollisionIdeals.planarGenericRightCollisionCharpoly F hKeller (MvPolynomial.X i);
+      ∀ j < P.natDegree,
+        ∀ (Q : PrimeSpectrum CollisionIdeals.PlanePolynomial),
+          Q.asIdeal.primeHeight = 1 →
+            P.coeff j ∈
+              Localization.subalgebra.ofField (CollisionIdeals.PolynomialMapSourceFunctionField F) Q.asIdeal.primeCompl
+                ⋯
+'CollisionIdeals.planarGenericRightCollisionCharpoly_coeff_source_regular_iff_heightOne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CollisionIdeals.exists_heightOne_local_pole : ∀ {B : Type u_1} {K : Type u_2} [inst : CommRing B] [inst_1 : IsDomain B]
+  [IsNoetherianRing B] [UniqueFactorizationMonoid B] [inst_4 : Field K] [inst_5 : Algebra B K]
+  [inst_6 : IsFractionRing B K],
+  ∀ r ∉ Set.range ⇑(algebraMap B K),
+    ∃ p, p.asIdeal.primeHeight = 1 ∧ r ∉ Localization.subalgebra.ofField K p.asIdeal.primeCompl ⋯
+'CollisionIdeals.exists_heightOne_local_pole' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CollisionIdeals.polynomialConjugateInvariantAlgebra_isOpenImmersion_of_isKeller : ∀ {k : Type u_1} [inst : Field k]
+  {n : ℕ} {F : CollisionIdeals.PolynomialSelfMap k n} {N : Type u_1} [inst_1 : Field N]
+  [inst_2 : Algebra (CollisionIdeals.PolynomialMapBaseFunctionField F) N]
+  [Algebra.IsSeparable (CollisionIdeals.PolynomialMapBaseFunctionField F) N]
+  (D : CollisionIdeals.PolynomialNormalClosureData F N),
+  CollisionIdeals.IsKeller F →
+    AlgebraicGeometry.IsOpenImmersion
+      (AlgebraicGeometry.Spec.map
+        (CommRingCat.ofHom
+          (algebraMap ↥(CollisionIdeals.PolynomialImageAlgebra F)
+            ↥(CollisionIdeals.polynomialConjugateInvariantAlgebra D))))
+'CollisionIdeals.polynomialConjugateInvariantAlgebra_isOpenImmersion_of_isKeller' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CollisionIdeals.polynomialConjugateInvariantAlgebra_surjective_iff_boundary_eq_top : ∀ {k : Type u_1} [inst : Field k]
+  {n : ℕ} {F : CollisionIdeals.PolynomialSelfMap k n} {N : Type u_1} [inst_1 : Field N]
+  [inst_2 : Algebra (CollisionIdeals.PolynomialMapBaseFunctionField F) N]
+  [inst_3 : Algebra.IsSeparable (CollisionIdeals.PolynomialMapBaseFunctionField F) N]
+  (D : CollisionIdeals.PolynomialNormalClosureData F N) (hKeller : CollisionIdeals.IsKeller F),
+  Function.Surjective
+      ⇑(algebraMap ↥(CollisionIdeals.PolynomialImageAlgebra F)
+          ↥(CollisionIdeals.polynomialConjugateInvariantAlgebra D)) ↔
+    CollisionIdeals.polynomialConjugateInvariantBoundaryIdeal D hKeller = ⊤
+'CollisionIdeals.polynomialConjugateInvariantAlgebra_surjective_iff_boundary_eq_top' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CollisionIdeals.polynomialConjugateInvariantQuotient_exists_targetDVR_pole : ∀ {k : Type u_1} [inst : Field k] {n : ℕ}
+  {F : CollisionIdeals.PolynomialSelfMap k n} {N : Type u_1} [inst_1 : Field N]
+  [inst_2 : Algebra (CollisionIdeals.PolynomialMapBaseFunctionField F) N]
+  [inst_3 : Algebra.IsSeparable (CollisionIdeals.PolynomialMapBaseFunctionField F) N]
+  (D : CollisionIdeals.PolynomialNormalClosureData F N) (hKeller : CollisionIdeals.IsKeller F)
+  (q :
+    ↥(CollisionIdeals.polynomialConjugateInvariantAlgebra D) ⧸
+      (Algebra.linearMap ↥(CollisionIdeals.PolynomialImageAlgebra F)
+          ↥(CollisionIdeals.polynomialConjugateInvariantAlgebra D)).range),
+  q ≠ 0 →
+    ∃ z p,
+      Submodule.Quotient.mk z = q ∧
+        p.asIdeal.primeHeight = 1 ∧
+          p ∉ CollisionIdeals.polynomialConjugateInvariantTargetOpen D hKeller ∧
+            IsDiscreteValuationRing (Localization.AtPrime p.asIdeal) ∧
+              ↑((CollisionIdeals.polynomialConjugateInvariantBaseEquiv D).symm z) ∉
+                Localization.subalgebra.ofField (CollisionIdeals.PolynomialMapBaseFunctionField F) p.asIdeal.primeCompl
+                  ⋯
+'CollisionIdeals.polynomialConjugateInvariantQuotient_exists_targetDVR_pole' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CollisionIdeals.polynomialConjugateInvariantQuotient_exists_visible_source_pole : ∀ {k : Type u_1} [inst : Field k]
+  {n : ℕ} {F : CollisionIdeals.PolynomialSelfMap k n} {N : Type u_1} [inst_1 : Field N]
+  [inst_2 : Algebra (CollisionIdeals.PolynomialMapBaseFunctionField F) N]
+  [inst_3 : Algebra.IsSeparable (CollisionIdeals.PolynomialMapBaseFunctionField F) N]
+  (D : CollisionIdeals.PolynomialNormalClosureData F N) (hKeller : CollisionIdeals.IsKeller F)
+  (q :
+    ↥(CollisionIdeals.polynomialConjugateInvariantAlgebra D) ⧸
+      (Algebra.linearMap ↥(CollisionIdeals.PolynomialImageAlgebra F)
+          ↥(CollisionIdeals.polynomialConjugateInvariantAlgebra D)).range),
+  q ≠ 0 →
+    ∃ z p Q a b,
+      Submodule.Quotient.mk z = q ∧
+        p.asIdeal.primeHeight = 1 ∧
+          p ∉ CollisionIdeals.polynomialConjugateInvariantTargetOpen D hKeller ∧
+            Q.asIdeal.primeHeight = 1 ∧
+              Ideal.under (↥(CollisionIdeals.PolynomialImageAlgebra F)) Q.asIdeal = p.asIdeal ∧
+                Algebra.IsUnramifiedAt (↥(CollisionIdeals.PolynomialImageAlgebra F)) Q.asIdeal ∧
+                  ↑a ∉ Q.asIdeal ∧
+                    ↑b ∈ Q.asIdeal ∧
+                      b ≠ 0 ∧
+                        IsUnit
+                            ((algebraMap (CollisionIdeals.SourceRing k (Fin n)) (Localization.AtPrime Q.asIdeal)) ↑a) ∧
+                          (algebraMap (CollisionIdeals.SourceRing k (Fin n)) (Localization.AtPrime Q.asIdeal)) ↑b ∈
+                              IsLocalRing.maximalIdeal (Localization.AtPrime Q.asIdeal) ∧
+                            (algebraMap (CollisionIdeals.SourceRing k (Fin n))
+                                    (CollisionIdeals.PolynomialMapSourceFunctionField F))
+                                  ↑a =
+                                (algebraMap (CollisionIdeals.SourceRing k (Fin n))
+                                      (CollisionIdeals.PolynomialMapSourceFunctionField F))
+                                    ↑b *
+                                  (algebraMap (CollisionIdeals.PolynomialMapBaseFunctionField F)
+                                      (CollisionIdeals.PolynomialMapSourceFunctionField F))
+                                    ↑((CollisionIdeals.polynomialConjugateInvariantBaseEquiv D).symm z) ∧
+                              (algebraMap (CollisionIdeals.PolynomialMapBaseFunctionField F)
+                                    (CollisionIdeals.PolynomialMapSourceFunctionField F))
+                                  ↑((CollisionIdeals.polynomialConjugateInvariantBaseEquiv D).symm z) ∉
+                                Localization.subalgebra.ofField (CollisionIdeals.PolynomialMapSourceFunctionField F)
+                                  Q.asIdeal.primeCompl ⋯
+'CollisionIdeals.polynomialConjugateInvariantQuotient_exists_visible_source_pole' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollisionIdeals.planarOffDiagonalMinimalPrime_comap_eq_bot : ∀ (F : CollisionIdeals.PlanarPolynomialMap),
+  CollisionIdeals.IsPlanarKeller F →
+    ∀ Q ∈ minimalPrimes (CollisionIdeals.OffDiagonalRing F),
+      let B := CollisionIdeals.polynomialMapImageAlgebra F;
+      Ideal.comap (algebraMap (↥B) (CollisionIdeals.OffDiagonalRing F)) Q = ⊥
+'CollisionIdeals.planarOffDiagonalMinimalPrime_comap_eq_bot' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollisionIdeals.planarOffDiagonalComponentsEquivMonicFactors : (F : CollisionIdeals.PlanarPolynomialMap) →
+  CollisionIdeals.IsPlanarKeller F →
+    (pb : PowerBasis (CollisionIdeals.PolynomialBaseFunctionField F) CollisionIdeals.PolynomialSourceFunctionField) →
+      ↑(irreducibleComponents (PrimeSpectrum (CollisionIdeals.OffDiagonalRing F))) ≃
+        { f // f.Monic ∧ Irreducible f ∧ f ∣ minpolyDiv (CollisionIdeals.PolynomialBaseFunctionField F) pb.gen }
+'CollisionIdeals.planarOffDiagonalComponentsEquivMonicFactors' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollisionIdeals.planarOffDiagonalRing_isReduced : ∀ (F : CollisionIdeals.PlanarPolynomialMap),
+  CollisionIdeals.IsPlanarKeller F → IsReduced (CollisionIdeals.OffDiagonalRing F)
+'CollisionIdeals.planarOffDiagonalRing_isReduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CollisionIdeals.polynomialConjugateInvariantAlgebra_source_regular_of_obstructionIdeal_eq_bot : ∀ {k : Type u_1}
+  [inst : Field k] {n : ℕ} {F : CollisionIdeals.PolynomialSelfMap k n} {N : Type u_1} [inst_1 : Field N]
+  [inst_2 : Algebra (CollisionIdeals.PolynomialMapBaseFunctionField F) N]
+  (D : CollisionIdeals.PolynomialNormalClosureData F N),
+  CollisionIdeals.obstructionIdeal F = ⊥ →
+    ∀ (z : ↥(CollisionIdeals.polynomialConjugateInvariantAlgebra D)),
+      ↑↑z ∈ Set.range ⇑(CollisionIdeals.polynomialConjugateSourceMapOverImage D 1)
+'CollisionIdeals.polynomialConjugateInvariantAlgebra_source_regular_of_obstructionIdeal_eq_bot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CollisionIdeals.polynomialConjugateInvariantAlgebra_source_regular_iff_surjective : ∀ {k : Type u_1} [inst : Field k]
+  {n : ℕ} {F : CollisionIdeals.PolynomialSelfMap k n} {N : Type u_1} [inst_1 : Field N]
+  [inst_2 : Algebra (CollisionIdeals.PolynomialMapBaseFunctionField F) N]
+  [Algebra.IsSeparable (CollisionIdeals.PolynomialMapBaseFunctionField F) N]
+  (D : CollisionIdeals.PolynomialNormalClosureData F N),
+  CollisionIdeals.IsKeller F →
+    ((∀ (z : ↥(CollisionIdeals.polynomialConjugateInvariantAlgebra D)),
+        ↑↑z ∈ Set.range ⇑(CollisionIdeals.polynomialConjugateSourceMapOverImage D 1)) ↔
+      Function.Surjective
+        ⇑(algebraMap ↥(CollisionIdeals.PolynomialImageAlgebra F)
+            ↥(CollisionIdeals.polynomialConjugateInvariantAlgebra D)))
+'CollisionIdeals.polynomialConjugateInvariantAlgebra_source_regular_iff_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CollisionIdeals.Planar.Research.conjugateAlgebra_etale_over_invariants : ∀ {F : CollisionIdeals.PlanarPolynomialMap}
+  {N : Type} [inst : Field N] [inst_1 : Algebra (CollisionIdeals.PolynomialMapBaseFunctionField F) N]
+  (D : CollisionIdeals.PolynomialNormalClosureData F N),
+  CollisionIdeals.IsPlanarKeller F →
+    Algebra.Etale ↥(CollisionIdeals.polynomialConjugateInvariantAlgebra D)
+      ↥(CollisionIdeals.polynomialConjugateAlgebra D)
+'CollisionIdeals.Planar.Research.conjugateAlgebra_etale_over_invariants' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CollisionIdeals.Planar.Research.normalization_etale_of_invariantBase_surjective : ∀
+  {F : CollisionIdeals.PlanarPolynomialMap} {N : Type} [inst : Field N]
+  [inst_1 : Algebra (CollisionIdeals.PolynomialMapBaseFunctionField F) N]
+  (D : CollisionIdeals.PolynomialNormalClosureData F N),
+  CollisionIdeals.IsPlanarKeller F →
+    Function.Surjective
+        ⇑(algebraMap ↥(CollisionIdeals.PolynomialImageAlgebra F)
+            ↥(CollisionIdeals.polynomialConjugateInvariantAlgebra D)) →
+      AlgebraicGeometry.Etale CollisionIdeals.polynomialNormalizationInExtensionToBase
+'CollisionIdeals.Planar.Research.normalization_etale_of_invariantBase_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CollisionIdeals.Planar.Research.planarVanishing_of_invariantBase_surjective : ∀
+  {F : CollisionIdeals.PlanarPolynomialMap} {N : Type} [inst : Field N]
+  [inst_1 : Algebra (CollisionIdeals.PolynomialMapBaseFunctionField F) N],
+  CollisionIdeals.Planar.AffinePlaneFiniteEtaleRigidity →
+    ∀ (D : CollisionIdeals.PolynomialNormalClosureData F N),
+      CollisionIdeals.IsPlanarKeller F →
+        Function.Surjective
+            ⇑(algebraMap ↥(CollisionIdeals.PolynomialImageAlgebra F)
+                ↥(CollisionIdeals.polynomialConjugateInvariantAlgebra D)) →
+          CollisionIdeals.obstructionIdeal F = ⊥
+'CollisionIdeals.Planar.Research.planarVanishing_of_invariantBase_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CollisionIdeals.Planar.conjugateIntersection_eq_bot_of_obstructionIdeal_eq_bot : ∀
+  {F : CollisionIdeals.PlanarPolynomialMap} {N : Type} [inst : Field N]
+  [inst_1 : Algebra (CollisionIdeals.PolynomialMapBaseFunctionField F) N]
+  [Algebra.IsSeparable (CollisionIdeals.PolynomialMapBaseFunctionField F) N]
+  (D : CollisionIdeals.PolynomialNormalClosureData F N),
+  CollisionIdeals.IsPlanarKeller F →
+    CollisionIdeals.obstructionIdeal F = ⊥ → CollisionIdeals.polynomialConjugateInvariantBaseAlgebra D = ⊥
+'CollisionIdeals.Planar.conjugateIntersection_eq_bot_of_obstructionIdeal_eq_bot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CollisionIdeals.Planar.planarObstructionIdeal_eq_bot_iff_conjugateIntersection : ∀
+  {F : CollisionIdeals.PlanarPolynomialMap} {N : Type} [inst : Field N]
+  [inst_1 : Algebra (CollisionIdeals.PolynomialMapBaseFunctionField F) N]
+  [Algebra.IsSeparable (CollisionIdeals.PolynomialMapBaseFunctionField F) N],
+  CollisionIdeals.Planar.AffinePlaneFiniteEtaleRigidity →
+    ∀ (D : CollisionIdeals.PolynomialNormalClosureData F N),
+      CollisionIdeals.IsPlanarKeller F →
+        (CollisionIdeals.obstructionIdeal F = ⊥ ↔ CollisionIdeals.polynomialConjugateInvariantBaseAlgebra D = ⊥)
+'CollisionIdeals.Planar.planarObstructionIdeal_eq_bot_iff_conjugateIntersection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollisionIdeals.Planar.planarInvariantBase_iff_jacobianConjecture_of_finiteEtaleRigidity : CollisionIdeals.Planar.AffinePlaneFiniteEtaleRigidity →
+  (CollisionIdeals.Planar.PlanarInvariantBase ↔ CollisionIdeals.PlanarJacobianConjecture)
+'CollisionIdeals.Planar.planarInvariantBase_iff_jacobianConjecture_of_finiteEtaleRigidity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollisionIdeals.planarObstructionIdeal_eq_bot_iff_genericDegree_eq_one : ∀ (F : CollisionIdeals.PlanarPolynomialMap),
+  CollisionIdeals.IsPlanarKeller F →
+    (CollisionIdeals.obstructionIdeal F = ⊥ ↔ CollisionIdeals.planarGenericDegree F = 1)
+'CollisionIdeals.planarObstructionIdeal_eq_bot_iff_genericDegree_eq_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollisionIdeals.planarPolynomialAutomorphism_iff_obstructionIdeal_eq_bot_of_isKeller : ∀
+  (F : CollisionIdeals.PlanarPolynomialMap),
+  CollisionIdeals.IsPlanarKeller F →
+    (CollisionIdeals.IsPolynomialAutomorphism F ↔ CollisionIdeals.obstructionIdeal F = ⊥)
+'CollisionIdeals.planarPolynomialAutomorphism_iff_obstructionIdeal_eq_bot_of_isKeller' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollisionIdeals.planarVanishing_iff_planarJacobianConjecture : CollisionIdeals.PlanarVanishing ↔
+  CollisionIdeals.PlanarJacobianConjecture
+'CollisionIdeals.planarVanishing_iff_planarJacobianConjecture' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollisionIdeals.Planar.planarObstructionIdeal_eq_bot_iff_normalizationToIntermediate_surjective : CollisionIdeals.Planar.AffinePlaneFiniteEtaleRigidity →
+  ∀ (F : CollisionIdeals.PlanarPolynomialMap),
+    CollisionIdeals.IsPlanarKeller F →
+      (CollisionIdeals.obstructionIdeal F = ⊥ ↔
+        Function.Surjective ⇑(CollisionIdeals.normalizationToIntermediate CollisionIdeals.PlanePolynomial))
+'CollisionIdeals.Planar.planarObstructionIdeal_eq_bot_iff_normalizationToIntermediate_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollisionIdeals.Planar.Research.complexKellerGaloisRigidity_two_of_geometry : CollisionIdeals.Planar.BranchPurityA2 →
+  CollisionIdeals.Planar.AffinePlaneFiniteEtaleRigidity → CollisionIdeals.ComplexKellerGaloisRigidity 2
+'CollisionIdeals.Planar.Research.complexKellerGaloisRigidity_two_of_geometry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollisionIdeals.Planar.planarInvariantBase_iff_jacobianConjecture_of_geometry : CollisionIdeals.Planar.BranchPurityA2 →
+  CollisionIdeals.Planar.AffinePlaneFiniteEtaleRigidity →
+    (CollisionIdeals.Planar.PlanarInvariantBase ↔ CollisionIdeals.PlanarJacobianConjecture)
+'CollisionIdeals.Planar.planarInvariantBase_iff_jacobianConjecture_of_geometry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CollisionIdeals.Planar.not_strictPositiveBoundaryCancellationAt_of_source_finite : ∀
+  {F : CollisionIdeals.PlanarPolynomialMap} {N : Type} [inst : Field N]
+  [inst_1 : Algebra (CollisionIdeals.PolynomialMapBaseFunctionField F) N]
+  [Module.Finite (↥(CollisionIdeals.PolynomialImageAlgebra F)) CollisionIdeals.PlanePolynomial]
+  (D : CollisionIdeals.PolynomialNormalizationDiagram) (E : CollisionIdeals.PolynomialRamifiedCodimensionOnePoint)
+  (g : CollisionIdeals.NormalClosureData.galoisGroup D.cover.normalClosure),
+  ¬CollisionIdeals.Planar.StrictPositiveBoundaryCancellationAt D E g
+'CollisionIdeals.Planar.not_strictPositiveBoundaryCancellationAt_of_source_finite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CollisionIdeals.planarKellerInvariantBase_surjective_of_totalDegree_le_two : ∀
+  {F : CollisionIdeals.PlanarPolynomialMap} {N : Type} [inst : Field N]
+  [inst_1 : Algebra (CollisionIdeals.PolynomialMapBaseFunctionField F) N]
+  (D : CollisionIdeals.PolynomialNormalClosureData F N),
+  CollisionIdeals.IsPlanarKeller F →
+    (∀ (j : Fin 2), MvPolynomial.totalDegree (F j) ≤ 2) →
+      Function.Surjective
+        ⇑(algebraMap ↥(CollisionIdeals.PolynomialImageAlgebra F)
+            ↥(CollisionIdeals.polynomialConjugateInvariantAlgebra D))
+'CollisionIdeals.planarKellerInvariantBase_surjective_of_totalDegree_le_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollisionIdeals.Planar.planarVanishing_of_totalDegree_le_two : CollisionIdeals.Planar.AffinePlaneFiniteEtaleRigidity →
+  ∀ (F : CollisionIdeals.PlanarPolynomialMap),
+    CollisionIdeals.IsPlanarKeller F →
+      (∀ (j : Fin 2), MvPolynomial.totalDegree (F j) ≤ 2) → CollisionIdeals.obstructionIdeal F = ⊥
+'CollisionIdeals.Planar.planarVanishing_of_totalDegree_le_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollisionIdeals.CubicKellerTrace.normalizedTrace_x_sq_eq_boundaryAverage : ∀ (K : Type u_1) [inst : Field K]
+  {L : Type u_2} [inst_1 : Field L] [CharZero L] [inst_3 : Algebra (CollisionIdeals.CubicKellerTrace.LineField K) L]
+  (m : L),
+  m ^ 2 =
+      -(algebraMap (CollisionIdeals.CubicKellerTrace.LineField K) L)
+          (CollisionIdeals.CubicKellerTrace.lineParameter K) →
+    (Algebra.trace L (L × L × L)) (CollisionIdeals.CubicKellerTrace.splitX m ^ 2) / 3 =
+      (algebraMap (CollisionIdeals.CubicKellerTrace.LineField K) L) (CollisionIdeals.CubicKellerTrace.boundaryAverage K)
+'CollisionIdeals.CubicKellerTrace.normalizedTrace_x_sq_eq_boundaryAverage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollisionIdeals.CubicKellerTrace.no_averaging_projector_extension_split : ∀ (K : Type u_1) [inst : Field K] [CharZero K]
+  {L : Type u_2} [inst_2 : Field L] [CharZero L] [inst_4 : Algebra (CollisionIdeals.CubicKellerTrace.LineField K) L]
+  (m : L),
+  m ^ 2 =
+      -(algebraMap (CollisionIdeals.CubicKellerTrace.LineField K) L)
+          (CollisionIdeals.CubicKellerTrace.lineParameter K) →
+    ∀ (E : CollisionIdeals.CubicKellerTrace.SourceGerm K → CollisionIdeals.CubicKellerTrace.SourceGerm K),
+      (algebraMap (CollisionIdeals.CubicKellerTrace.LineField K) L)
+          ((CollisionIdeals.CubicKellerTrace.genericSection K)
+            (E (CollisionIdeals.CubicKellerTrace.sourceXGerm K ^ 2))) ≠
+        (Algebra.trace L (L × L × L)) (CollisionIdeals.CubicKellerTrace.splitX m ^ 2) / 3
+'CollisionIdeals.CubicKellerTrace.no_averaging_projector_extension_split' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+Galois Obstruction Theory | Lean 4.35.0 | Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+Lean sources identical at 8a2dae41257795199a646e720c461fdcb3113807 and 70f1621df8f5f4e40dd891aaa5901a232b53ca24
+
+@CollisionIdeals.obstructionIdeal_eq_bot_iff_isPolynomialAutomorphism_of_isKeller : ∀ {k : Type u_1} [inst : Field k]
+  {n : ℕ} (F : CollisionIdeals.PolynomialSelfMap k n),
+  CollisionIdeals.IsKeller F → (CollisionIdeals.obstructionIdeal F = ⊥ ↔ CollisionIdeals.IsPolynomialAutomorphism F)
+'CollisionIdeals.obstructionIdeal_eq_bot_iff_isPolynomialAutomorphism_of_isKeller' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CollisionIdeals.polynomialConjugateInvariantBoundaryIdeal_eq_top_of_obstructionIdeal_eq_bot : ∀ {k : Type u_1}
+  [inst : Field k] {n : ℕ} {F : CollisionIdeals.PolynomialSelfMap k n} {N : Type u_1} [inst_1 : Field N]
+  [inst_2 : Algebra (CollisionIdeals.PolynomialMapBaseFunctionField F) N]
+  [inst_3 : Algebra.IsSeparable (CollisionIdeals.PolynomialMapBaseFunctionField F) N]
+  (D : CollisionIdeals.PolynomialNormalClosureData F N) (hKeller : CollisionIdeals.IsKeller F),
+  CollisionIdeals.obstructionIdeal F = ⊥ → CollisionIdeals.polynomialConjugateInvariantBoundaryIdeal D hKeller = ⊤
+'CollisionIdeals.polynomialConjugateInvariantBoundaryIdeal_eq_top_of_obstructionIdeal_eq_bot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CollisionIdeals.polynomialGenericSourceTensorMap_injective : ∀ {R : Type u_1} [inst : CommRing R] [inst_1 : IsDomain R]
+  {ι κ : Type u_2} (F : κ → CollisionIdeals.SourceRing R ι),
+  Function.Injective ⇑(CollisionIdeals.polynomialGenericSourceTensorMap F)
+'CollisionIdeals.polynomialGenericSourceTensorMap_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CollisionIdeals.polynomialGenericSourceTensorMap_surjective_of_finrank_pos : ∀ {R : Type u_1} [inst : CommRing R]
+  [inst_1 : IsDomain R] {ι κ : Type u_2} (F : κ → CollisionIdeals.SourceRing R ι),
+  0 < Module.finrank (CollisionIdeals.PolynomialBaseFunctionField F) CollisionIdeals.PolynomialSourceFunctionField →
+    Function.Surjective ⇑(CollisionIdeals.polynomialGenericSourceTensorMap F)
+'CollisionIdeals.polynomialGenericSourceTensorMap_surjective_of_finrank_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CollisionIdeals.polynomialGenericOffDiagonalEquivOfProduct_apply : ∀ {R : Type u_1} [inst : CommRing R]
+  {ι κ : Type u_2} [inst_1 : IsDomain R] (F : κ → CollisionIdeals.SourceRing R ι) [inst_2 : Finite ι]
+  (hsurj : Function.Surjective ⇑(CollisionIdeals.polynomialGenericSourceTensorMap F)) (N : Type u_3)
+  [inst_3 : CommRing N] [inst_4 : Algebra (CollisionIdeals.PolynomialBaseFunctionField F) N]
+  (e :
+    TensorProduct (↥(CollisionIdeals.polynomialMapImageAlgebra F)) (CollisionIdeals.PolynomialBaseFunctionField F)
+        (CollisionIdeals.CollisionRing F) ≃ₐ[CollisionIdeals.PolynomialBaseFunctionField F]
+      CollisionIdeals.PolynomialSourceFunctionField × N)
+  (hdiag :
+    (AlgHom.fst (CollisionIdeals.PolynomialBaseFunctionField F) CollisionIdeals.PolynomialSourceFunctionField N).comp
+        ↑e =
+      CollisionIdeals.polynomialGenericCollisionDiagonal F hsurj)
+  (x :
+    TensorProduct (↥(CollisionIdeals.polynomialMapImageAlgebra F)) (CollisionIdeals.PolynomialBaseFunctionField F)
+      (CollisionIdeals.CollisionRing F)),
+  (CollisionIdeals.polynomialGenericOffDiagonalEquivOfProduct F hsurj N e hdiag)
+      ((CollisionIdeals.polynomialGenericCollisionToOffDiagonal F) x) =
+    (e x).2
+'CollisionIdeals.polynomialGenericOffDiagonalEquivOfProduct_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@GaloisObstructionTheory.CaseStudies.CubicTrace.projector_idempotent : ∀ {R : Type u_1} {A : Type u_2}
+  [inst : CommRing R] [inst_1 : CommRing A] [inst_2 : Algebra R A] [inst_3 : Invertible 3]
+  (b : Module.Basis (Fin 3) R A), IsIdempotentElem (GaloisObstructionTheory.CaseStudies.CubicTrace.projector R A)
+'GaloisObstructionTheory.CaseStudies.CubicTrace.projector_idempotent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

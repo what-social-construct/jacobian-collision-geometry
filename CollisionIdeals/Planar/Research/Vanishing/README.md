@@ -89,6 +89,8 @@ also equivalent to polynomial automorphy without geometric inputs.
 The degree-one comparison and the source-intersection theorem prove the
 implication from vanishing. [FiniteSeparableComparison.lean](FiniteSeparableComparison.lean)
 
+The [planar vanishing dependency diagram and audit](PLANAR-VANISHING-AUDIT.md) identifies the precise role of finite étale rigidity and explains how poles of the two coordinate characteristic polynomials detect the target boundary.
+
 The affine collision ring gives an exact test for $E\cap K=B$. Over the
 left copy of the source, both right coordinates must satisfy monic
 polynomial relations. The explicit secant splitting puts the entire
@@ -168,6 +170,12 @@ without Ax--Grothendieck or a separate Keller--Galois rigidity premise.
 This is a reduction of the open target, not its proof. The recent
 visible-source-pole and finite-stage-escape certificates do not supply
 universal surjectivity.
+
+The [direct invariant-cover equivalence](AffineCollisionCriterion.lean)
+also gives the universal comparison with finite étale rigidity alone.
+The [coefficient criterion](CollisionCoefficientCriterion.lean) identifies
+the outstanding affine input with regularity of the two characteristic
+polynomials at all height-one source primes.
 
 Maintain three working documents:
 

@@ -22,6 +22,8 @@ $K=\mathrm{Frac}(B)$, $L=\mathrm{Frac}(A)$,
 $N$ for the marked normal closure of $L/K$, and $T$ for the integral
 closure of $B$ in $N$. These are the shared objects, not new planar copies.
 
+The [planar vanishing dependency audit](PLANAR-VANISHING-AUDIT.md) compares the six affine criteria, derives the target denominator locus, and records the Lean signatures and axiom checks.
+
 ## Finite separable comparison square
 
 [FiniteSeparableComparison.lean](FiniteSeparableComparison.lean) compares
@@ -137,13 +139,16 @@ needed to span the module. [Stacks Project, Lemma 10.36.5](https://stacks.math.c
 
 The generic characteristic polynomial of each right coordinate is the
 base change of its multiplication characteristic polynomial over $K$.
-It suffices to show that the nonleading coefficients in these two finite
-lists are regular on the marked source. Each such coefficient then
-belongs to $A\cap K=B$, and the resulting monic lifts give source
-finiteness by Cayley–Hamilton. Generic finiteness alone permits target
-denominators. Establishing affine monic relations for all planar Keller
-maps remains open in this development.
-[CollisionCoordinateCharpoly.lean](CollisionCoordinateCharpoly.lean)
+The nonleading coefficients in these two lists are regular on the
+marked source exactly when $A$ is finite over $B$. Regular coefficients
+belong to $A\cap K=B$, and the resulting monic lifts give source
+finiteness by Cayley–Hamilton. Conversely, source finiteness makes
+each coordinate integral, and its characteristic coefficients descend
+to the normal target. Regularity can be tested at every height-one
+source prime. Excluding those divisorial poles for every planar Keller
+map remains open.
+[Characteristic polynomials](CollisionCoordinateCharpoly.lean) ·
+[Converse and divisor test](CollisionCoefficientCriterion.lean)
 
 ## Degree-one tests from the sources
 
@@ -409,7 +414,7 @@ F\text{ automorphism}\ \Longrightarrow\ E^G=B,\qquad
 E^G=B\ \Longrightarrow\ F\text{ automorphism}
 ```
 
-The first implication needs no geometric input. The second takes
+The first implication needs no geometric input. The earlier proof of the second takes
 `BranchPurityA2` and `AffinePlaneFiniteEtaleRigidity` explicitly. It
 passes through the already proved boundary-emptiness criterion,
 collision-obstruction vanishing, normality of $L/K$, and the derived
@@ -424,8 +429,11 @@ invariant open immersion is an isomorphism. The finite étale conjugate
 cover over this open identifies with the entire normal cover. Finite-étale
 rigidity yields vanishing, and the degree-one source-intersection theorem
 gives automorphy. The open question is whether every planar Keller map
-satisfies $E^G=B$. [InvariantCoverVanishing.lean](InvariantCoverVanishing.lean)
-and [FiniteSeparableComparison.lean](FiniteSeparableComparison.lean)
+satisfies $E^G=B$. The same direct proof gives
+`PlanarInvariantBase ↔ PlanarJacobianConjecture` with finite étale rigidity
+as its sole geometric premise. [Invariant cover](InvariantCoverVanishing.lean) ·
+[Degree one](FiniteSeparableComparison.lean) ·
+[Pointwise and universal equivalences](AffineCollisionCriterion.lean)
 
 ## Coherent derivation exclusion
 

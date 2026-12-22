@@ -49,6 +49,7 @@ import CollisionIdeals.Planar.OffDiagonalGenericSecantRank
 import CollisionIdeals.Planar.Research.Vanishing.FiniteSeparableComparison
 import CollisionIdeals.Planar.Research.Vanishing.CollisionEqualizer
 import CollisionIdeals.Planar.Research.Vanishing.CollisionCoordinateCharpoly
+import CollisionIdeals.Planar.Research.Vanishing.CollisionCoefficientCriterion
 import CollisionIdeals.Planar.Research.Vanishing.CollisionIntegrality
 import CollisionIdeals.Planar.Research.Vanishing.CoordinateRelations
 import CollisionIdeals.Planar.Research.Vanishing.CoordinateRelationDifferential
@@ -60,6 +61,7 @@ import CollisionIdeals.Planar.Research.Vanishing.FiniteCancellation
 import CollisionIdeals.Planar.Research.Vanishing.TotalDegreeTwoVanishing
 import CollisionIdeals.Planar.Research.Vanishing.BoundaryCriterion
 import CollisionIdeals.Planar.Research.Vanishing.InvariantBaseJacobianConjecture
+import CollisionIdeals.Planar.Research.Vanishing.AffineCollisionCriterion
 import CollisionIdeals.Planar.Research.PrincipalPartsStrategy
 import CollisionIdeals.Planar.Research.TraceStageAudit
 import CollisionIdeals.Planar.Research.FixedMovingBoundaryPrincipalParts
