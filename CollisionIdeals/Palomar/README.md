@@ -18,9 +18,11 @@ The independent Lean challenge uses Mathlib. Each selected theorem has an intent
 | Field | Paper II |
 |---|---|
 | Repository | `what-social-construct/jacobian-collision-geometry` |
+| Release branch | `submission/paper-two-fixed-loci` |
+| Release commit | `aa77c7a04954c7b9ddd0665a1c07a2d537c1fe98` |
 | Project directory | repository root |
 | Comparator configuration | `CollisionIdeals/Palomar/PaperTwo/comparator.json` |
 | Formalization metadata | `CollisionIdeals/Palomar/PaperTwo/formalization.yaml` |
 | Existing Palomar ID | Leave blank for Paper II as a new submission. |
 
-The main development uses Lean 4.28. The dedicated submission branch uses Lean 4.35. The protected preflight must be run on the new release commit. The [November 5 report](https://github.com/what-social-construct/jacobian-collision-geometry/actions/runs/42132640389) covers the earlier group, which included the generic-degree-two exclusion. [Comparator selection](PaperTwo/comparator.json) · [Metadata](PaperTwo/formalization.yaml)
+The selected Challenge and Solution built on Lean 4.28 in the main development and on Lean 4.35 at the release commit above. The protected preflight must be run on the new release commit. The [November 5 report](https://github.com/what-social-construct/jacobian-collision-geometry/actions/runs/42132640389) covers the earlier group, which included the generic-degree-two exclusion. [Comparator selection](PaperTwo/comparator.json) · [Metadata](PaperTwo/formalization.yaml)
