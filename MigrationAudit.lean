@@ -3,6 +3,7 @@ module
 import CollisionIdeals.ComplexThree.Cubic.Canonical
 import CollisionIdeals.Palomar.PaperOne.Solution
 import CollisionIdeals.Palomar.PaperTwo.Solution
+import CollisionIdeals.Palomar.PaperTwo.Residual.Solution
 
 /-! Downstream visibility and axiom audit for the isolated Lean 4.35 migration. -/
 
@@ -17,3 +18,6 @@ import CollisionIdeals.Palomar.PaperTwo.Solution
 #print axioms CollisionIdeals.Palomar.PaperOne.genericDegreeThreeS3Collision
 #print axioms CollisionIdeals.Palomar.PaperTwo.evaluatedPlanarSecantCertificate
 #print axioms CollisionIdeals.Palomar.PaperTwo.planarConjugateFixedLocus
+
+#check @CollisionIdeals.Palomar.PaperTwo.planarAffineResidualDecomposition
+#print axioms CollisionIdeals.Palomar.PaperTwo.planarAffineResidualDecomposition

@@ -1,9 +1,9 @@
-name: Paper II Palomar preflight
+name: Paper II affine residual preflight
 
 on:
   push:
     branches:
-      - submission/paper-two-fixed-loci
+      - submission/paper-two-affine-residual
   workflow_dispatch:
 
 permissions:
@@ -11,12 +11,12 @@ permissions:
 
 jobs:
   paper-two:
-    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@14aa8d6b3c2f14a8540605e37144560b9a00e7e7
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@44e9b92236abf993fa0e97c7d01046bd661a8d61
     with:
       repository: ${{ github.repository }}
       commit: ${{ github.sha }}
-      pipeline_commit: 14aa8d6b3c2f14a8540605e37144560b9a00e7e7
-      request_id: paper2pre001
+      pipeline_commit: 44e9b92236abf993fa0e97c7d01046bd661a8d61
+      request_id: paper2res001
       mode: full
       execution_profile: palomar-standard-v1
       options: '{"comparator_config_path":"CollisionIdeals/Palomar/PaperTwo/comparator.json","formalization_metadata_path":"CollisionIdeals/Palomar/PaperTwo/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'

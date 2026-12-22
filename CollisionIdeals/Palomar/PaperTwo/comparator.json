@@ -1,9 +1,8 @@
 {
-  "challenge_module": "CollisionIdeals.Palomar.PaperTwo.Challenge",
-  "solution_module": "CollisionIdeals.Palomar.PaperTwo.Solution",
+  "challenge_module": "CollisionIdeals.Palomar.PaperTwo.Residual.Challenge",
+  "solution_module": "CollisionIdeals.Palomar.PaperTwo.Residual.Solution",
   "theorem_names": [
-    "CollisionIdeals.Palomar.PaperTwo.evaluatedPlanarSecantCertificate",
-    "CollisionIdeals.Palomar.PaperTwo.planarConjugateFixedLocus"
+    "CollisionIdeals.Palomar.PaperTwo.planarAffineResidualDecomposition"
   ],
   "permitted_axioms": [
     "propext",

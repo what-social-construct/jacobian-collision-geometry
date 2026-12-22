@@ -1,6 +1,6 @@
 name = "jacobian-collision-geometry-submission"
 version = "0.1.0"
-defaultTargets = ["CollisionIdeals.ComplexThree.Cubic.Canonical", "CollisionIdeals.Palomar.PaperOne.Solution", "CollisionIdeals.Palomar.PaperTwo.Solution"]
+defaultTargets = ["CollisionIdeals.ComplexThree.Cubic.Canonical", "CollisionIdeals.Palomar.PaperOne.Solution", "CollisionIdeals.Palomar.PaperTwo.Solution", "CollisionIdeals.Palomar.PaperTwo.Residual.Solution"]
 
 [leanOptions]
 autoImplicit = false
