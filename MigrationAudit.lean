@@ -9,11 +9,11 @@ import CollisionIdeals.Palomar.PaperTwo.Solution
 #check CollisionIdeals.complexThreeGenericDegreeThreeS3Collision
 #check CollisionIdeals.complexThree_counterexample_iff_keller_of_finrank_eq_three
 #check CollisionIdeals.Palomar.PaperOne.genericDegreeThreeS3Collision
-#check CollisionIdeals.Palomar.PaperTwo.explicitPlanarSecantProjector
-#check CollisionIdeals.Palomar.PaperTwo.quadraticPlanarCollisionRigidity
+#check CollisionIdeals.Palomar.PaperTwo.evaluatedPlanarSecantCertificate
+#check CollisionIdeals.Palomar.PaperTwo.planarConjugateFixedLocus
 
 #print axioms CollisionIdeals.complexThreeGenericDegreeThreeS3Collision
 #print axioms CollisionIdeals.complexThree_counterexample_iff_keller_of_finrank_eq_three
 #print axioms CollisionIdeals.Palomar.PaperOne.genericDegreeThreeS3Collision
-#print axioms CollisionIdeals.Palomar.PaperTwo.explicitPlanarSecantProjector
-#print axioms CollisionIdeals.Palomar.PaperTwo.quadraticPlanarCollisionRigidity
+#print axioms CollisionIdeals.Palomar.PaperTwo.evaluatedPlanarSecantCertificate
+#print axioms CollisionIdeals.Palomar.PaperTwo.planarConjugateFixedLocus
