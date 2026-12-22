@@ -20,9 +20,11 @@ $e_F$ for the diagonal projector, and $p_F=1-e_F$ for the
 off-diagonal projector.
 The same projector gives a fixed-locus certificate in the all-conjugate
 algebra $E$ and a finite étale $G$-cover over its invariant algebra $E^G$.
-Proposition 7.2 identifies $E^G=B$ with finiteness of the off-diagonal
-collision ring over the left polynomial plane. The general finiteness
-question remains open.
+Theorem 4.4 identifies every affine residual component by a factor of the
+marked residual polynomial and recovers the full collision ideal. Section 7
+identifies the invariant open with the finite locus and tests global
+finiteness at height-one source primes. Whether every planar Keller map
+passes this test remains open.
 
 Paper II retains the marked-normal-closure criterion
 $p_F=0\iff\mathrm{Obs}(F)=0\iff L/K\text{ normal}\iff H=1$,

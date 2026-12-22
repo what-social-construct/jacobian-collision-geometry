@@ -44,7 +44,7 @@ import CollisionIdeals.Planar.Research.Vanishing.CancellationBudget
 import CollisionIdeals.Planar.Research.Vanishing.TwoSidedCancellation
 import CollisionIdeals.Planar.Research.Vanishing.TargetFrameNormalization
 import CollisionIdeals.Planar.Research.Vanishing.OppositeDegreeExclusion
-import CollisionIdeals.Planar.OffDiagonalComponents
+import CollisionIdeals.Planar.AffineResidualDecomposition
 import CollisionIdeals.Planar.OffDiagonalGenericSecantRank
 import CollisionIdeals.Planar.Research.Vanishing.FiniteSeparableComparison
 import CollisionIdeals.Planar.Research.Vanishing.CollisionEqualizer

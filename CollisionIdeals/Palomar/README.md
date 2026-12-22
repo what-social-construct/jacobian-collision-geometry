@@ -11,6 +11,15 @@ The revised result group consists of Proposition 4.1 and Theorem 4.2 of *Planar 
 
 Paper II also characterizes $E\cap K=B$ by finiteness of the off-diagonal collision ring over the left polynomial plane. Proving that finiteness for every planar Keller map remains open. [Paper II](../../paper/paper2.pdf)
 
+The revised manuscript's Theorem 4.4 gives a second possible result group.
+For any complex planar Keller map it recovers the full collision ideal from
+the diagonal prime and all primes indexed by the marked residual polynomial.
+The [Lean theorem](../Planar/AffineResidualDecomposition.lean) is in the main
+Lean 4.28 research library. A submission selecting it needs a corresponding
+Lean 4.35 challenge and solution, a comparator entry, and a fresh preflight.
+The subsequent product of the individual affine component rings has a written
+proof in Paper II. The release below selects Proposition 4.1 and Theorem 4.2.
+
 The independent Lean challenge uses Mathlib. Each selected theorem has an intentional challenge placeholder and a proof in the solution. [Challenge](PaperTwo/Challenge.lean) · [Solution](PaperTwo/Solution.lean)
 
 ## Submission inputs

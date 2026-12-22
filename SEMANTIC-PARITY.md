@@ -227,15 +227,27 @@ retain exactly the meanings in the Paper I dictionary above.
 | The quadratic projector is both nonzero and zero under the hypothetical Keller hypotheses | `planarGenericDegreeTwo_explicitProjectorContradiction` in `Planar.GenericDegreeTwo.Main` | Exact collision-native contradiction relative to `ComplexKellerGaloisRigidity 2`. |
 | No planar Keller map has $d_F=2$ | `planarGenericDegreeTwo_not_keller` in `Planar.GenericDegreeTwo.Main` | Exact relative to `ComplexKellerGaloisRigidity 2`. |
 | $C_F\simeq A\times C_Fp_F$ and $\mathrm{Ann}_{C_F}(\mathrm{Obs}(F))=C_Fe_F$ | general projector product and annihilator lemmas in `General.ResidualCollision.Algebra`, applied to `collisionProjector_isProjector` | Exact ingredients, but not bundled as an explicit-projector theorem in the focused quadratic folder. |
-| $p_F=0\iff\mathrm{Obs}(F)=0\iff L/K\text{ normal}\iff N=\iota(L)\iff H=1$ | `planarObstructionIdeal_eq_bot_iff_normal` and the marked-closure equivalence in `Planar.Research.Vanishing.GaloisDescent`; subgroup equivalence in `General.Galois.NormalClosure` | Proved components of retained manuscript Proposition 6.1, with rigidity explicit; no degree restriction. Separate from the two protected compared declarations. |
+| $p_F=0\iff\mathrm{Obs}(F)=0\iff L/K\text{ normal}\iff N=\iota(L)\iff H=1$ | `planarObstructionIdeal_eq_bot_iff_normal` and the marked-closure equivalence in `Planar.Research.Vanishing.GaloisDescent`; subgroup equivalence in `General.Galois.NormalClosure` | Proved components of manuscript Proposition 7.1, with rigidity explicit; no degree restriction. Separate from the two protected compared declarations. |
 
 The focused theorem does **not** prove the full planar Jacobian conjecture:
 nonnormal generic degrees at least three remain outside its scope.  The
 boundary program below concerns that separate full-`JC(2)` problem and must
 not be presented as a dependency or unfinished step of the degree-two
-theorem. Paper II retains the concise marked-normal-closure criterion but
-omits the target-boundary and conormal development. The latter remains in
-the research modules and the [preserved prose](CollisionIdeals/Planar/Research/Vanishing/BOUNDARY-CRITERIA.tex).
+theorem. The longer conormal arguments remain in the research modules and
+the [preserved prose](CollisionIdeals/Planar/Research/Vanishing/BOUNDARY-CRITERIA.tex).
+
+**Current Paper II.** Theorem 4.4 gives the full planar collision-ideal
+decomposition using the affine residual, its generic fiber, and the primes
+indexed by the marked residual factors. The combined Lean equality is
+[`planarCollisionIdeal_eq_diagonal_inf_iInf_factorPrimes`](CollisionIdeals/Planar/AffineResidualDecomposition.lean).
+Its inputs are a planar Keller map and a marked power basis. The ensuing product of the individual
+affine component rings follows in the manuscript from étaleness and the
+Chinese remainder theorem. Proposition 7.2 includes the verified coefficient
+and height-one tests. Proposition 7.3 identifies the invariant open and the
+maximal finite locus with the same principal open by a written proof.
+Corollary 7.4 uses finite étale rigidity of the complex plane in the
+boundary-to-vanishing direction. The [planar audit](CollisionIdeals/Planar/Research/Vanishing/PLANAR-VANISHING-AUDIT.md)
+records the pointwise hypotheses and the universal regularity question.
 
 ## Separate future research: full planar boundary reduction
 
@@ -259,11 +271,10 @@ a new normal-closure model.
 | The affine fixed quotient is zero and its zero locus is empty | `Planar.Research.subsingleton_quotient_galoisDifferences`; `zeroLocus_galoisDifferences_eq_empty` | Scheme-theoretic fixed-locus certificate in $E$, not a claim that there are no setwise-stable primes. |
 | Every proper ideal of $E$ has trivial inertia | `Planar.Research.conjugateAlgebra_inertia_eq_bot` | Uses Mathlib's existing `Ideal.inertia`; not inertia at every prime of the finite normalization $T$. |
 
-These are research-only results. They feed the affine cover comparison
-below. Identifying the invariant target open with the maximal finite locus
-and universal boundary/obstruction vanishing remain separate targets.
-Neither the active manuscripts nor the frozen submission declarations
-are changed.
+The evaluated-projector and fixed-locus results appear in Paper II and its
+two-target comparison. They feed the affine cover below. The manuscript now
+identifies the invariant target open with the maximal finite locus in
+Proposition 7.3. Whether this open is the whole plane remains unresolved.
 
 ### Finite étale cover and canonical tensor comparison
 
