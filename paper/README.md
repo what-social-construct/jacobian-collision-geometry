@@ -20,7 +20,9 @@ $e_F$ for the diagonal projector, and $p_F=1-e_F$ for the
 off-diagonal projector.
 The same projector gives a fixed-locus certificate in the all-conjugate
 algebra $E$ and a finite étale $G$-cover over its invariant algebra $E^G$.
-The paper does not identify $E^G$ with the polynomial target ring $B$.
+Proposition 7.2 identifies $E^G=B$ with finiteness of the off-diagonal
+collision ring over the left polynomial plane. The general finiteness
+question remains open.
 
 Paper II retains the marked-normal-closure criterion
 $p_F=0\iff\mathrm{Obs}(F)=0\iff L/K\text{ normal}\iff H=1$,
@@ -31,9 +33,9 @@ vanishing is not asserted.
 The longer target-boundary and conormal development is retained in the
 [planar research folder](../CollisionIdeals/Planar/Research/Vanishing/README.md),
 including its [preserved manuscript excerpt](../CollisionIdeals/Planar/Research/Vanishing/BOUNDARY-CRITERIA.tex).
-It is not part of the Paper II proof. The protected Comparator selection
-still covers the explicit projector and quadratic exclusion (Theorems
-3.2 and 6.3), not the new fixed-locus and cover results.
+The revised [Comparator selection](../CollisionIdeals/Palomar/PaperTwo/comparator.json)
+covers Proposition 4.1 (the evaluated secant certificate) and Theorem 4.2
+(the fixed-locus certificate).
 
 Build both papers from this directory:
 
