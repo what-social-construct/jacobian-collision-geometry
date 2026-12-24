@@ -1021,14 +1021,17 @@ all-conjugate algebra satisfies
 as a finite \'etale \(G\)-cover over \(E^G\).  These are
 degree-independent, scheme-theoretic consequences of the projector.
 
-The marked residual polynomial accounts for every component of
-\(C_Fp_F\) in every generic degree. The equality \(E^G=B\) holds exactly
-when this residual is finite over the left source. The coefficients
-\(c_{ij}\) identify its global finiteness obstruction on the target:
-a nonunit \(b\) would give the nonempty boundary \(V(b)\).
-For vanishing itself, Proposition~\ref{prop:normal-closure-criterion}
-gives the criterion \(N=\iota(L)\) using classical Keller--Galois
-rigidity. In generic degree two this recovers the exclusion in Paper~I.
+The marked residual polynomial indexes every irreducible component of
+\(C_Fp_F\) in every generic degree. The obstruction vanishes exactly
+when each such component is finite over the left source, or equivalently
+when the boundary \(V(b)\) cut out by the reduced denominators of the
+\(c_{ij}\) is empty (Corollary~\ref{cor:finite-locus-vanishing}).
+Classical Keller--Galois rigidity gives the corresponding field criterion
+\(N=\iota(L)\) (Proposition~\ref{prop:normal-closure-criterion}).
+This planar realization of the collision obstruction in the companion
+manuscript \emph{Galois Obstruction Theory}~\cite[\S5.3]{GaloisObstructionTheory}
+suggests studying which inertia orbits carry coordinate poles in
+characteristic \(p>0\) when \(p\nmid[L:K]\) and \(p\mid[N:K]\).
 
 \section{Lean formalization status}
 \label{sec:lean-status}
@@ -1074,7 +1077,8 @@ for the boundary. The open immersion used in it is checked in
 For the vanishing corollary, \leanpath{AffineCollisionCriterion.lean}
 uses the explicit premise \leanpath{AffinePlaneFiniteEtaleRigidity} on
 the normalization, identified with the conjugate cover over the invariant
-open. These declarations belong to the main research library.
+open. The componentwise criterion is checked in
+\leanpath{ResidualComponentFiniteness.lean} in the same research directory.
 
 The proof of the quadratic vanishing step in
 \leanpath{CollisionIdeals/Planar/GenericDegreeTwo/Vanishing.lean}
