@@ -654,3 +654,36 @@ CollisionIdeals.Planar.strictHigherOrderCancellationExclusion_iff_planarJacobian
 'CollisionIdeals.Planar.strictHigherOrderCancellationExclusion_iff_planarJacobianConjecture' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+
+Affine residual component finiteness | Lean 4.28.0 | Mathlib 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+Parent revision d730da73a257499cbabf36345570cb6000e0fa2b plus this research change
+
+CollisionIdeals.Planar.planarOffDiagonal_finite_left_iff_minimalPrimes_finite : ∀
+  (F : CollisionIdeals.PlanarPolynomialMap),
+  CollisionIdeals.IsPlanarKeller F →
+    (Module.Finite CollisionIdeals.PlanePolynomial (CollisionIdeals.OffDiagonalRing F) ↔
+      ∀ (P : ↑(minimalPrimes (CollisionIdeals.OffDiagonalRing F))),
+        CollisionIdeals.Planar.planarResidualQuotientFiniteOverLeft F ↑P)
+'CollisionIdeals.Planar.planarOffDiagonal_finite_left_iff_minimalPrimes_finite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollisionIdeals.Planar.planarOffDiagonal_finite_left_iff_factorComponents_finite : ∀
+  (F : CollisionIdeals.PlanarPolynomialMap) (hKeller : CollisionIdeals.IsPlanarKeller F)
+  (pb : PowerBasis (CollisionIdeals.PolynomialBaseFunctionField F) CollisionIdeals.PolynomialSourceFunctionField),
+  have e := CollisionIdeals.planarOffDiagonalMinimalPrimesEquivMonicFactors F hKeller pb;
+  Module.Finite CollisionIdeals.PlanePolynomial (CollisionIdeals.OffDiagonalRing F) ↔
+    ∀ (f : { f // f.Monic ∧ Irreducible f ∧ f ∣ minpolyDiv (CollisionIdeals.PolynomialBaseFunctionField F) pb.gen }),
+      CollisionIdeals.Planar.planarResidualQuotientFiniteOverLeft F ↑(e.symm f)
+'CollisionIdeals.Planar.planarOffDiagonal_finite_left_iff_factorComponents_finite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollisionIdeals.Planar.planarObstructionIdeal_eq_bot_iff_factorComponents_finite : CollisionIdeals.Planar.AffinePlaneFiniteEtaleRigidity →
+  ∀ (F : CollisionIdeals.PlanarPolynomialMap) (hKeller : CollisionIdeals.IsPlanarKeller F)
+    (pb : PowerBasis (CollisionIdeals.PolynomialBaseFunctionField F) CollisionIdeals.PolynomialSourceFunctionField),
+    have e := CollisionIdeals.planarOffDiagonalMinimalPrimesEquivMonicFactors F hKeller pb;
+    CollisionIdeals.obstructionIdeal F = ⊥ ↔
+      ∀ (f : { f // f.Monic ∧ Irreducible f ∧ f ∣ minpolyDiv (CollisionIdeals.PolynomialBaseFunctionField F) pb.gen }),
+        CollisionIdeals.Planar.planarResidualQuotientFiniteOverLeft F ↑(e.symm f)
+'CollisionIdeals.Planar.planarObstructionIdeal_eq_bot_iff_factorComponents_finite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

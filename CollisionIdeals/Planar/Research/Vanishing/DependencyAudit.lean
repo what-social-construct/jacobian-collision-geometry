@@ -1,5 +1,6 @@
 import CollisionIdeals.Planar.Research.Vanishing.AffineCollisionCriterion
 import CollisionIdeals.Planar.Research.Vanishing.AxisPoleExclusion
+import CollisionIdeals.Planar.Research.Vanishing.ResidualComponentFiniteness
 import CollisionIdeals.Planar.Research.Vanishing.CollisionCoefficientCriterion
 import CollisionIdeals.Planar.Research.Vanishing.VisibleSourcePole
 import CollisionIdeals.Planar.Research.Vanishing.TotalDegreeTwoVanishing
@@ -104,6 +105,15 @@ set_option pp.fullNames true
 #print axioms CollisionIdeals.polynomialConjugateInvariantQuotient_exists_visible_source_pole
 
 /- Residual components and geometric inputs -/
+
+#check @CollisionIdeals.Planar.planarOffDiagonal_finite_left_iff_minimalPrimes_finite
+#print axioms CollisionIdeals.Planar.planarOffDiagonal_finite_left_iff_minimalPrimes_finite
+
+#check @CollisionIdeals.Planar.planarOffDiagonal_finite_left_iff_factorComponents_finite
+#print axioms CollisionIdeals.Planar.planarOffDiagonal_finite_left_iff_factorComponents_finite
+
+#check @CollisionIdeals.Planar.planarObstructionIdeal_eq_bot_iff_factorComponents_finite
+#print axioms CollisionIdeals.Planar.planarObstructionIdeal_eq_bot_iff_factorComponents_finite
 
 #check @CollisionIdeals.planarOffDiagonalMinimalPrime_comap_eq_bot
 #print axioms CollisionIdeals.planarOffDiagonalMinimalPrime_comap_eq_bot

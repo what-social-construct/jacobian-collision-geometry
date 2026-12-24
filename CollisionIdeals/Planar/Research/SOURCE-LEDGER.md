@@ -5,8 +5,8 @@ construction, and the separate characteristic-two investigation. This ledger
 records what a source can support, which hypotheses must be matched, and
 whether its proposed use is a direct dependency or an analogy.
 
-Last updated: 2026-11-25. This initial inventory covers the five recent papers
-and selected existing inputs; it is not a complete audit of the bibliography.
+Updated 2026-12-23 with the positive-characteristic plane examples and their
+Galois decompositions. The initial inventory of five papers dates to 2026-11-25.
 
 The [bibliography](../../../paper/references.bib) owns citation metadata.
 The [semantic parity table](../../../SEMANTIC-PARITY.md) owns notation and
@@ -27,6 +27,12 @@ owns alternative constructions and diagnostic examples.
 The five recent papers below are **read**, with selected applicability
 arguments checked separately. None has been imported as a Lean theorem or
 added to either manuscript by this ledger update.
+
+## Positive characteristic, generic degree and normal closure
+
+Romy Mondello's Theorem 1.2 gives a characteristic-two étale plane map of separable generic degree three with an explicit three-point collision. Borisov, Gabber and Vasiu's Theorem 28.6(2.e) gives a surjective characteristic-three example of generic degree seven. Both satisfy the Adjamagbo condition $p\nmid[L:K]$. Corollary 27.3(2) gives the conditional exclusion over an algebraically closed field of characteristic $p>0$: if the **original** extension $L/K$ is Galois and $p\nmid[L:K]$, the étale endomorphism is an automorphism. [Mondello, Theorem 1.2](https://arxiv.org/html/2608.02634v1#S1) · [Borisov–Gabber–Vasiu, Theorem 28.6](https://arxiv.org/pdf/2609.05746#page=131) · [Corollary 27.3](https://arxiv.org/html/2609.05746v1#S27)
+
+The [sheet calculations](Vanishing/POSITIVE-CHARACTERISTIC-SHEETS.md) give $S_3$ in the cubic example and $A_7$ for the displayed degree-seven specialization. The off-diagonal fields have degrees two and six over $L$, respectively. These written deductions use the papers' equations. The [earlier characteristic-three control](Vanishing/OBJECT-BENCH.md#characteristic-three-control-for-the-global-polynomial-input) has degree three and tame inertia of order two. The [formal trace test](TraceStageAudit.lean) uses invertibility of $[N:K]$ in the base **and** trace integrality of the embedded element. The open complex-plane input concerns finiteness of each affine residual component over the left source.
 
 ## Recent papers
 

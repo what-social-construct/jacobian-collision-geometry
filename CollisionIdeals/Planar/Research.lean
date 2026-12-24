@@ -46,6 +46,7 @@ import CollisionIdeals.Planar.Research.Vanishing.TargetFrameNormalization
 import CollisionIdeals.Planar.Research.Vanishing.AxisPoleExclusion
 import CollisionIdeals.Planar.Research.Vanishing.OppositeDegreeExclusion
 import CollisionIdeals.Planar.AffineResidualDecomposition
+import CollisionIdeals.Planar.Research.Vanishing.ResidualComponentFiniteness
 import CollisionIdeals.Planar.OffDiagonalGenericSecantRank
 import CollisionIdeals.Planar.Research.Vanishing.FiniteSeparableComparison
 import CollisionIdeals.Planar.Research.Vanishing.CollisionEqualizer
