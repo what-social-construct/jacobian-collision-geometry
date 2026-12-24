@@ -975,6 +975,14 @@ the localized target. The coefficients lie in its fraction field and
 are integral, hence regular there. Each such neighborhood lies in \(D(b)\).
 \end{proof}
 
+For a target prime \(\mathfrak q\), there is a prime of \(E\) over
+\(\mathfrak q\) exactly when \(b\notin\mathfrak q\). Indeed,
+\(b^{-1}\in E\), and lying-over for the integral extension
+\(B[1/b]=E^G\subset E\) supplies a prime over every point of \(D(b)\).
+In particular, each irreducible factor \(h\mid b\) is a unit in \(E\),
+with inverse \((b/h)b^{-1}\). The fixed-locus certificate of
+Theorem~\ref{thm:conjugate-fixed-locus} thus applies only over \(D(b)\).
+
 Jelonek describes the nonproperness set of a dominant complex polynomial
 map by leading coefficients of primitive coordinate equations
 \cite[Propositions~6--7]{Jelonek1993}. Here the same locus is obtained
@@ -984,7 +992,9 @@ open complement has coordinate ring \(E^G\).
 \begin{corollary}[Planar vanishing criterion]
 \label{cor:finite-locus-vanishing}
 For a complex planar Keller map, \(b\in B^\times\) if and only if
-\(\Obs(F)=0\).
+\(\Obs(F)=0\). Equivalently, \(F\) fails to be a polynomial
+automorphism if and only if some height-one target prime has empty
+inverse image in \(\Spec E\).
 \end{corollary}
 \begin{proof}
 If \(b\) is a unit, the connected finite \'etale cover of
@@ -996,12 +1006,57 @@ Conversely, if \(\Obs(F)=0\), the generic diagonal multiplication
 \(L\otimes_K L\to L\) is an isomorphism. Comparing dimensions gives
 \(d_F=1\), so again \(A=B\), and Proposition~\ref{prop:affine-intersection}
 makes all the coefficients regular. They belong to \(B\), so \(b\) is a unit.
+The last equivalence follows from Theorem~\ref{thm:quoted-diagonal-kernel}
+and the description of the primes over the target in
+Proposition~\ref{prop:finite-locus}.
 \end{proof}
 
 Rigidity enters only after the cover extends over the whole plane.
 This argument requires no branch-purity premise. The remaining question for
 unrestricted \(JC(2)\) is whether any height-one source prime can carry a
 pole of one of the \(c_{ij}\).
+
+\begin{proposition}[Counting polar sheets at a target divisor]
+\label{prop:polar-sheet-count}
+Let \(h\in B\) be irreducible, let \(v=\operatorname{ord}_h\), and
+extend \(v\) to a valuation \(w\) of \(N\) with \(w(h)=1\).
+Write \(\chi_i=\sum_{j=0}^d c_{ij}T^j\), where \(d=[L:K]\),
+\(c_{id}=1\), and \(v(0)=+\infty\). The number \(r_i\) of embeddings
+\(\tau:L\hookrightarrow_K N\) for which \(w(\tau x_i)<0\) is
+\[
+ M_i=\min_j v(c_{ij}),\qquad
+ r_i=d-\max\{j:v(c_{ij})=M_i\}.
+\]
+In particular, \(h\mid b\) exactly when some \(c_{ij}\) with
+\(1\le j<d\) has a pole at \((h)\).
+\end{proposition}
+
+\begin{proof}
+In the elementary symmetric function of order \(r_i\), the product
+of all the negative-value roots is the unique term of least valuation,
+with the empty product understood as \(1\). Thus \(v(c_{i,d-r_i})\)
+equals the sum of those negative values. Every smaller product omits
+a negative value and has strictly greater valuation. A larger product
+has valuation at least that sum. This proves the formula, including
+when different embeddings give the same root.
+
+Choose \(w\) over a height-one source prime above \((h)\), as in
+Proposition~\ref{prop:affine-intersection}. Both marked coordinates are
+regular there, so \(r_i<d\) for this choice and hence for every choice
+by the formula. Thus \(h\mid b\) exactly when some \(M_i<0\), in which
+case \(1\le d-r_i<d\) for that \(i\).
+\end{proof}
+
+If \(r_i>0\) and each pole of \(x_i\) has order \(a/e\) in lowest terms, then
+\(v(c_{i,d-r_i})=-r_i a/e\in\mathbb Z\), so \(e\mid r_i\).
+
+Ch\^au's theorem applies to each component \(V(h)\) of the nonproperness
+locus \(V(b)\). Such a curve is singular and admits a polynomial
+parametrization \cite[Theorem~3]{ChauBranchedValueSet}.
+Thus \(h=h_U=h_V=0\) has an affine solution and \(\deg h\ge3\).
+All components meet the line at infinity at the same point
+\cite[Corollary~2]{ChauNonproperValueSet}, so their highest homogeneous
+parts are scalar multiples of powers of a common linear form.
 
 \section{Conclusion}
 \label{sec:conclusion}
@@ -1028,10 +1083,29 @@ when the boundary \(V(b)\) cut out by the reduced denominators of the
 \(c_{ij}\) is empty (Corollary~\ref{cor:finite-locus-vanishing}).
 Classical Keller--Galois rigidity gives the corresponding field criterion
 \(N=\iota(L)\) (Proposition~\ref{prop:normal-closure-criterion}).
-This planar realization of the collision obstruction in the companion
-manuscript \emph{Galois Obstruction Theory}~\cite[\S5.3]{GaloisObstructionTheory}
-suggests studying which inertia orbits carry coordinate poles in
-characteristic \(p>0\) when \(p\nmid[L:K]\) and \(p\mid[N:K]\).
+In characteristic \(p>0\), the omission of a divisor can occur when
+\(p\mid[L:K]\). For example, in characteristic three the map
+\((x,y)\mapsto(x-yx^3,y)\) has generic degree three. The difference
+\(\delta\) of two distinct conjugates of \(x\) satisfies \(y\delta^2=1\),
+so \(1/y\in E\).
+
+Cancellation in both outputs also occurs when \(p\nmid[L:K]\).
+Over an algebraically closed field \(k\) of characteristic three, put
+\(u=x+x^3y\). The map \((P,Q)=(u+x^3u^3,y+x^6u^7)\) is \'etale of
+generic degree seven by \cite[Theorem~28.6(1), (2.e)]{BorisovGabberVasiu2026}.
+Take \(x=t^{-1}\) and \(y=-t^2+st^4\) in \(k(s)((t))\), with \(s\)
+transcendental over \(k\). Then \(u=st\) and
+\[
+  P=s^3+st,\qquad Q=s^7t-t^2+st^4.
+\]
+With pole weights \((1,-2)\) on \(x,y\), the largest monomial weights
+of \(P,Q\) are \(6,13\) and their evaluated orders are \(0,1\).
+The residue \(s^3\) of \(P\) is transcendental, so this valuation lies
+over the generic point of \(Q=0\).
+These examples suggest studying which inertia orbits carry coordinate
+poles when \(p\nmid[L:K]\) and \(p\mid[N:K]\). The complex planar
+decomposition realizes the collision obstruction of the companion
+manuscript \emph{Galois Obstruction Theory}~\cite[\S5.3]{GaloisObstructionTheory}.
 
 \section{Lean formalization status}
 \label{sec:lean-status}
@@ -1071,6 +1145,9 @@ Proposition~\ref{prop:affine-intersection}, including the height-one
 test, is checked in \leanpath{CollisionIntegrality.lean} and
 \leanpath{CollisionCoefficientCriterion.lean} in
 \leanpath{CollisionIdeals/Planar/Research/Vanishing/}.
+The latter module also checks that source finiteness is equivalent to
+source regularity of the positive-power nonleading coefficients.
+Proposition~\ref{prop:polar-sheet-count} gives the valuation count on paper.
 Proposition~\ref{prop:finite-locus} gives a written proof of the equation
 for the boundary. The open immersion used in it is checked in
 \leanpath{General/Keller/ConjugateInvariantOpen.lean}.

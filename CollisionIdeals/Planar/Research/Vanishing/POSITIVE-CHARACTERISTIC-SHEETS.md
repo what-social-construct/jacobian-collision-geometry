@@ -59,6 +59,12 @@ N_{L/K}(x)^3=\frac{f(a)}{N_{L/K}(u)^3}
 $$
 The constant coefficient of the generic right-$x$ characteristic polynomial is $-a/b^3$. It has a pole of order three on the left source as well. At any irreducible component of $b=0$ in the source, the unit Jacobian implies that $b$ vanishes simply and that $a$ is generically a unit. Indeed, a repeated factor of $b$ would divide both partials of $b$, and a common factor of $a,b$ would make their gradients proportional modulo that factor. Either would force the Jacobian determinant to vanish there.
 
+The coefficients also recover the polar sheet count without choosing a root. For the degree-seven example put
+$$
+H(T)=b^3T^7-a(a^6-a^3b+b^2)T^4+a(a^3+b)T^2+T-a.
+$$
+Indeed, in characteristic three the resultant of $f(u)$ and $T^3u^3+u-a$ in $u$ is $a^9H(T)^3$. Taking the product over the seven embeddings gives the same resultant as $N_{L/K}(u)^3\chi_x(T)^3$. Since $N_{L/K}(u)=a^3b^3$, we obtain $\chi_x=H/b^3$. The lowest coefficient order at $b=0$ is $-3$, attained at indices $0,1,2,4$. The largest such index gives $7-4=3$ polar sheets. In the degree-three example $a=x-bx^3$, the characteristic polynomial $T^3-T/b+a/b$ has lowest order $-1$ at indices $0,1$, giving $3-1=2$ polar sheets. Both computations agree with the independent sheet counts above. [Paper II, counting polar sheets at a target divisor](../../../../paper/paper2.tex)
+
 ## Conditional exclusion in Paper II
 
 Paper I treats $F:\mathbb A^3_{\mathbb C}\to\mathbb A^3_{\mathbb C}$ of generic degree $[L:K]=3$. In its Keller case the normal closure has group $S_3$, $[N:K]=6$ and $[N:L]=2$, and the collision algebra over $L$ is $L\times N$. Thus all group orders are units in the ground field of this three-dimensional example with nonzero obstruction. The complex planar argument needs an input specific to its affine components. [Paper I, cubic theorem](../../../../paper/paper1.tex)

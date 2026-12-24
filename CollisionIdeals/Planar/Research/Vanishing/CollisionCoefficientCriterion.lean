@@ -103,6 +103,59 @@ theorem planarSource_finite_iff_genericRightCollisionCharpoly_coeff_source_regul
     exact ⟨b.1, hb⟩
   · exact planarSource_finite_of_genericRightCollisionCharpoly_coeff_source_regular F hKeller
 
+/-- At a root in a subring, the positive nonleading coefficients of a monic
+polynomial determine its constant coefficient inside that same subring. -/
+private theorem coeff_zero_mem_of_monic_root
+    {R : Type*} [CommRing R] (S : Subring R) {x : R} (hx : x ∈ S)
+    {P : R[X]} (hMonic : P.Monic) (hRoot : P.eval x = 0)
+    (hCoeff : ∀ j, 0 < j → j < P.natDegree → P.coeff j ∈ S) :
+    P.coeff 0 ∈ S := by
+  rw [Polynomial.eval_eq_sum_range, Finset.sum_range_succ'] at hRoot
+  simp only [pow_zero, mul_one] at hRoot
+  have hSum : ∑ j ∈ Finset.range P.natDegree, P.coeff (j + 1) * x ^ (j + 1) ∈ S := by
+    apply S.sum_mem
+    intro j hj
+    have hj' : j + 1 ≤ P.natDegree := Nat.succ_le_of_lt (Finset.mem_range.mp hj)
+    apply S.mul_mem _ (S.pow_mem hx _)
+    rcases hj'.lt_or_eq with h | h
+    · exact hCoeff _ (Nat.succ_pos _) h
+    · rw [h, hMonic.coeff_natDegree]
+      exact S.one_mem
+  rw [eq_neg_of_add_eq_zero_right hRoot]
+  exact S.neg_mem hSum
+
+/-- Source finiteness can be tested using only the coefficients of positive
+powers strictly below the leading power. The marked coordinate is a regular
+root, so the constant term follows by evaluating its characteristic polynomial. -/
+theorem planarSource_finite_iff_genericRightCollisionCharpoly_positive_coeff_source_regular
+    (F : PlanarPolynomialMap) (hKeller : IsPlanarKeller F) :
+    Module.Finite (PolynomialImageAlgebra F) PlanePolynomial ↔
+      ∀ i : Fin 2,
+        let P := planarGenericRightCollisionCharpoly F hKeller (MvPolynomial.X i)
+        ∀ j, 0 < j → j < P.natDegree → P.coeff j ∈
+          Set.range (algebraMap PlanePolynomial (PolynomialMapSourceFunctionField F)) := by
+  rw [planarSource_finite_iff_genericRightCollisionCharpoly_coeff_source_regular F hKeller]
+  constructor
+  · exact fun h i j _ hj => h i j hj
+  · intro h i P j hj
+    rcases Nat.eq_zero_or_pos j with rfl | hPos
+    · let K := PolynomialMapBaseFunctionField F
+      let L := PolynomialMapSourceFunctionField F
+      let x : L := algebraMap PlanePolynomial L (MvPolynomial.X i)
+      letI : FiniteDimensional K L :=
+        polynomialSourceFunctionField_finiteDimensional_of_isKeller F hKeller
+      let m := Algebra.lmul K L x
+      have hMap : P = m.charpoly.map (algebraMap K L) :=
+        planarGenericRightCollisionCharpoly_eq_map F hKeller _
+      apply coeff_zero_mem_of_monic_root (algebraMap PlanePolynomial L).range
+        (x := x) ⟨MvPolynomial.X i, rfl⟩ (hMap ▸ m.charpoly_monic.map _)
+      · rw [hMap, Polynomial.eval_map_algebraMap]
+        apply Algebra.lmul_injective (R := K)
+        rw [map_zero, ← Polynomial.aeval_algHom_apply]
+        exact m.aeval_self_charpoly
+      · exact h i
+    · exact h i j hPos hj
+
 /-- After generic base change, the two right-coordinate characteristic
 polynomials have source-regular nonleading coefficients exactly when
 every such coefficient belongs to every height-one source local ring. -/

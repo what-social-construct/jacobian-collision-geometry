@@ -209,6 +209,20 @@ CollisionIdeals.planarSource_finite_iff_genericRightCollisionCharpoly_coeff_sour
 'CollisionIdeals.planarSource_finite_iff_genericRightCollisionCharpoly_coeff_source_regular' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+CollisionIdeals.planarSource_finite_iff_genericRightCollisionCharpoly_positive_coeff_source_regular : ∀
+  (F : CollisionIdeals.PlanarPolynomialMap) (hKeller : CollisionIdeals.IsPlanarKeller F),
+  Module.Finite (↥(CollisionIdeals.PolynomialImageAlgebra F)) CollisionIdeals.PlanePolynomial ↔
+    ∀ (i : Fin 2),
+      have P := CollisionIdeals.planarGenericRightCollisionCharpoly F hKeller (MvPolynomial.X i);
+      ∀ (j : ℕ),
+        0 < j →
+          j < P.natDegree →
+            P.coeff j ∈
+              Set.range
+                ⇑(algebraMap CollisionIdeals.PlanePolynomial (CollisionIdeals.PolynomialMapSourceFunctionField F))
+'CollisionIdeals.planarSource_finite_iff_genericRightCollisionCharpoly_positive_coeff_source_regular' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 CollisionIdeals.planarGenericRightCollisionCharpoly_coeff_source_regular_iff_heightOne : ∀
   (F : CollisionIdeals.PlanarPolynomialMap) (hKeller : CollisionIdeals.IsPlanarKeller F),
   (∀ (i : Fin 2),
