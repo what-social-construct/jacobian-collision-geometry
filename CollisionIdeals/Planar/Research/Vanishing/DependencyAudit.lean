@@ -3,6 +3,7 @@ import CollisionIdeals.Planar.Research.Vanishing.AxisPoleExclusion
 import CollisionIdeals.Planar.Research.Vanishing.ResidualComponentFiniteness
 import CollisionIdeals.Planar.Research.Vanishing.CollisionCoefficientCriterion
 import CollisionIdeals.Planar.Research.Vanishing.CollisionCoefficientDegree
+import CollisionIdeals.Planar.Research.Vanishing.InertiaPolarPair
 import CollisionIdeals.Planar.Research.Vanishing.VisibleSourcePole
 import CollisionIdeals.Planar.Research.Vanishing.TotalDegreeTwoVanishing
 import CollisionIdeals.Planar.OffDiagonalComponents
@@ -132,6 +133,12 @@ set_option pp.fullNames true
 #check @CollisionIdeals.Planar.planar_exists_collisionCoefficientCurve_of_prime_dvd_normalClosureDegree
 #print axioms CollisionIdeals.Planar.planar_exists_collisionCoefficientCurve_of_prime_dvd_normalClosureDegree
 
+#check @CollisionIdeals.Planar.exists_inertia_moved_pair_with_coordinate_poles
+#print axioms CollisionIdeals.Planar.exists_inertia_moved_pair_with_coordinate_poles
+
+#check @CollisionIdeals.Planar.inertiaGroupAt_eq_bot_of_unique_polar_sheet_per_coordinate
+#print axioms CollisionIdeals.Planar.inertiaGroupAt_eq_bot_of_unique_polar_sheet_per_coordinate
+
 #check @CollisionIdeals.planarGenericRightCollisionCharpoly_coeff_source_regular_iff_heightOne
 #print axioms CollisionIdeals.planarGenericRightCollisionCharpoly_coeff_source_regular_iff_heightOne
 
@@ -193,6 +200,12 @@ set_option pp.fullNames true
 
 #check @CollisionIdeals.Planar.planarInvariantBase_iff_jacobianConjecture_of_finiteEtaleRigidity
 #print axioms CollisionIdeals.Planar.planarInvariantBase_iff_jacobianConjecture_of_finiteEtaleRigidity
+
+#check @CollisionIdeals.planarGenericCollisionEquivMarkedRoot_explicitProjector
+#print axioms CollisionIdeals.planarGenericCollisionEquivMarkedRoot_explicitProjector
+
+#check @CollisionIdeals.planarGenericCollision_projector_square
+#print axioms CollisionIdeals.planarGenericCollision_projector_square
 
 #check @CollisionIdeals.planarObstructionIdeal_eq_bot_iff_genericDegree_eq_one
 #print axioms CollisionIdeals.planarObstructionIdeal_eq_bot_iff_genericDegree_eq_one

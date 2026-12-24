@@ -63,10 +63,12 @@ For every generic degree, the marked residual polynomial indexes all
 irreducible components of the affine off-diagonal factor \(C_Fp_F\).
 We recover their prime ideals in the polynomial pair ring. The reduced
 denominators of two characteristic polynomials cut out the target
-boundary of finiteness. By finite \'etale rigidity of the complex plane,
-this curve is nonempty exactly when the generic degree exceeds one.
-Each component is detected by a pole of a positive-power nonleading
-coefficient. Whether such a curve occurs for any planar Keller map remains open.
+boundary of finiteness. Each component is detected by a pole of a
+positive-power nonleading coefficient. If the generic degree \(d\)
+exceeds one, divisorial inertia forces two sheets to have a pole in
+the same coordinate. Hence some coefficient of \(T^j\) with
+\(1\le j\le d-2\) has a pole. Whether such a curve occurs for any
+complex planar Keller map remains open.
 \end{abstract}
 
 \begin{center}
@@ -152,7 +154,9 @@ Propositions~\ref{prop:affine-intersection} and~\ref{prop:finite-locus}
 determine the finite locus from the two right-coordinate characteristic
 polynomials. Theorem~\ref{thm:coefficient-denominator-curve} identifies
 the complementary curve component by component and relates its nonemptiness
-to the generic degree.
+to the generic degree. Theorem~\ref{thm:planar-inertia} shows that the
+constant and trace coefficients can both be omitted when testing
+whether this curve is empty.
 
 In generic degree two, the residual factor of \(L\otimes_K L\)
 forces \(p_F\ne0\), while classical Keller--Galois rigidity forces
@@ -645,6 +649,50 @@ Chinese remaindering. In degree one the empty residual product is the
 zero ring. This description allows each residual component to be tested
 separately for finiteness over the left plane.
 
+\paragraph{Galois description of the components.}
+Identify \(L\) with its marked image in \(N\). Put
+\(H=\Gal(N/L)\), \(\Sigma=G/H\), and write \(\Delta_\Sigma\) for the
+equal pairs in \(\Sigma^2\). The diagonal projector \(e_\Delta\) of
+\emph{Galois Obstruction Theory} \cite[\S1 and Table~1]{GaloisObstructionTheory}
+is the generic image of \(1-p_F\). On a pair of embeddings,
+Proposition~\ref{prop:evaluated-projector} gives \(p_F=1\) for unequal
+pairs, while diagonal evaluation gives \(p_F=0\) for equal pairs.
+Explicitly, let \(\Phi\) be the marked splitting of
+\(K\otimes_B C_F\) into \(L\times L[T]/(h_\alpha)\). Its comparison
+square is the identity
+\[
+ \Phi\bigl((1\otimes p_F)z\bigr)=(0,1)\Phi(z)
+ \qquad(z\in K\otimes_B C_F).
+\]
+
+For each double coset \(q=HgH\) choose a representative \(g\), taking
+\(g=1\) for \(q=H\). Put \(A_q=A[g(A)]\subset N\) and
+\(L_q=N^{H\cap gHg^{-1}}\). For a complex target point \(t\), write
+\(m_t=\#F^{-1}(t)\). The two projectors give the following decompositions.
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}lll@{}}
+\hline
+Realization & Diagonal \(1-p_F\) & Residual \(p_F\)\\
+\hline
+Affine algebra \(C_F\) & \(A\) & \(\prod_{q\ne H} A_q\)\\
+Generic algebra \(L\otimes_K L\) & \(L\) & \(\prod_{q\ne H} L_q\)\\
+After splitting over \(N\) & \(\operatorname{Map}(\Delta_\Sigma,N)\) &
+ \(\operatorname{Map}(\Sigma^2\setminus\Delta_\Sigma,N)\)\\
+Ordered pairs over \(t\) & \(m_t\) points & \(m_t(m_t-1)\) points\\
+\hline
+\end{tabular}
+\end{center}
+Indeed, the \(H\)-orbit of \(g(\alpha)\) gives one irreducible factor
+of \(m_{\alpha,K}\) over \(L\). Its field is \(L(g(\alpha))=L\,g(L)=L_q\)
+by Galois correspondence. These orbits correspond to \(H\backslash G/H\).
+The map \(a\otimes a'\mapsto a\,g(a')\) has image \(A_q\) on the affine
+algebra, so contraction in Theorem~\ref{thm:affine-residual} gives the
+first row. The last row counts ordered pairs in the reduced fiber.
+For the cubic \(S_3\) action of Paper~I there is one unequal-pair orbit
+with trivial stabilizer, giving \(L\times N\) generically.
+
 \section{Quadratic generic collisions}
 \label{sec:quadratic-collision}
 
@@ -1093,6 +1141,21 @@ is a polynomial automorphism. An automorphism is finite everywhere.
 Finally, \(L=K\) makes its normal closure \(N=K\) as well.
 \end{proof}
 
+For \(t\) in the target plane the two pointwise tests are
+\[
+ b(t)=0\ \Longleftrightarrow\ m_t<d,\qquad
+ t\text{ admits a pair of distinct preimages}\ \Longleftrightarrow\ m_t\ge2.
+\]
+Indeed, on \(D(b)\) the fiber has \(d\) points. Each preimage of \(t\)
+gives a local analytic inverse branch, and the branches through distinct
+points can be taken disjoint. Nearby fibers over \(D(b)\) thus give
+\(m_t\le d\). If \(m_t=d\), these branches exhaust the nearby fibers
+over \(D(b)\). Their symmetric functions extend all \(c_{ij}\)
+holomorphically across a neighborhood of \(t\). A reduced denominator
+factor through \(t\) would give a pole at a nearby smooth point of its
+zero set, a contradiction. Thus \(b(t)\ne0\). Globally, \(b\) is a unit
+exactly when every fiber consists of one point.
+
 Ch\^au's theorem now applies to each component \(V(h)\) of \(\Gamma_F\).
 Such a curve is singular and admits a polynomial
 parametrization \cite[Theorem~3]{ChauBranchedValueSet}.
@@ -1101,10 +1164,62 @@ All components meet the line at infinity at the same point
 \cite[Corollary~2]{ChauNonproperValueSet}, so their highest homogeneous
 parts are scalar multiples of powers of a common linear form.
 
+\begin{theorem}[Planar inertia and a shorter coefficient test]
+\label{thm:planar-inertia}
+For a complex planar Keller map, the following are equivalent.
+\begin{enumerate}
+\item The generic residual \(K\otimes_B C_F^\circ\) is nonzero,
+equivalently \(d>1\).
+\item Some extension \(w\) to \(N\) of the valuation at an irreducible
+target divisor has nontrivial inertia \(I_w\).
+\item Some \(c_{ij}\) with \(i=1,2\) and \(1\le j\le d-2\) has a pole
+at a target divisor.
+\end{enumerate}
+At every divisor in (2), the pole in (3) can be taken at that divisor.
+\end{theorem}
+
+\begin{proof}
+The residual has dimension \(d-1\) over \(L\) by
+Theorem~\ref{thm:affine-residual}. Let \(X\) be the finite normalization
+of the target in \(N\).
+Over \(D(b)\) this is \(\Spec E\), since the latter is normal, finite
+over \(D(b)\), and has function field \(N\). Thus the free action on
+\(\Spec E\) leaves only divisors over \(V(b)\) to consider.
+
+If all divisorial inertia groups are trivial, the ramification indices
+are one and the residue extensions are separable. Hence the normalization
+is \'etale above every height-one target point
+\cite{StacksGaloisRamification,StacksDVRExtensions}.
+The image of its non-\'etale locus is closed by finiteness, so it consists
+of finitely many points. The complement in \(\C^2\) is simply connected:
+a spanning disk for any loop can be perturbed off a finite set in real
+dimension four. Over this complement the normalization is a connected
+finite \'etale cover, hence has degree one by Riemann existence
+\cite[Expos\'e XII, Th\'eor\`eme~5.1]{SGA1}. Thus \(N=K\), proving
+(1) implies (2).
+
+For (2), choose a sheet moved by some \(\sigma\in I_w\), using the
+faithful action on \(G/H\). If both its coordinates belonged to the
+valuation ring, the sheet and its translate would have the same
+residues and the same outputs. Proposition~\ref{prop:evaluated-projector}
+would make the two coordinate differences generate the unit ideal,
+although both belong to the maximal ideal. Thus some \(x_i\) has a pole
+on the sheet and on its distinct translate, since \(\sigma\) preserves
+\(w\). Proposition~\ref{prop:polar-sheet-count} gives \(2\le r_i\le d-1\)
+and \(\operatorname{ord}_h(c_{i,d-r_i})<0\). This proves (3).
+The index range in (3) implies (1).
+\end{proof}
+
+The shorter list tests emptiness of \(\Gamma_F\).
+The component formula in Theorem~\ref{thm:coefficient-denominator-curve}
+retains \(j=d-1\) to detect even a single polar sheet.
+
 \paragraph{The degree criterion in dimension \(n\).}
 For a complex Keller selfmap of \(\A^n\), \(n\ge1\), take
-\(A=\C[x_1,\ldots,x_n]\), \(B=\C[F_1,\ldots,F_n]\) and define
-\(\Gamma_F\) by the same reduced product over \(1\le i\le n\).
+\(A=\C[x_1,\ldots,x_n]\) and \(B=\C[F_1,\ldots,F_n]\).
+Write \(K=\Frac B\), \(L=\Frac A\), \(d=[L:K]\), and identify \(L\)
+with its marked image in the normal closure \(N\) over \(K\).
+Define \(\Gamma_F\) by the same reduced product over \(1\le i\le n\).
 Here \(\chi_i\) is the characteristic polynomial of multiplication by
 \(x_i\) on \(L\) over \(K\), equivalently of the right coordinate after
 base change to \(L\otimes_K L\). Then \(\Gamma_F\) is the locus where
@@ -1124,12 +1239,72 @@ in \(B_t\). This proves the assertion about the locus. A connected finite
 contractibility of \(\C^n\) \cite[Expos\'e XII, Th\'eor\`eme~5.1]{SGA1}.
 As above, \(d=1\) gives \(A=B\).
 
-In dimension three, Alp\"oge's Keller map has \(d=3\)
-\cite[Theorem~3.3]{Gao2026Counterexamples}. Its marked normal closure
-has group \(S_3\) by Paper~I \cite{VanDerVlugt2026CubicCollision}.
-Thus its denominator locus is a nonempty surface, with
-\(2\nmid [L:K]\) and \(2\mid[N:K]\). The corresponding existence
-question in dimension two remains open.
+\paragraph{Geometric monodromy.}
+Put \(U=\A^n_{\C}\setminus\Gamma_F\). The connected finite \'etale
+cover \(F^{-1}(U)\to U\) has monodromy group \(G=\Gal(N/K)\) acting on
+the \(d\) embeddings of \(L\) into \(N\). Indeed, the action on the
+generic sheets has kernel fixing the compositum of the conjugates of
+\(L\), which is \(N\) \cite{StacksNormalFundamentalGroup}.
+Since \(\C\) is algebraically closed, this is geometric monodromy.
+Riemann existence identifies it with the permutation group obtained by
+continuation along loops in \(U(\C)\) \cite[Expos\'e XII, Th\'eor\`eme~5.1]{SGA1}.
+
+\begin{proposition}[Prime-order quotients and polar sheets]
+\label{prop:monodromy-poles}
+Suppose \(G\) has a quotient of prime order \(\ell\). Then
+\(\ell\mid[N:L]\), and some irreducible target divisor \(V(h)\)
+and some coordinate \(x_i\) satisfy
+\[
+ \ell\le r_i\le d-1,\qquad
+ \operatorname{ord}_h(c_{i,d-r_i})<0.
+\]
+In particular \(V(h)\) is a component of \(\Gamma_F\) detected by a
+coefficient of \(T^j\) with \(1\le j\le d-\ell\).
+\end{proposition}
+
+\begin{proof}
+The quotient gives a cyclic subextension \(M/K\) of degree \(\ell\).
+A generator of \(\Gal(M/K)\) acts diagonally in a suitable \(K\)-basis
+since \(T^\ell-1\) splits with simple roots. Take a nonzero eigenvector
+\(z\) with eigenvalue different from \(1\). Then \(M=K(z)\) and
+\(f=z^\ell\in K^\times\) is not an \(\ell\)-th power in \(K\).
+Unique factorization in \(B\) and divisibility of \(\C^\times\) give an
+irreducible \(h\) with \(\ell\nmid\operatorname{ord}_h(f)\).
+
+For any such \(h\), choose a height-one source prime above \((h)\)
+as in Proposition~\ref{prop:affine-intersection} and extend its valuation
+to \(w\) on \(N\), normalized by \(w(h)=1\). Since
+\(w(z)=\operatorname{ord}_h(f)/\ell\), the ramification index is divisible
+by \(\ell\). In residue characteristic zero this index is the order of
+the inertia group \(I_w\) \cite{StacksGaloisRamification}.
+
+Inertia fixes each sheet whose coordinates all lie in the valuation
+ring. Indeed, such a sheet and its inertia translate have equal residues
+and equal outputs. In the plane, Proposition~\ref{prop:evaluated-projector}
+would make their coordinate differences generate the unit ideal if
+they were distinct. In any dimension the same conclusion follows by
+telescoping the coordinate differences one at a time. The resulting
+divided-difference matrix reduces to the invertible Jacobian at the
+common residue and annihilates the difference of the two tuples.
+In particular the marked sheet is fixed, so \(I_w\subseteq\Gal(N/L)\).
+
+An element of order \(\ell\) in \(I_w\) moves a sheet since the action
+is faithful. Some coordinate has a pole on that sheet, hence on its
+entire orbit of length \(\ell\), since inertia preserves \(w\).
+The marked sheet is regular. The elementary symmetric function argument
+of Proposition~\ref{prop:polar-sheet-count} now gives the asserted pole.
+\end{proof}
+
+For a complex threefold Keller map of generic degree three, Paper~I
+proves nonnormality over \(K=\C(F_1,F_2,F_3)\) itself and thus geometric
+monodromy \(S_3\) \cite{VanDerVlugt2026CubicCollision}. The sign quotient
+gives \(M=K(\sqrt{\Delta})\), where \(\Delta\) is the discriminant of
+the minimal polynomial of any primitive element of \(L/K\).
+At every divisor with odd \(\operatorname{ord}_h(\Delta)\), inertia
+fixes the regular sheet and exchanges the other two. Thus \(r_i=2\)
+and \(\operatorname{ord}_h(c_{i1})<0\) for some \(i\).
+Alp\"oge's map has \(d=3\) \cite[Theorem~3.3]{Gao2026Counterexamples}
+and realizes this case with \([N:K]=6\).
 
 \section{Conclusion}
 \label{sec:conclusion}
@@ -1218,6 +1393,12 @@ The pair-ideal identity of Theorem~\ref{thm:affine-residual} is
 \leanpath{Planar/AffineResidualDecomposition.lean}.
 The affine product of the individual component rings is deduced above
 from \'etaleness and the Chinese remainder theorem.
+In \leanpath{FiniteSeparableComparison.lean},
+\leanpath{planarGenericCollisionEquivMarkedRoot_explicitProjector}
+identifies the generic image of \(p_F\) with \((0,1)\), and
+\leanpath{planarGenericCollision_projector_square} checks the comparison
+square. The double-coset description of the affine factors and the
+fiber counts are written deductions.
 
 Proposition~\ref{prop:affine-intersection}, including the height-one
 test, is checked in \leanpath{CollisionIntegrality.lean} and
@@ -1234,7 +1415,12 @@ the reduced boundary ideal. The planar degree equivalence and the
 normal-closure prime criterion are checked in
 \leanpath{CollisionCoefficientDegree.lean}, with
 \leanpath{AffinePlaneFiniteEtaleRigidity} explicit. The reduced product
-formula and the extension to dimension \(n\) are proved above on paper.
+formula is proved above on paper.
+For Theorem~\ref{thm:planar-inertia},
+\leanpath{InertiaPolarPair.lean} proves that nontrivial inertia gives
+two distinct sheets with a pole in the same coordinate. The topological
+argument, the shorter coefficient test, the extension to dimension \(n\)
+and Proposition~\ref{prop:monodromy-poles} are written proofs.
 Proposition~\ref{prop:finite-locus} gives a written proof of the equation
 for the boundary. The open immersion used in it is checked in
 \leanpath{General/Keller/ConjugateInvariantOpen.lean}.

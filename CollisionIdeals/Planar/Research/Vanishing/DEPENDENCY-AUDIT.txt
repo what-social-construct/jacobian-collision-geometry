@@ -358,6 +358,41 @@ CollisionIdeals.Planar.planar_exists_collisionCoefficientCurve_of_prime_dvd_norm
 'CollisionIdeals.Planar.planar_exists_collisionCoefficientCurve_of_prime_dvd_normalClosureDegree' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+@CollisionIdeals.Planar.exists_inertia_moved_pair_with_coordinate_poles : ∀ {F : CollisionIdeals.PlanarPolynomialMap}
+  {N : Type} [inst : Field N] [inst_1 : Algebra (CollisionIdeals.PolynomialMapBaseFunctionField F) N]
+  (D : CollisionIdeals.PolynomialNormalClosureData F N),
+  CollisionIdeals.IsPlanarKeller F →
+    ∀ (V : ValuationSubring N) [inst_2 : Algebra ℂ ↥V],
+      (∀ (c : ℂ),
+          ↑((algebraMap ℂ ↥V) c) =
+            (algebraMap (CollisionIdeals.PolynomialMapBaseFunctionField F) N)
+              ((algebraMap ℂ (CollisionIdeals.PolynomialMapBaseFunctionField F)) c)) →
+        CollisionIdeals.inertiaGroupAt (CollisionIdeals.PolynomialMapBaseFunctionField F) V ≠ ⊥ →
+          ∃ g σ i,
+            σ ∈ CollisionIdeals.inertiaGroupAt (CollisionIdeals.PolynomialMapBaseFunctionField F) V ∧
+              ↑(σ * g) ≠ ↑g ∧
+                (CollisionIdeals.polynomialConjugateSourceMapOverImage D g) (MvPolynomial.X i) ∉ V ∧
+                  (CollisionIdeals.polynomialConjugateSourceMapOverImage D (σ * g)) (MvPolynomial.X i) ∉ V
+'CollisionIdeals.Planar.exists_inertia_moved_pair_with_coordinate_poles' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CollisionIdeals.Planar.inertiaGroupAt_eq_bot_of_unique_polar_sheet_per_coordinate : ∀
+  {F : CollisionIdeals.PlanarPolynomialMap} {N : Type} [inst : Field N]
+  [inst_1 : Algebra (CollisionIdeals.PolynomialMapBaseFunctionField F) N]
+  (D : CollisionIdeals.PolynomialNormalClosureData F N),
+  CollisionIdeals.IsPlanarKeller F →
+    ∀ (V : ValuationSubring N) [inst_2 : Algebra ℂ ↥V],
+      (∀ (c : ℂ),
+          ↑((algebraMap ℂ ↥V) c) =
+            (algebraMap (CollisionIdeals.PolynomialMapBaseFunctionField F) N)
+              ((algebraMap ℂ (CollisionIdeals.PolynomialMapBaseFunctionField F)) c)) →
+        (∀ (i : Fin 2) (g g' : CollisionIdeals.NormalClosureData.galoisGroup D),
+            (CollisionIdeals.polynomialConjugateSourceMapOverImage D g) (MvPolynomial.X i) ∉ V →
+              (CollisionIdeals.polynomialConjugateSourceMapOverImage D g') (MvPolynomial.X i) ∉ V → ↑g = ↑g') →
+          CollisionIdeals.inertiaGroupAt (CollisionIdeals.PolynomialMapBaseFunctionField F) V = ⊥
+'CollisionIdeals.Planar.inertiaGroupAt_eq_bot_of_unique_polar_sheet_per_coordinate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 CollisionIdeals.planarGenericRightCollisionCharpoly_coeff_source_regular_iff_heightOne : ∀
   (F : CollisionIdeals.PlanarPolynomialMap) (hKeller : CollisionIdeals.IsPlanarKeller F),
   (∀ (i : Fin 2),
@@ -572,6 +607,27 @@ CollisionIdeals.Planar.planarInvariantBase_iff_jacobianConjecture_of_finiteEtale
 'CollisionIdeals.Planar.planarInvariantBase_iff_jacobianConjecture_of_finiteEtaleRigidity' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+CollisionIdeals.planarGenericCollisionEquivMarkedRoot_explicitProjector : ∀ (F : CollisionIdeals.PlanarPolynomialMap)
+  (c : ℂ) (hc : c ≠ 0) (hJacobian : CollisionIdeals.planarJacobianDet F = MvPolynomial.C c)
+  (pb : PowerBasis (CollisionIdeals.PolynomialBaseFunctionField F) CollisionIdeals.PolynomialSourceFunctionField),
+  let B := CollisionIdeals.polynomialMapImageAlgebra F;
+  let K := CollisionIdeals.PolynomialBaseFunctionField F;
+  (CollisionIdeals.planarGenericCollisionEquivMarkedRoot F ⋯ pb)
+      (1 ⊗ₜ[↥B] CollisionIdeals.Planar.ExplicitSecant.collisionProjector F c hc) =
+    (0, 1)
+'CollisionIdeals.planarGenericCollisionEquivMarkedRoot_explicitProjector' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollisionIdeals.planarGenericCollision_projector_square : ∀ (F : CollisionIdeals.PlanarPolynomialMap)
+  (hKeller : CollisionIdeals.IsPlanarKeller F)
+  (pb : PowerBasis (CollisionIdeals.PolynomialBaseFunctionField F) CollisionIdeals.PolynomialSourceFunctionField)
+  (q : CollisionIdeals.CollisionRing F),
+  CollisionIdeals.IsCollisionOffDiagonalProjector F q →
+    let B := CollisionIdeals.polynomialMapImageAlgebra F;
+    let K := CollisionIdeals.PolynomialBaseFunctionField F;
+    have evaluation := AlgEquiv.toLinearMap (CollisionIdeals.planarGenericCollisionEquivMarkedRoot F hKeller pb);
+    evaluation ∘ₗ LinearMap.mulLeft K (1 ⊗ₜ[↥B] q) = LinearMap.mulLeft K (0, 1) ∘ₗ evaluation
+'CollisionIdeals.planarGenericCollision_projector_square' depends on axioms: [propext, Classical.choice, Quot.sound]
 CollisionIdeals.planarObstructionIdeal_eq_bot_iff_genericDegree_eq_one : ∀ (F : CollisionIdeals.PlanarPolynomialMap),
   CollisionIdeals.IsPlanarKeller F →
     (CollisionIdeals.obstructionIdeal F = ⊥ ↔ CollisionIdeals.planarGenericDegree F = 1)

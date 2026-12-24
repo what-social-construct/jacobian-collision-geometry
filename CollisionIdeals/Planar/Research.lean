@@ -34,7 +34,7 @@ import CollisionIdeals.Planar.Research.Vanishing.ConductorLocalization
 import CollisionIdeals.Planar.Research.Vanishing.GeneratorDerivative
 import CollisionIdeals.Planar.Research.Vanishing.LocalizedJacobianDiagnostic
 import CollisionIdeals.Planar.Research.Vanishing.LocalCollision
-import CollisionIdeals.Planar.Research.Vanishing.InertiaCoordinates
+import CollisionIdeals.Planar.Research.Vanishing.InertiaPolarPair
 import CollisionIdeals.Planar.Research.Vanishing.PolarCancellation
 import CollisionIdeals.Planar.Research.Vanishing.BoundaryInitialResidue
 import CollisionIdeals.Planar.Research.Vanishing.StrictCancellationTarget

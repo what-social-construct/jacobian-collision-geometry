@@ -50,6 +50,10 @@ flowchart TD
   C2 <--> F["A module-finite over B"]
   F <--> C5["5 · All nonleading coefficients regular on the source"]
   F <--> Empty["The positive-power coefficient-denominator curve is empty"]
+  Empty --> NoI["All divisorial inertia groups in the normal closure are trivial"]
+  NoI -->|"Plane minus finitely many points, Riemann existence (written)"| D
+  Empty --> Lower["Coefficients with 1 ≤ j ≤ d − 2 are regular"]
+  Lower -->|"Two polar sheets and the valuation formula"| NoI
   C5 <--> V["All these coefficients belong to every height-one source local ring"]
   C2 <--> U["Invariant target open is the whole target"]
   C6["6 · Affine collision obstruction zero"] --> C2
@@ -87,6 +91,12 @@ For a chosen coefficient $c_{ij}=a/v$ and an irreducible $h\mid v$ with $h\nmid 
 For a complex planar Keller map, a witness gives $d>1$ directly from $1\le j<d$. The converse takes `AffinePlaneFiniteEtaleRigidity` as its only geometric premise. Any prime divisor of the degree of the marked normal closure forces a witness, since $d=1$ would give $N=L=K$. The dimension-independent argument following Theorem 7.6 is a written proof. Applied in dimension three to Paper I's cubic Keller example, it gives a nonempty target surface with $[L:K]=3$ and $[N:K]=6$. [Planar degree declarations](CollisionCoefficientDegree.lean)
 
 The Lean proof uses the coefficient-curve boundary criterion from `09fcbc1319cb62817d32ad8fd5d4624988850b53`, the obstruction/degree equivalence from `aa81d78854886481af73d5a4fafe602b6d3da159`, and the marked normal-closure triviality lemma from `b11f8a7691550887360163cecfffec6e59b5afd0`.
+
+**Projectors and actual fibers.** Table 1 of [Galois Obstruction Theory, revision 3f2cc89](https://github.com/what-social-construct/galois-obstruction-theory/blob/3f2cc89352b78e6843ae6d16a0036519621944ff/galois-obstruction-theory.pdf) keeps equal pairs under $e_\Delta$. In Paper II the complementary projector $p_F$ has generic coordinates $(0,1)$. The comparison square in [FiniteSeparableComparison.lean](FiniteSeparableComparison.lean) identifies its action on both summands. For $H=\operatorname{Gal}(N/L)$, the double coset $HgH$ selects the affine image $A[g(A)]$ with fraction field $N^{H\cap gHg^{-1}}$. The identity coset gives the diagonal. At a complex target point $t$ with $m_t$ preimages there are $m_t(m_t-1)$ ordered off-diagonal pairs. The denominator vanishes at $t$ exactly when $m_t<d$. The global equality $V(b)=\varnothing$ is equivalent to $d=1$.
+
+**Divisorial inertia.** [Trivial inertia on $\operatorname{Spec}E$](../ConjugateFixedLocus.lean) applies over $D(b)$. The [normalization in $N$](ConjugateNormalizationOpen.lean) also has points over $V(b)$. At a valuation containing the complex constants, nontrivial inertia gives two distinct sheets with the same coordinate outside the valuation ring. Thus at most one polar sheet per coordinate suffices for trivial inertia at that valuation. [Lean declarations](InertiaPolarPair.lean)
+
+Paper II, Theorem 7.7, combines this local result with the written valuation count and a topological argument. If every height-one inertia group is trivial, the normalized cover is étale off finitely many target points. The complement in $\mathbb C^2$ is simply connected. Riemann existence forces $N=K$. Thus $d>1$ forces a pole at some index $1\le j\le d-2$, since an inertia-moved pair gives $2\le r_i\le d-1$. The full component formula in Theorem 7.6 still uses $j=d-1$. Proving trivial inertia for all planar Keller maps remains equivalent to JC(2).
 
 **Which target boundary.** Here is a pointwise geometric consequence on paper. Regard the coefficients $c_{ij}$ as elements of $K$. Write them in lowest terms in the UFD $B$ and let $b$ be the squarefree product of all irreducible denominator factors, with empty product $1$. Then
 $$
