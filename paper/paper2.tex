@@ -1050,8 +1050,36 @@ case \(1\le d-r_i<d\) for that \(i\).
 If \(r_i>0\) and each pole of \(x_i\) has order \(a/e\) in lowest terms, then
 \(v(c_{i,d-r_i})=-r_i a/e\in\mathbb Z\), so \(e\mid r_i\).
 
-Ch\^au's theorem applies to each component \(V(h)\) of the nonproperness
-locus \(V(b)\). Such a curve is singular and admits a polynomial
+\begin{corollary}[The curve defined by the coefficient denominators]
+\label{cor:coefficient-denominator-curve}
+For a complex planar Keller map \(F\), set
+\(\mathfrak d(c)=\{s\in B:sc\in B\}\) for \(c\in K\). The reduced closed
+subscheme of the target defined by the positive-power coefficients is
+\[
+ \Gamma_F=\operatorname{Spec}\!\left(
+ B\Big/\sqrt{\prod_{i=1}^{2}\prod_{1\le j<d}\mathfrak d(c_{ij})}
+ \right)=\operatorname{Spec}(B/(b)).
+\]
+Its support is the complement of the image of \(\Spec E\).
+Its irreducible components are precisely the curves
+\(\operatorname{Spec}(B/(h))\) for which some \(c_{ij}\), \(1\le j<d\),
+has a pole at \((h)\), with \(h\) irreducible up to associates.
+In target coordinates \((U,V)\) the component has equation \(h(U,V)=0\);
+its pullback to the source has equation \(h(P,Q)=0\).
+The curve is empty exactly when \(F\) is a polynomial automorphism.
+\end{corollary}
+
+\begin{proof}
+Write \(c=u/v\) in lowest terms. Then \(sc\in B\) exactly when \(v\mid s\),
+so \(\mathfrak d(c)=(v)\). Proposition~\ref{prop:polar-sheet-count} identifies
+the distinct prime factors in the product with those of the squarefree \(b\);
+the empty product is \(B\). The closure of the generic point \((h)\) is
+\(V(h)\). The image and emptiness assertions follow from
+Proposition~\ref{prop:finite-locus} and Corollary~\ref{cor:finite-locus-vanishing}.
+\end{proof}
+
+Ch\^au's theorem now applies to each component \(V(h)\) of \(\Gamma_F\).
+Such a curve is singular and admits a polynomial
 parametrization \cite[Theorem~3]{ChauBranchedValueSet}.
 Thus \(h=h_U=h_V=0\) has an affine solution and \(\deg h\ge3\).
 All components meet the line at infinity at the same point
@@ -1148,6 +1176,12 @@ test, is checked in \leanpath{CollisionIntegrality.lean} and
 The latter module also checks that source finiteness is equivalent to
 source regularity of the positive-power nonleading coefficients.
 Proposition~\ref{prop:polar-sheet-count} gives the valuation count on paper.
+For Corollary~\ref{cor:coefficient-denominator-curve},
+\leanpath{CollisionCoefficientCurve.lean} constructs the height-one
+prime from a specified denominator factor. In
+\leanpath{CoefficientCurveBoundary.lean} the same prime is minimal over
+the reduced boundary ideal. The product formula is the written
+identification of the resulting components.
 Proposition~\ref{prop:finite-locus} gives a written proof of the equation
 for the boundary. The open immersion used in it is checked in
 \leanpath{General/Keller/ConjugateInvariantOpen.lean}.

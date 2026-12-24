@@ -76,7 +76,9 @@ local instance invariantPoleInvariantModule (D : PolynomialNormalClosureData F N
 
 local notation "B₀" => PolynomialImageAlgebra F
 
-private theorem not_mem_invariantTargetOpen_of_pole_certificate
+/-- A fixed-algebra fraction with numerator outside a target prime and
+denominator inside it excludes that prime from the invariant open. -/
+theorem not_mem_invariantTargetOpen_of_pole_certificate
     (D : PolynomialNormalClosureData F N) (hKeller : IsKeller F)
     (z : polynomialConjugateInvariantAlgebra D) (p : PrimeSpectrum B₀) (a b : B₀)
     (ha : a ∉ p.asIdeal) (hb : b ∈ p.asIdeal)

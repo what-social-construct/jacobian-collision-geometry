@@ -19,7 +19,8 @@ namespace CollisionIdeals
 
 noncomputable section
 
-private theorem targetPole_primeHeight_span_prime_eq_one
+/-- A prime element cuts out a height-one divisor in a Noetherian domain. -/
+theorem heightOne_prime_of_prime_element
     {B : Type*} [CommRing B] [IsDomain B] [IsNoetherianRing B]
     (f : B) (hf : Prime f) :
     letI : (Ideal.span ({f} : Set B)).IsPrime :=
@@ -63,14 +64,13 @@ theorem not_mem_localization_of_pole_certificate
   · exact ha ha'
   · exact hs hs'
 
-/-- A non-base rational element supplies a genuine target height-one
-prime. The numerator is a unit at that prime, while the denominator
-vanishes there, so the equality is a concrete local pole certificate. -/
-theorem exists_heightOne_pole_certificate
+/-- A prime factor of the reduced denominator gives a defining equation
+for a height-one pole. The numerator stays nonzero modulo this factor. -/
+theorem exists_prime_factor_pole_certificate
     (r : K) (hr : r ∉ Set.range (algebraMap B K)) :
-    ∃ (p : PrimeSpectrum B) (a b : B),
-      p.asIdeal.primeHeight = 1 ∧ a ∉ p.asIdeal ∧ b ∈ p.asIdeal ∧ b ≠ 0 ∧
-        algebraMap B K a = algebraMap B K b * r := by
+    ∃ (h a b : B) (p : PrimeSpectrum B),
+      Irreducible h ∧ p.asIdeal = Ideal.span {h} ∧ p.asIdeal.primeHeight = 1 ∧
+      ¬ h ∣ a ∧ h ∣ b ∧ b ≠ 0 ∧ algebraMap B K a = algebraMap B K b * r := by
   have hb0 : (IsFractionRing.den B r : B) ≠ 0 :=
     nonZeroDivisors.ne_zero (IsFractionRing.den B r).property
   have hbUnit : ¬ IsUnit (IsFractionRing.den B r : B) := by
@@ -80,16 +80,29 @@ theorem exists_heightOne_pole_certificate
   have hfPrime : Prime f := hf.prime
   let p : PrimeSpectrum B :=
     ⟨Ideal.span {f}, (Ideal.span_singleton_prime hfPrime.ne_zero).mpr hfPrime⟩
-  have ha : IsFractionRing.num B r ∉ p.asIdeal := by
-    intro ha
-    exact hfPrime.not_unit ((IsFractionRing.num_den_reduced B r)
-      (Ideal.mem_span_singleton.mp ha) hfb)
+  have ha : ¬ f ∣ IsFractionRing.num B r :=
+    fun hfa => hfPrime.not_unit (IsFractionRing.num_den_reduced B r hfa hfb)
   have hbK : algebraMap B K (IsFractionRing.den B r : B) ≠ 0 := by
     simpa only [map_zero] using (IsFractionRing.injective B K).ne hb0
-  refine ⟨p, IsFractionRing.num B r, IsFractionRing.den B r,
-    targetPole_primeHeight_span_prime_eq_one f hfPrime, ha,
-    Ideal.mem_span_singleton.mpr hfb, hb0, ?_⟩
+  refine ⟨f, IsFractionRing.num B r, IsFractionRing.den B r, p, hf, rfl,
+    heightOne_prime_of_prime_element f hfPrime, ha, hfb, hb0, ?_⟩
   exact ((div_eq_iff hbK).mp (IsFractionRing.mk'_num_den' B r)).trans (mul_comm _ _)
+
+/-- A non-base rational element supplies a genuine target height-one
+prime. The numerator is a unit at that prime, while the denominator
+vanishes there, so the equality is a concrete local pole certificate. -/
+theorem exists_heightOne_pole_certificate
+    (r : K) (hr : r ∉ Set.range (algebraMap B K)) :
+    ∃ (p : PrimeSpectrum B) (a b : B),
+      p.asIdeal.primeHeight = 1 ∧ a ∉ p.asIdeal ∧ b ∈ p.asIdeal ∧ b ≠ 0 ∧
+        algebraMap B K a = algebraMap B K b * r := by
+  obtain ⟨h, a, b, p, _, hp, hHeight, ha, hb, hb0, hEq⟩ :=
+    exists_prime_factor_pole_certificate (B := B) r hr
+  refine ⟨p, a, b, hHeight, ?_, ?_, hb0, hEq⟩
+  · rw [hp, Ideal.mem_span_singleton]
+    exact ha
+  · rw [hp, Ideal.mem_span_singleton]
+    exact hb
 
 /-- Every non-base rational function has a pole in an actual target
 height-one localization. The point is constructed, not supplied. -/

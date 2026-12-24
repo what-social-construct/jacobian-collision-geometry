@@ -23,7 +23,7 @@ noncomputable section
 
 /-- A monic annihilator over the base makes all eigenvalues integral and
 hence makes the coefficients of the characteristic polynomial integral. -/
-private theorem integral_charpoly_coeff_of_annihilator
+theorem integral_charpoly_coeff_of_annihilator
     {R K V : Type*} [CommRing R] [Field K] [Algebra R K]
     [AddCommGroup V] [Module K V] [FiniteDimensional K V]
     (f : Module.End K V) (q : R[X]) (hq : q.Monic)
