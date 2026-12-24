@@ -63,9 +63,10 @@ For every generic degree, the marked residual polynomial indexes all
 irreducible components of the affine off-diagonal factor \(C_Fp_F\).
 We recover their prime ideals in the polynomial pair ring. The reduced
 denominators of two characteristic polynomials cut out the target
-boundary of finiteness. Their absence is equivalent to \(E^G=B\) and,
-by finite \'etale rigidity of the complex plane, to collision vanishing.
-Whether a denominator can occur for a planar Keller map remains open.
+boundary of finiteness. By finite \'etale rigidity of the complex plane,
+this curve is nonempty exactly when the generic degree exceeds one.
+Each component is detected by a pole of a positive-power nonleading
+coefficient. Whether such a curve occurs for any planar Keller map remains open.
 \end{abstract}
 
 \begin{center}
@@ -126,7 +127,9 @@ compatible isomorphism
   K\otimes_BC_F\simeq_KL\otimes_KL,
 \]
 with base-changed diagonal evaluation equal to tensor multiplication.
-The intrinsic splitting of this multiplication map and its behavior under
+Paper~I uses this identification in dimension three and generic degree
+three to recover the marked cubic residual factor. The intrinsic
+splitting of this multiplication map and its behavior under
 marked isomorphisms are developed in \emph{Galois Obstruction Theory}
 \cite[\S\S1, 5.2--5.3]{GaloisObstructionTheory}. Here we use the planar
 secant equations to identify the factors already over the affine source.
@@ -147,8 +150,9 @@ Theorem~\ref{thm:affine-residual} identifies the primes of every
 affine residual component from a single marked primitive element.
 Propositions~\ref{prop:affine-intersection} and~\ref{prop:finite-locus}
 determine the finite locus from the two right-coordinate characteristic
-polynomials. This also identifies the base of the conjugate cover as a
-principal open of the target plane.
+polynomials. Theorem~\ref{thm:coefficient-denominator-curve} identifies
+the complementary curve component by component and relates its nonemptiness
+to the generic degree.
 
 In generic degree two, the residual factor of \(L\otimes_K L\)
 forces \(p_F\ne0\), while classical Keller--Galois rigidity forces
@@ -1050,8 +1054,8 @@ case \(1\le d-r_i<d\) for that \(i\).
 If \(r_i>0\) and each pole of \(x_i\) has order \(a/e\) in lowest terms, then
 \(v(c_{i,d-r_i})=-r_i a/e\in\mathbb Z\), so \(e\mid r_i\).
 
-\begin{corollary}[The curve defined by the coefficient denominators]
-\label{cor:coefficient-denominator-curve}
+\begin{theorem}[The planar coefficient-denominator curve]
+\label{thm:coefficient-denominator-curve}
 For a complex planar Keller map \(F\), set
 \(\mathfrak d(c)=\{s\in B:sc\in B\}\) for \(c\in K\). The reduced closed
 subscheme of the target defined by the positive-power coefficients is
@@ -1066,16 +1070,27 @@ Its irreducible components are precisely the curves
 has a pole at \((h)\), with \(h\) irreducible up to associates.
 In target coordinates \((U,V)\) the component has equation \(h(U,V)=0\);
 its pullback to the source has equation \(h(P,Q)=0\).
-The curve is empty exactly when \(F\) is a polynomial automorphism.
-\end{corollary}
+In particular,
+\[
+ d=[L:K]>1
+ \quad\Longleftrightarrow\quad \Gamma_F\ne\varnothing
+ \quad\Longleftrightarrow\quad F\text{ is a counterexample to }JC(2).
+\]
+A prime \(\ell\mid[N:K]\) therefore forces \(\Gamma_F\ne\varnothing\),
+including when \(\ell\nmid d\).
+\end{theorem}
 
 \begin{proof}
 Write \(c=u/v\) in lowest terms. Then \(sc\in B\) exactly when \(v\mid s\),
 so \(\mathfrak d(c)=(v)\). Proposition~\ref{prop:polar-sheet-count} identifies
 the distinct prime factors in the product with those of the squarefree \(b\);
 the empty product is \(B\). The closure of the generic point \((h)\) is
-\(V(h)\). The image and emptiness assertions follow from
-Proposition~\ref{prop:finite-locus} and Corollary~\ref{cor:finite-locus-vanishing}.
+\(V(h)\), and Proposition~\ref{prop:finite-locus} identifies their union
+with the complement of the image of \(\Spec E\). If the curve is empty,
+\(F\) is finite, hence a connected finite \'etale cover of the complex plane
+and \(d=1\). If \(d=1\), then \(L=K\) and \(A=A\cap K=B\), so \(F\)
+is a polynomial automorphism. An automorphism is finite everywhere.
+Finally, \(L=K\) makes its normal closure \(N=K\) as well.
 \end{proof}
 
 Ch\^au's theorem now applies to each component \(V(h)\) of \(\Gamma_F\).
@@ -1085,6 +1100,36 @@ Thus \(h=h_U=h_V=0\) has an affine solution and \(\deg h\ge3\).
 All components meet the line at infinity at the same point
 \cite[Corollary~2]{ChauNonproperValueSet}, so their highest homogeneous
 parts are scalar multiples of powers of a common linear form.
+
+\paragraph{The degree criterion in dimension \(n\).}
+For a complex Keller selfmap of \(\A^n\), \(n\ge1\), take
+\(A=\C[x_1,\ldots,x_n]\), \(B=\C[F_1,\ldots,F_n]\) and define
+\(\Gamma_F\) by the same reduced product over \(1\le i\le n\).
+Here \(\chi_i\) is the characteristic polynomial of multiplication by
+\(x_i\) on \(L\) over \(K\), equivalently of the right coordinate after
+base change to \(L\otimes_K L\). Then \(\Gamma_F\) is the locus where
+\(F\) fails to be finite. It is a nonempty hypersurface exactly when
+\([L:K]>1\).
+
+Indeed, the height-one argument of Proposition~\ref{prop:affine-intersection}
+applies in every dimension and gives \(A\cap K=B\). Hence
+\(A_t\cap K=B_t\) for \(0\ne t\in B\). If all \(c_{ij}\) with
+\(1\le j<d\) belong to \(B_t\), evaluating \(\chi_i(x_i)=0\) puts
+\(c_{i0}\) in \(A_t\cap K=B_t\). The resulting monic equations make
+\(A_t\) finite over \(B_t\). Conversely, on a finite principal
+neighborhood the map is finite \'etale, so the characteristic polynomials
+of multiplication on the finite locally free algebra have coefficients
+in \(B_t\). This proves the assertion about the locus. A connected finite
+\'etale cover of \(\A^n_{\C}\) has degree one by Riemann existence and
+contractibility of \(\C^n\) \cite[Expos\'e XII, Th\'eor\`eme~5.1]{SGA1}.
+As above, \(d=1\) gives \(A=B\).
+
+In dimension three, Alp\"oge's Keller map has \(d=3\)
+\cite[Theorem~3.3]{Gao2026Counterexamples}. Its marked normal closure
+has group \(S_3\) by Paper~I \cite{VanDerVlugt2026CubicCollision}.
+Thus its denominator locus is a nonempty surface, with
+\(2\nmid [L:K]\) and \(2\mid[N:K]\). The corresponding existence
+question in dimension two remains open.
 
 \section{Conclusion}
 \label{sec:conclusion}
@@ -1111,7 +1156,12 @@ when the boundary \(V(b)\) cut out by the reduced denominators of the
 \(c_{ij}\) is empty (Corollary~\ref{cor:finite-locus-vanishing}).
 Classical Keller--Galois rigidity gives the corresponding field criterion
 \(N=\iota(L)\) (Proposition~\ref{prop:normal-closure-criterion}).
-In characteristic \(p>0\), the omission of a divisor can occur when
+Over an algebraically closed field of characteristic \(p>0\), the same
+coefficient argument characterizes finiteness. If \(1<d<p\), the
+denominator locus must be nonempty, since a finite \'etale selfmap in
+this degree range is an automorphism
+\cite[Corollary~27.3(1)]{BorisovGabberVasiu2026}.
+The omission of a divisor can also occur when
 \(p\mid[L:K]\). For example, in characteristic three the map
 \((x,y)\mapsto(x-yx^3,y)\) has generic degree three. The difference
 \(\delta\) of two distinct conjugates of \(x\) satisfies \(y\delta^2=1\),
@@ -1176,12 +1226,15 @@ test, is checked in \leanpath{CollisionIntegrality.lean} and
 The latter module also checks that source finiteness is equivalent to
 source regularity of the positive-power nonleading coefficients.
 Proposition~\ref{prop:polar-sheet-count} gives the valuation count on paper.
-For Corollary~\ref{cor:coefficient-denominator-curve},
+For Theorem~\ref{thm:coefficient-denominator-curve},
 \leanpath{CollisionCoefficientCurve.lean} constructs the height-one
 prime from a specified denominator factor. In
 \leanpath{CoefficientCurveBoundary.lean} the same prime is minimal over
-the reduced boundary ideal. The product formula is the written
-identification of the resulting components.
+the reduced boundary ideal. The planar degree equivalence and the
+normal-closure prime criterion are checked in
+\leanpath{CollisionCoefficientDegree.lean}, with
+\leanpath{AffinePlaneFiniteEtaleRigidity} explicit. The reduced product
+formula and the extension to dimension \(n\) are proved above on paper.
 Proposition~\ref{prop:finite-locus} gives a written proof of the equation
 for the boundary. The open immersion used in it is checked in
 \leanpath{General/Keller/ConjugateInvariantOpen.lean}.

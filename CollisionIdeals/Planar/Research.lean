@@ -52,7 +52,7 @@ import CollisionIdeals.Planar.Research.Vanishing.FiniteSeparableComparison
 import CollisionIdeals.Planar.Research.Vanishing.CollisionEqualizer
 import CollisionIdeals.Planar.Research.Vanishing.CollisionCoordinateCharpoly
 import CollisionIdeals.Planar.Research.Vanishing.CollisionCoefficientCriterion
-import CollisionIdeals.Planar.Research.Vanishing.CoefficientCurveBoundary
+import CollisionIdeals.Planar.Research.Vanishing.CollisionCoefficientDegree
 import CollisionIdeals.Planar.Research.Vanishing.CollisionIntegrality
 import CollisionIdeals.Planar.Research.Vanishing.CoordinateRelations
 import CollisionIdeals.Planar.Research.Vanishing.CoordinateRelationDifferential

@@ -49,6 +49,7 @@ flowchart TD
   C3 <--> C4["4 · Affine off-diagonal algebra finite over left A"]
   C2 <--> F["A module-finite over B"]
   F <--> C5["5 · All nonleading coefficients regular on the source"]
+  F <--> Empty["The positive-power coefficient-denominator curve is empty"]
   C5 <--> V["All these coefficients belong to every height-one source local ring"]
   C2 <--> U["Invariant target open is the whole target"]
   C6["6 · Affine collision obstruction zero"] --> C2
@@ -81,7 +82,11 @@ There are $d$ **embeddings**, even if there are fewer distinct values of $\tau x
 
 At a target prime $(h)$, include the leading coefficient $c_{id}=1$ and put $M_i=\min_j\operatorname{ord}_h(c_{ij})$. Paper II, Proposition 7.5, recovers the count as $r_i=d-\max\{j:\operatorname{ord}_h(c_{ij})=M_i\}$. A visible source divisor gives a marked regular sheet, hence $r_i<d$. Thus every actual boundary factor occurs in at least one positive-power, nonleading coefficient. The global source-finiteness test on these coefficients is checked in [CollisionCoefficientCriterion.lean](CollisionCoefficientCriterion.lean). The [characteristic-three calculations](POSITIVE-CHARACTERISTIC-SHEETS.md) test the count on two examples where the lowest coefficient order is attained at several indices.
 
-For a chosen coefficient $c_{ij}=a/v$ and an irreducible $h\mid v$ with $h\nmid a$, [CollisionCoefficientCurve.lean](CollisionCoefficientCurve.lean) constructs the target point $(h)$ and a pole of that coefficient in $B_{(h)}$. Existence of such a witness with $1\le j<d$ is equivalent to failure of source finiteness. [CoefficientCurveBoundary.lean](CoefficientCurveBoundary.lean) puts its entire curve $V(h)$ in the complement of the invariant open and identifies $(h)$ as a minimal prime over the reduced boundary ideal. The passage to the mapwise automorphism criterion takes finite étale rigidity as a hypothesis. Paper II, Corollary 7.6, identifies the union scheme-theoretically using the radical of the product of the denominator ideals.
+For a chosen coefficient $c_{ij}=a/v$ and an irreducible $h\mid v$ with $h\nmid a$, [CollisionCoefficientCurve.lean](CollisionCoefficientCurve.lean) constructs the target point $(h)$ and a pole of that coefficient in $B_{(h)}$. Existence of such a witness with $1\le j<d$ is equivalent to failure of source finiteness. [CoefficientCurveBoundary.lean](CoefficientCurveBoundary.lean) puts its entire curve $V(h)$ in the complement of the invariant open and identifies $(h)$ as a minimal prime over the reduced boundary ideal. Paper II, Theorem 7.6, identifies the union scheme-theoretically using the radical of the product of the denominator ideals.
+
+For a complex planar Keller map, a witness gives $d>1$ directly from $1\le j<d$. The converse takes `AffinePlaneFiniteEtaleRigidity` as its only geometric premise. Any prime divisor of the degree of the marked normal closure forces a witness, since $d=1$ would give $N=L=K$. The dimension-independent argument following Theorem 7.6 is a written proof. Applied in dimension three to Paper I's cubic Keller example, it gives a nonempty target surface with $[L:K]=3$ and $[N:K]=6$. [Planar degree declarations](CollisionCoefficientDegree.lean)
+
+The Lean proof uses the coefficient-curve boundary criterion from `09fcbc1319cb62817d32ad8fd5d4624988850b53`, the obstruction/degree equivalence from `aa81d78854886481af73d5a4fafe602b6d3da159`, and the marked normal-closure triviality lemma from `b11f8a7691550887360163cecfffec6e59b5afd0`.
 
 **Which target boundary.** Here is a pointwise geometric consequence on paper. Regard the coefficients $c_{ij}$ as elements of $K$. Write them in lowest terms in the UFD $B$ and let $b$ be the squarefree product of all irreducible denominator factors, with empty product $1$. Then
 $$
@@ -115,7 +120,7 @@ During this audit the companion advanced to `70f1621df8f5f4e40dd891aaa5901a232b5
 
 ## Lean declarations and hypotheses
 
-The [audit entry point](DependencyAudit.lean) prints fully qualified names, declaration types and the transitive axiom closure. The [saved Lean output](DEPENDENCY-AUDIT.txt) contains the 49 original Collision Ideals signatures, six companion signatures, seven coordinate-axis and ramification signatures, and three component finiteness signatures. The names below are relative to `CollisionIdeals`. Here $D$ denotes `PolynomialNormalClosureData F N`, which supplies a marked embedding, a normal closure and finite-dimensionality of $L/K$ and $N/K$. The intersection comparisons carry `[Algebra.IsSeparable K N]`. This instance is available for the canonical closure of a complex Keller map. A displayed monic lift, polynomial integrality, source finiteness, rigidity or degree bound is an input only in the rows that specify it.
+The [audit entry point](DependencyAudit.lean) prints fully qualified names, declaration types and the transitive axiom closure. The [saved Lean output](DEPENDENCY-AUDIT.txt) records these declarations, including the degree and coefficient-curve criteria, alongside the companion results. The names below are relative to `CollisionIdeals`. Here $D$ denotes `PolynomialNormalClosureData F N`, which supplies a marked embedding, a normal closure and finite-dimensionality of $L/K$ and $N/K$. The intersection comparisons carry `[Algebra.IsSeparable K N]`. This instance is available for the canonical closure of a complex Keller map. A displayed monic lift, polynomial integrality, source finiteness, rigidity or degree bound is an input only in the rows that specify it.
 
 | Claim | Lean declaration | Hypotheses beyond the indicated field and polynomial types |
 |---|---|---|

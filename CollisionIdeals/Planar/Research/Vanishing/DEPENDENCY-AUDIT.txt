@@ -334,6 +334,30 @@ CollisionIdeals.Planar.planar_not_isPolynomialAutomorphism_iff_exists_collisionC
 'CollisionIdeals.Planar.planar_not_isPolynomialAutomorphism_iff_exists_collisionCoefficientCurve' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+@CollisionIdeals.Planar.planar_one_lt_genericDegree_of_collisionCoefficientCurve : ∀
+  {F : CollisionIdeals.PlanarPolynomialMap} {hKeller : CollisionIdeals.IsPlanarKeller F} {i : Fin 2} {j : ℕ}
+  {h : ↥(CollisionIdeals.PolynomialImageAlgebra F)} {p : PrimeSpectrum ↥(CollisionIdeals.PolynomialImageAlgebra F)},
+  CollisionIdeals.PlanarCollisionCoefficientCurve F hKeller i j h p → 1 < CollisionIdeals.planarGenericDegree F
+'CollisionIdeals.Planar.planar_one_lt_genericDegree_of_collisionCoefficientCurve' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollisionIdeals.Planar.planar_exists_collisionCoefficientCurve_iff_one_lt_genericDegree : CollisionIdeals.Planar.AffinePlaneFiniteEtaleRigidity →
+  ∀ (F : CollisionIdeals.PlanarPolynomialMap) (hKeller : CollisionIdeals.IsPlanarKeller F),
+    (∃ i j h p, CollisionIdeals.PlanarCollisionCoefficientCurve F hKeller i j h p) ↔
+      1 < CollisionIdeals.planarGenericDegree F
+'CollisionIdeals.Planar.planar_exists_collisionCoefficientCurve_iff_one_lt_genericDegree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollisionIdeals.Planar.planar_exists_collisionCoefficientCurve_of_prime_dvd_normalClosureDegree : CollisionIdeals.Planar.AffinePlaneFiniteEtaleRigidity →
+  ∀ (F : CollisionIdeals.PlanarPolynomialMap) (hKeller : CollisionIdeals.IsPlanarKeller F) {N : Type} [inst : Field N]
+    [inst_1 : Algebra (CollisionIdeals.PolynomialMapBaseFunctionField F) N]
+    (D : CollisionIdeals.PolynomialNormalClosureData F N) {ℓ : ℕ},
+    Nat.Prime ℓ →
+      ℓ ∣ Module.finrank (CollisionIdeals.PolynomialMapBaseFunctionField F) N →
+        ∃ i j h p, CollisionIdeals.PlanarCollisionCoefficientCurve F hKeller i j h p
+'CollisionIdeals.Planar.planar_exists_collisionCoefficientCurve_of_prime_dvd_normalClosureDegree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 CollisionIdeals.planarGenericRightCollisionCharpoly_coeff_source_regular_iff_heightOne : ∀
   (F : CollisionIdeals.PlanarPolynomialMap) (hKeller : CollisionIdeals.IsPlanarKeller F),
   (∀ (i : Fin 2),
